@@ -1,0 +1,371 @@
+/* layout.css — ce qui encadre toutes les pages : lien d'évitement, barre de navigation, rail des
+ * lignes tech, rythme des parties, pied de page.
+ *
+ * Sommaire :
+ *  1. Lien d'évitement
+ *  2. Barre de navigation : verre, trait à triangle raccordé au câble, impulsions, menu du téléphone
+ *  3. Parties d'une page : espace et filet de séparation
+ *  4. Rail des lignes tech (svg créé par js/lignes.js)
+ *  5. Pied de page
+ */
+
+/* ---------- 1. Lien d'évitement ---------- */
+.evitement {
+    position: fixed;
+    top: var(--e2);
+    left: var(--e2);
+    z-index: 1100;
+    padding: var(--e2) var(--e4);
+    border-radius: var(--rayon);
+    color: var(--fond);
+    background: var(--accent);
+    translate: 0 -200%;
+}
+
+.evitement:focus {
+    translate: 0;
+}
+
+/* ---------- 2. Barre de navigation ---------- */
+site-header, site-footer {
+    display: block;
+}
+
+.barre {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1000;
+    height: var(--entete);
+}
+
+/* Le fond est à part : js/layout.js le découpe le long du trait (on voit la page dans le triangle).
+   Opaque : dans Zen (Firefox), le flou ne s'applique pas à un fond découpé, et le câble se voyait
+   passer au-dessus du trait de la barre. Le câble s'arrête donc net sur le trait. */
+.barre-fond {
+    position: absolute;
+    inset: 0;
+    background: var(--fond);
+}
+
+.barre-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.barre-nom {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--texte-fort);
+}
+
+.barre-liens {
+    display: flex;
+    gap: var(--e2);
+}
+
+.barre-liens a {
+    display: block;
+    padding: var(--e2) var(--e3);
+    font-size: var(--fs-md);
+    font-weight: 500;
+    color: var(--texte-discret);
+}
+
+.barre-liens a:is(:hover, :focus-visible) {
+    color: var(--texte-fort);
+}
+
+.barre-liens [aria-current] {
+    color: var(--accent);
+}
+
+/* Le trait : le même câble que celui de la marge gauche (§4), auquel il est raccordé. Toujours
+   allumé sur toute la largeur, parcouru d'impulsions de lumière. */
+.barre-trait {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;                   /* rien ne déborde de la barre fixe (voir js/lignes.js) */
+    pointer-events: none;
+}
+
+.barre-trait path {
+    fill: none;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.barre-trait .allume {
+    stroke: var(--accent);
+}
+
+/* Fibre optique : une tête blanche et sa traîne filent sur la partie allumée, en boucle. Les deux
+   tracés ont le même motif de 420 px ; la tête occupe l'avant de la traîne. */
+.flux {
+    fill: none;
+    stroke-linecap: round;
+    animation: flux-file 1.5s linear infinite;
+}
+
+.barre-trait .flux-traine {
+    stroke: rgba(var(--rgb-blanc), 0.5);
+    stroke-width: 2;
+    stroke-dasharray: 130 290;
+}
+
+.barre-trait .flux-tete {
+    stroke: rgb(var(--rgb-blanc));
+    stroke-width: 3;
+    stroke-dasharray: 0 112 18 290;
+}
+
+@keyframes flux-file {
+    to { stroke-dashoffset: -420; }
+}
+
+/* Ce qui est allumé est plus épais que ce qui est éteint : on voit où passe le courant */
+.barre-trait .allume,
+.rail :is(.rail-branche, .est-atteint.rail-coude) {
+    stroke-width: 2;
+}
+
+.barre-menu {
+    display: none;
+}
+
+/* Téléphone : le menu se déroule sous la barre, comme un tiroir de verre */
+@media (max-width: 820px) {
+    .barre-menu {
+        display: grid;
+        gap: 6px;
+        width: 2.75rem;
+        height: 2.75rem;
+        place-content: center;
+        border: none;
+        background: none;
+        cursor: pointer;
+    }
+
+    .barre-menu span {
+        width: 22px;
+        height: 1.5px;
+        background: var(--texte-fort);
+        transition: translate var(--vite) var(--courbe), rotate var(--vite) var(--courbe);
+    }
+
+    .barre-menu[aria-expanded="true"] span:first-child { translate: 0 3.75px; rotate: 45deg; }
+    .barre-menu[aria-expanded="true"] span:last-child { translate: 0 -3.75px; rotate: -45deg; }
+
+    .barre-liens {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: grid;
+        gap: 0;
+        padding: var(--e3) var(--e4) var(--e5);
+        border-bottom: 1px solid var(--lisere);
+        background: rgba(var(--rgb-nuit), 0.94);
+        backdrop-filter: var(--flou);
+        clip-path: inset(0 0 100% 0);
+        visibility: hidden;
+        transition: clip-path var(--vite) var(--courbe), visibility 0s var(--vite);
+    }
+
+    .barre-liens.est-ouvert {
+        clip-path: inset(0);
+        visibility: visible;
+        transition-delay: 0s;
+    }
+
+    .barre-liens a {
+        padding: var(--e3) 0;
+        font-size: var(--fs-lg);
+    }
+}
+
+/* ---------- 3. Parties d'une page ---------- */
+main > section {
+    padding-block: var(--e8);
+}
+
+/* Un filet de la largeur de la colonne entre deux parties, et entre les blocs d'une même page */
+main > section + section > .container,
+:is(.company-block, .veille-block) + :is(.company-block, .veille-block),
+.e5-details {
+    margin-top: var(--e8);
+    padding-top: var(--e8);
+    border-top: 1px solid var(--filet);
+}
+
+main > section + section {
+    padding-top: 0;
+}
+
+main > section + section > .container {
+    margin-top: 0;
+}
+
+/* ---------- 4. Rail des lignes tech ---------- */
+/* Un câble descend dans la marge gauche ; chaque titre de partie y est un nœud, relié par un coude.
+   Le câble s'allume jusqu'où l'on a lu ; des impulsions le parcourent (.flux, §2) ; les séparations
+   entre parties en sont des dérivations. Masqué quand la marge manque. */
+.rail {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.rail :is(line, path, circle) {
+    fill: none;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rail .rail-fond,
+.rail .rail-coude {
+    stroke: var(--filet-fort);
+}
+
+/* Le coude se trace quand son nœud est atteint */
+.rail .rail-coude {
+    stroke-dasharray: 60;
+    stroke-dashoffset: 0;
+    transition: stroke var(--lent) var(--courbe);
+}
+
+.rail .rail-noeud {
+    fill: var(--fond);
+    stroke: var(--filet-fort);
+    transition: stroke var(--vite) var(--courbe), fill var(--vite) var(--courbe);
+}
+
+/* --trait : couleur de la zone que longe le câble à cette hauteur (js/lignes.js), le bleu sinon */
+.rail .est-atteint.rail-coude {
+    stroke: var(--trait, var(--accent));
+    animation: rail-trace var(--lent) var(--courbe) backwards;
+}
+
+.rail .est-atteint.rail-noeud {
+    fill: var(--trait, var(--accent));
+    stroke: var(--trait, var(--accent));
+}
+
+@keyframes rail-trace {
+    from { stroke-dashoffset: 60; }
+}
+
+/* Séparation entre deux parties : une dérivation du câble, qui part en coude et file jusqu'au bord
+   droit de la colonne. Éteinte, puis tracée en bleu quand le câble l'atteint (pathLength = 1). */
+.rail .rail-branche-fond {
+    stroke: var(--filet);
+}
+
+.rail .rail-branche {
+    stroke: var(--accent);              /* js/lignes.js pose la couleur de la catégorie et le remplissage */
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+/* Blocs reliés au câble (classe posée par js/lignes.js) : leurs filets et liserés sont gris tant que
+   le câble ne les a pas atteints, puis prennent la couleur de leur catégorie (le bleu par défaut). Chaque bloc redéfinit les trois variables :
+   un bloc allumé n'allume pas ceux qu'il contient avant leur tour. */
+.cable-bloc {
+    --filet: rgba(var(--rgb-ardoise), 0.16);
+    --filet-fort: rgba(var(--rgb-ardoise), 0.3);
+    --lisere: rgba(var(--rgb-ardoise), 0.22);
+}
+
+.cable-bloc.est-allume {
+    --filet: rgba(var(--cat), 0.5);
+    --filet-fort: rgba(var(--cat), 0.75);
+    --lisere: rgba(var(--cat), 0.65);
+}
+
+/* Le changement de teinte se fait en douceur ; :where() laisse la priorité aux transitions déjà écrites */
+:where(main *) {
+    transition: border-color 0.7s var(--courbe);
+}
+
+/* Partie allumée du câble : un trait fixe à l'écran, de la barre jusqu'où l'on a lu (js/lignes.js
+   règle sa position et sa hauteur). Fixe, donc jamais en retard sur le défilement. */
+.cable-allume {
+    position: fixed;
+    top: var(--entete);
+    z-index: 2;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--accent);
+    pointer-events: none;
+}
+
+/* Couleurs des catégories longées : un dégradé de la hauteur de la page, glissé par js/lignes.js */
+.cable-teinte {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.cable-teinte > span {
+    position: absolute;
+    inset: 0 0 auto;
+    will-change: translate;
+}
+
+/* Tête du câble */
+.cable-allume::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: -1.25px;
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: var(--rayon-rond);
+    background: rgb(var(--rgb-blanc));
+}
+
+/* Impulsions : le même motif de 420 px que sur la barre (traîne de 112 px, tête de 18 px), qui
+   glisse vers le bas en boucle. Un motif à bords nets, pas un fondu. */
+.cable-flux {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.cable-flux::before {
+    content: "";
+    position: absolute;
+    inset: -420px 0 0;
+    background: repeating-linear-gradient(rgba(var(--rgb-blanc), 0.5) 0 112px, rgb(var(--rgb-blanc)) 112px 130px, transparent 130px 420px);
+    animation: cable-file 1.5s linear infinite;
+}
+
+@keyframes cable-file {
+    to { translate: 0 420px; }
+}
+
+/* ---------- 5. Pied de page ---------- */
+.pied {
+    margin-top: var(--e8);
+    padding-block: var(--e6);
+    border-top: 1px solid var(--filet);
+    font-size: var(--fs-sm);
+    color: var(--texte-discret);
+}
+
+.pied .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--e2) var(--e5);
+}

@@ -1,0 +1,442 @@
+/* tableau-e5.css — propre à pages/tableau-e5.html.
+ *
+ * Sommaire :
+ *  1. Couleur des catégories (formation, 1re année, 2e année)
+ *  2. Barre de tri et en-têtes triables (js/tri-tableau.js)
+ *  3. Tableau : en-têtes, catégories, lignes, coches, pied
+ *  4. Téléphone : une fiche par réalisation
+ *  5. Preuves sous le tableau : une ligne dépliable par réalisation
+ */
+
+/* ---------- 1. Couleur des catégories ---------- */
+/* Dans l'ordre de la page : bleu (formation), violet (1re année en entreprise), rouge (2e année). Une ligne triée a quitté son groupe : data-group (rang du groupe) lui garde sa couleur. */
+.e5-group--a, [data-group="0"] { --cat: var(--rgb-cat1); }
+.e5-group--b, [data-group="1"] { --cat: var(--rgb-cat2); }
+.e5-group--c, [data-group="2"] { --cat: var(--rgb-cat3); }
+
+/* ---------- 2. Tri ---------- */
+.e5-sort {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e2) var(--e4);
+    min-height: 2.5rem;                 /* la barre ne bouge pas quand le bouton apparaît */
+    margin-bottom: var(--e3);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    color: var(--texte-discret);
+}
+
+/* L'attribut hidden doit gagner contre tous les display de cette feuille (dont ceux du téléphone) */
+:is(.e5-sort, .e5-sort button, .e5-table tbody)[hidden] {
+    display: none !important;
+}
+
+.e5-sort button {
+    padding: var(--e1) var(--e3);
+    font-family: var(--police);
+    font-size: var(--fs-sm);
+}
+
+/* En-tête triable : le bouton reprend la typographie de l'en-tête, avec un chevron */
+.e5-table thead button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e2);
+    border: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    text-transform: inherit;
+    color: inherit;
+    background: none;
+    cursor: pointer;
+    transition: color var(--vite) var(--courbe);
+}
+
+.e5-table thead button:hover,
+.e5-table th[aria-sort] button {
+    color: var(--accent);
+}
+
+.e5-table thead button::after {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    opacity: 0.35;
+    rotate: 45deg;
+    transition: rotate var(--vite) var(--courbe), opacity var(--vite) var(--courbe);
+}
+
+.e5-table th[aria-sort] button::after {
+    opacity: 1;
+}
+
+.e5-table th[aria-sort="ascending"] button::after {
+    rotate: -135deg;
+    translate: 0 2px;
+}
+
+/* Colonnes centrées (période, compétences) : chevron sous le libellé, pour ne pas élargir la colonne */
+.e5-table thead th:nth-child(n+3) button {
+    flex-direction: column;
+    gap: var(--e1);
+}
+
+/* ---------- 3. Tableau ---------- */
+/* Un panneau de verre ; s'il manque de place, le tableau défile dans son panneau, pas la page */
+.table-scroll {
+    position: relative;                 /* garde les textes .visually-hidden dans la zone qui défile */
+    overflow-x: auto;
+    border: 1px solid var(--lisere);
+    border-radius: var(--rayon-l);
+    background: var(--verre);
+    backdrop-filter: var(--flou);
+}
+
+.e5-table {
+    width: 100%;
+    min-width: 920px;
+    border-collapse: collapse;
+    font-size: var(--fs-md);
+}
+
+.e5-table :is(th, td) {
+    padding: var(--e3);
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* En-têtes en petites capitales, lignes serrées, coches en pastille : l'allure du premier tableau */
+.e5-table thead th {
+    padding-block: var(--e4);
+    border-bottom: 1px solid var(--filet);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--texte-discret);
+}
+
+.e5-table thead th:nth-child(2),
+.e5-table .e5-row th {
+    text-align: left;
+}
+
+.e5-table :is(th, td):first-child {
+    padding-left: var(--e5);
+    text-align: left;
+}
+
+.e5-col-id { width: 3.4rem; }
+.e5-col-period { width: 132px; }
+.e5-col-comp { width: 84px; }
+
+/* Catégorie : un filet à sa couleur ; les numéros et les coches la rappellent */
+.e5-table .e5-cat th {
+    padding: var(--e5) var(--e5) var(--e3);
+    border-top: 1.5px solid rgb(var(--cat));
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-align: left;
+    text-transform: uppercase;
+    color: rgb(var(--cat));             /* le titre à la couleur de sa catégorie */
+}
+
+.e5-cat-count {
+    margin-left: var(--e3);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+    color: var(--texte-discret);
+}
+
+.e5-table .e5-row > * {
+    border-top: 1px solid var(--filet);
+}
+
+.e5-table .e5-row {
+    transition: background-color var(--vite) var(--courbe);
+}
+
+.e5-table .e5-row:hover {
+    background: rgba(var(--cat), 0.06);
+}
+
+/* Numéro de la réalisation (A1, B2…) : le même dans le tableau et dans les preuves */
+.e5-id,
+.e5-table td.e5-id {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: rgb(var(--cat));
+}
+
+.e5-row-link {
+    font-weight: 600;
+    color: var(--texte-fort);
+}
+
+.e5-row-link:hover {
+    color: rgb(var(--cat));
+}
+
+.e5-docs {
+    display: block;
+    margin-top: var(--e1);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    color: var(--texte-discret);
+}
+
+.e5-table td.e5-period {
+    font-size: var(--fs-xs);
+    white-space: nowrap;
+    color: var(--texte-discret);
+}
+
+/* Coche : une pastille teintée à la couleur de la catégorie ; case vide : un point, pour suivre la
+   colonne de l'œil */
+.e5-check,
+.e5-empty {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--rayon-rond);
+    vertical-align: middle;
+}
+
+.e5-check {
+    border: 1px solid rgba(var(--cat), 0.45);
+    background: rgba(var(--cat), 0.14);
+}
+
+.e5-check::before {
+    content: '';
+    width: 13px;
+    height: 13px;
+    background: rgb(var(--cat));
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.e5-empty::before {
+    content: '';
+    width: 3px;
+    height: 3px;
+    border-radius: var(--rayon-rond);
+    background: var(--filet-fort);
+}
+
+/* Pied : nombre de réalisations par compétence */
+.e5-table tfoot :is(th, td) {
+    padding-block: var(--e4);
+    border-top: 1px solid var(--filet-fort);
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--texte-fort);
+}
+
+.e5-table tfoot th {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--texte-discret);
+}
+
+/* ---------- 4. Téléphone ---------- */
+/* Une fiche par réalisation : numéro à gauche, puis intitulé, période et seulement les compétences
+   cochées (libellé pris dans data-label). Les en-têtes deviennent une rangée de boutons de tri. */
+@media (max-width: 640px) {
+    .e5-table {
+        display: block;
+        min-width: 0;
+    }
+
+    .e5-table :is(colgroup, tfoot),
+    .e5-table .e5-row td:not(.e5-id, .e5-period, :has(.e5-check)) {
+        display: none;
+    }
+
+    .e5-table :is(thead, tbody, .e5-cat, .e5-cat th) {
+        display: block;
+    }
+
+    .e5-table thead tr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--e2) var(--e4);
+        padding: var(--e4);
+        border-bottom: 1px solid var(--filet);
+    }
+
+    .e5-table thead th:nth-child(n) {
+        padding: 0;
+    }
+
+    .e5-table thead th:nth-child(n) button {
+        flex-direction: row;
+        gap: var(--e2);
+    }
+
+    .e5-table .e5-cat th {
+        padding: var(--e5) var(--e4) var(--e2);
+    }
+
+    .e5-table .e5-row {
+        display: grid;
+        grid-template-columns: 2.6rem minmax(0, 1fr);
+        gap: var(--e1) 0;
+        padding: var(--e4);
+        border-top: 1px solid var(--filet);
+    }
+
+    .e5-table .e5-row > * {
+        grid-column: 2;
+        padding: 0;
+        border: none;
+        text-align: left;
+    }
+
+    .e5-table .e5-row td.e5-id {
+        grid-column: 1;
+        padding: 0;
+    }
+
+    .e5-table td:has(.e5-check) {
+        display: flex;
+        align-items: center;
+        gap: var(--e2);
+    }
+
+    .e5-table td:has(.e5-check)::after {
+        content: attr(data-label);
+        font-size: var(--fs-sm);
+    }
+
+    .e5-check {
+        flex: none;
+    }
+}
+
+/* ---------- 5. Preuves sous le tableau ---------- */
+.e5-details .group-head {
+    margin: var(--e7) 0 0;
+    padding-bottom: var(--e4);
+    color: rgb(var(--cat));
+}
+
+.e5-note {
+    border-top: 1px solid var(--filet);
+}
+
+.e5-details .e5-note:first-child {
+    border-top: none;
+}
+
+.e5-note:last-child {
+    border-bottom: 1px solid var(--filet);
+}
+
+/* Numéro, intitulé (prend la place libre), période, chevron */
+.e5-note summary {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e3);
+    padding-block: var(--e3);
+    font-weight: 500;
+    color: var(--texte-fort);
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--vite) var(--courbe);
+}
+
+.e5-note summary::-webkit-details-marker {
+    display: none;
+}
+
+.e5-note summary:hover {
+    color: rgb(var(--cat));
+}
+
+.e5-note summary .e5-id {
+    flex: none;
+    width: 2rem;
+}
+
+.e5-note-period {
+    flex: none;
+    margin-left: auto;
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    color: var(--texte-discret);
+}
+
+.e5-note summary::after {
+    content: '';
+    flex: none;
+    align-self: center;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--texte-discret);
+    border-bottom: 1.5px solid var(--texte-discret);
+    rotate: 45deg;
+    transition: rotate var(--vite) var(--courbe);
+}
+
+.e5-note[open] summary::after {
+    rotate: -135deg;
+}
+
+.e5-note-body {
+    display: grid;
+    gap: var(--e4);
+    margin: var(--e2) 0 var(--e5);
+    padding-left: calc(2rem + var(--e3));
+}
+
+.e5-note-body p {
+    max-width: var(--mesure);
+}
+
+.e5-files {
+    color: var(--texte-discret);
+}
+
+@media (max-width: 640px) {
+    /* La période passe sous l'intitulé, alignée avec lui */
+    .e5-note summary {
+        flex-wrap: wrap;
+    }
+
+    .e5-note summary > span:nth-child(2) {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .e5-note summary::after {
+        order: 1;
+    }
+
+    .e5-note-period {
+        order: 2;
+        flex-basis: 100%;
+        margin-left: 0;
+        padding-left: calc(2rem + var(--e3));
+    }
+
+    .e5-note-body {
+        padding-left: 0;
+    }
+}

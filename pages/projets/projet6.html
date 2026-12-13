@@ -10,105 +10,189 @@
     <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
     <meta property="og:title" content="Mini-SI d&#x27;entreprise · Corentin QUINIO">
     <meta property="og:description" content="Déploiement conteneurisé d&#x27;un mini-SI d&#x27;entreprise (AD, GPO, GLPI en LDAPS, Zabbix, Grafana, sauvegardes restic) par Corentin QUINIO, BTS SIO SISR.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/projets/projet6.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/projets/projet6.html">
     <link rel="icon" href="../../assets/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/composants.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/visionneuse.css">
+    <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/lignes.js" defer></script>
+    <script src="../../js/apparition.js" defer></script>
+    <script src="../../js/visionneuse.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../../css/v6.css">
+    <script src="../../js/v6.js" defer></script>
 </head>
-<body class="page-secondary">
+<body>
     <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
     <site-header></site-header>
 
-    <main>
+    <main id="contenu">
         <section aria-labelledby="project-title">
             <div class="container">
-                <a href="../projects.html" class="tag back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i>Toutes les réalisations</a>
+                <a href="../projects.html" class="back-link underline-draw">Toutes les réalisations</a>
 
-                <!-- En-tête de la fiche : présentation à gauche, faits clés à droite -->
-                <div class="split project-header">
-                    <div class="panel">
-                        <p class="kicker kicker--accent">Réalisation scolaire · lab</p>
-                        <i class="fas fa-cubes icon-lg" aria-hidden="true"></i>
+                <!-- En-tête de la fiche : présentation, puis faits clés -->
+                <div class="fiche-tete">
+                    <header class="page-hero">
+                        <p class="kicker">Réalisation scolaire · lab</p>
                         <h1 id="project-title">Déploiement d'un mini-SI d'entreprise conteneurisé</h1>
-                        <p class="project-lead">Monter et exploiter le SI d'une PME fictive, VEKTOR : annuaire, proxy imposé par GPO, helpdesk, supervision, logs centralisés et sauvegardes testées, sur des machines aux ressources limitées.</p>
-                    </div>
-                    <dl class="panel project-facts">
-                        <div class="tile"><dt class="eyebrow">Cadre</dt><dd>BTS SIO 2ᵉ année · TD transversal</dd></div>
-                        <div class="tile"><dt class="eyebrow">Périmètre</dt><dd>3 VM, 11 conteneurs</dd></div>
-                        <div class="tile"><dt class="eyebrow">Restauration testée</dt><dd>≈ 2 min</dd></div>
+                        <p>Monter et exploiter le SI d'une PME fictive, VEKTOR : annuaire, proxy imposé par GPO, helpdesk, supervision, logs centralisés et sauvegardes testées, sur des machines aux ressources limitées.</p>
+                    </header>
+                    <dl class="grid grid--3 grid--ruled project-facts">
+                        <div><dt class="label">Cadre</dt><dd>BTS SIO 2ᵉ année · TD transversal</dd></div>
+                        <div><dt class="label">Périmètre</dt><dd>3 VM, 11 conteneurs</dd></div>
+                        <div><dt class="label">Restauration testée</dt><dd>≈ 2 min</dd></div>
                     </dl>
                 </div>
 
                 <!-- Technologies utilisées -->
-                <ul class="tag-list project-tags" aria-label="Technologies utilisées"><li class="tag">Windows Server 2025</li><li class="tag">AD DS</li><li class="tag">AD CS</li><li class="tag">GPO</li><li class="tag">Squid</li><li class="tag">Docker Compose</li><li class="tag">GLPI</li><li class="tag">LDAPS</li><li class="tag">Zabbix</li><li class="tag">Grafana / Loki</li><li class="tag">MinIO</li><li class="tag">restic</li></ul>
+                <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Windows Server 2025</li><li>AD DS</li><li>AD CS</li><li>GPO</li><li>Squid</li><li>Docker Compose</li><li>GLPI</li><li>LDAPS</li><li>Zabbix</li><li>Grafana / Loki</li><li>MinIO</li><li>restic</li></ul>
 
-                <!-- Corps de la fiche : contexte, environnement, démarche, résultat, difficultés, compétences -->
-                <div class="grid grid--2">
-                    <article class="card">
-                        <h2>Contexte &amp; problématique</h2>
-                        <p>VEKTOR veut une identité centralisée, une navigation web contrôlée, un helpdesk, une supervision, des logs centralisés et des sauvegardes testées.</p>
-                        <p>Les ressources sont limitées : tout le socle applicatif tourne en conteneurs Docker sur un seul serveur Linux.</p>
-                    </article>
-                    <article class="card">
-                        <h2>Environnement</h2>
-                        <ul class="bullet-list"><li>Windows Server 2025 : AD DS, DNS, autorité de certification</li><li>Debian 13 : hôte Docker, une stack Compose par service</li><li>Client Windows 11 joint au domaine</li><li>Squid, GLPI + MariaDB, Zabbix + PostgreSQL, Grafana / Loki / Promtail, MinIO</li></ul>
-                    </article>
-                    <article class="card span-full">
-                        <h2>Démarche</h2>
-                        <p>L'ordre de construction suit les dépendances, et chaque brique est vérifiée avant de passer à la suivante.</p>
-                        <ol class="steps">
-                            <li><strong>Identité</strong> : domaine Active Directory, DNS contrôlé par les enregistrements SRV, contrôleur synchronisé sur une source de temps externe (Kerberos refuse un écart de plus de 5 minutes).</li>
-                            <li><strong>Accès web</strong> : GPO qui impose le proxy aux deux niveaux de Windows (navigateurs et services système), avec bouclage pour suivre la machine et verrouillage côté utilisateur ; Squid limité au réseau local et aux ports 80/443.</li>
-                            <li><strong>Helpdesk</strong> : GLPI branché sur l'AD en LDAPS grâce à une autorité de certification d'entreprise, compte de service en lecture seule, profil technicien donné selon le groupe AD ; catégories ITIL, 4 SLA et gabarit « Nouvelle arrivée ».</li>
-                            <li><strong>Observabilité</strong> : Zabbix 7.0 LTS sur le contrôleur et l'hôte Docker, alerte testée en coupant un agent ; logs système, conteneurs et proxy centralisés dans Grafana / Loki.</li>
-                            <li><strong>Continuité</strong> : sauvegarde nocturne chiffrée vers MinIO avec restic (dumps des bases et fichiers GLPI), rétention 7 jours + 4 semaines, puis vrai test de restauration.</li>
-                        </ol>
-                    </article>
-                    <article class="card card--highlight">
-                        <h2>Résultat</h2>
-                        <p>La chaîne fonctionne de bout en bout : un salarié ouvre sa session Windows, navigue via le proxy imposé et se connecte au helpdesk avec son compte AD.</p>
-                        <p>Un ticket supprimé volontairement a été restauré en environ 2 minutes (RTO), pour une perte maximale de 24 h de données (RPO). Les mises en situation et le tableau de bord Grafana n'ont pas pu être faits dans le temps imparti.</p>
-                    </article>
-                    <article class="card">
-                        <h2>Difficultés résolues</h2>
-                        <ul class="bullet-list">
-                            <li><strong>Page GLPI blanche</strong> : partition /var saturée ; données de Docker et de containerd déplacées.</li>
-                            <li><strong>Liaison LDAP refusée</strong> : le contrôleur exige la signature LDAP ; passage en LDAPS plutôt que d'affaiblir l'AD.</li>
-                            <li><strong>Agent Zabbix « indisponible »</strong> : réponses de 5 s causées par la résolution d'un nom inconnu ; liste des serveurs autorisés corrigée.</li>
-                        </ul>
-                    </article>
-                    <article class="card">
-                        <h2>Pistes d'amélioration</h2>
-                        <ul class="bullet-list"><li>Mots de passe sortis des fichiers Compose (secrets Docker, coffre)</li><li>Interfaces web derrière un reverse proxy HTTPS</li><li>Sauvegardes hors du serveur, règle 3-2-1</li></ul>
-                    </article>
-                    <article class="card">
-                        <h2>Compétences mobilisées</h2>
-                        <ul class="bullet-list"><li>Active Directory, DNS et GPO</li><li>Conteneurisation avec Docker Compose</li><li>PKI et LDAPS</li><li>Supervision et centralisation des logs</li><li>Sauvegarde et PRA (RPO / RTO)</li><li>Documentation technique</li></ul>
-                    </article>
-                    <!-- Capture : une image représentative, dans assets/projets/projet6/ -->
-                    <article class="card span-full">
-                        <h2>En image</h2>
+                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
+                <div class="doc">
+                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
+                    <section class="doc-captures" aria-label="Captures">
                         <figure class="figure">
                             <img src="../../assets/projets/projet6/conteneurs.webp" width="1800" height="527" loading="lazy" decoding="async" alt="Résultat de docker ps sur le serveur Debian : les 11 conteneurs du mini-SI sont démarrés">
                             <figcaption>Les 11 conteneurs du mini-SI en fonctionnement : MinIO, Promtail, Squid, Grafana, Loki, Zabbix, PostgreSQL, GLPI et MariaDB.</figcaption>
                         </figure>
-                    </article>
+                    </section>
+                    <div class="doc-corps">
+                        <div class="rows" data-reveal="cascade">
+                            <article>
+                                <h2>Contexte &amp; problématique</h2>
+                                <p>VEKTOR veut une identité centralisée, une navigation web contrôlée, un helpdesk, une supervision, des logs centralisés et des sauvegardes testées.</p>
+                                <p>Les ressources sont limitées : tout le socle applicatif tourne en conteneurs Docker sur un seul serveur Linux.</p>
+                            </article>
+                            <article>
+                                <h2>Démarche</h2>
+                                <p>L'ordre de construction suit les dépendances, et chaque brique est vérifiée avant de passer à la suivante.</p>
+                                <ol class="steps">
+                                    <li><strong>Identité</strong> : domaine Active Directory, DNS contrôlé par les enregistrements SRV, contrôleur synchronisé sur une source de temps externe (Kerberos refuse un écart de plus de 5 minutes).</li>
+                                    <li><strong>Accès web</strong> : GPO qui impose le proxy aux deux niveaux de Windows (navigateurs et services système), avec bouclage pour suivre la machine et verrouillage côté utilisateur ; Squid limité au réseau local et aux ports 80/443.</li>
+                                    <li><strong>Helpdesk</strong> : GLPI branché sur l'AD en LDAPS grâce à une autorité de certification d'entreprise, compte de service en lecture seule, profil technicien donné selon le groupe AD ; catégories ITIL, 4 SLA et gabarit « Nouvelle arrivée ».</li>
+                                    <li><strong>Observabilité</strong> : Zabbix 7.0 LTS sur le contrôleur et l'hôte Docker, alerte testée en coupant un agent ; logs système, conteneurs et proxy centralisés dans Grafana / Loki.</li>
+                                    <li><strong>Continuité</strong> : sauvegarde nocturne chiffrée vers MinIO avec restic (dumps des bases et fichiers GLPI), rétention 7 jours + 4 semaines, puis vrai test de restauration.</li>
+                                </ol>
+                            </article>
+                            <article class="row--key">
+                                <h2>Résultat</h2>
+                                <p>La chaîne fonctionne de bout en bout : un salarié ouvre sa session Windows, navigue via le proxy imposé et se connecte au helpdesk avec son compte AD.</p>
+                                <p>Un ticket supprimé volontairement a été restauré en environ 2 minutes (RTO), pour une perte maximale de 24 h de données (RPO). Les mises en situation et le tableau de bord Grafana n'ont pas pu être faits dans le temps imparti.</p>
+                            </article>
+                            <article>
+                                <h2>Difficultés résolues</h2>
+                                <ul class="bullet-list">
+                                    <li><strong>Page GLPI blanche</strong> : partition /var saturée ; données de Docker et de containerd déplacées.</li>
+                                    <li><strong>Liaison LDAP refusée</strong> : le contrôleur exige la signature LDAP ; passage en LDAPS plutôt que d'affaiblir l'AD.</li>
+                                    <li><strong>Agent Zabbix « indisponible »</strong> : réponses de 5 s causées par la résolution d'un nom inconnu ; liste des serveurs autorisés corrigée.</li>
+                                </ul>
+                            </article>
+                            <article>
+                                <h2>Pistes d'amélioration</h2>
+                                <ul class="bullet-list"><li>Mots de passe sortis des fichiers Compose (secrets Docker, coffre)</li><li>Interfaces web derrière un reverse proxy HTTPS</li><li>Sauvegardes hors du serveur, règle 3-2-1</li></ul>
+                            </article>
+                        </div>
+                        <aside class="doc-repere" aria-label="Repères">
+                            <div>
+                                <h2>Environnement</h2>
+                                <ul class="bullet-list"><li>Windows Server 2025 : AD DS, DNS, autorité de certification</li><li>Debian 13 : hôte Docker, une stack Compose par service</li><li>Client Windows 11 joint au domaine</li><li>Squid, GLPI + MariaDB, Zabbix + PostgreSQL, Grafana / Loki / Promtail, MinIO</li></ul>
+                            </div>
+                            <div>
+                                <h2>Compétences mobilisées</h2>
+                                <ul class="bullet-list"><li>Active Directory, DNS et GPO</li><li>Conteneurisation avec Docker Compose</li><li>PKI et LDAPS</li><li>Supervision et centralisation des logs</li><li>Sauvegarde et PRA (RPO / RTO)</li><li>Documentation technique</li></ul>
+                            </div>
+                        </aside>
+                    </div>
                 </div>
+
+                <!-- Une sous-partie par brique : les lignes A1 à A4 du tableau E5, avec leurs captures -->
+                <section class="briques" aria-labelledby="briques-title">
+                    <h2 id="briques-title" class="section-title section-title--sm">Brique par brique</h2>
+                    <div class="grid" data-reveal="cascade">
+                        <article class="brique" id="brique-a1">
+                            <h3><a class="brique-id" href="../tableau-e5.html#A1" title="Voir la ligne A1 du tableau E5">A1</a>Annuaire Active Directory et filtrage web par proxy (GPO, Squid)</h3>
+                            <p>Pour une PME fictive, j&#x27;ai monté le domaine Active Directory avec son DNS et son autorité de certification, puis imposé un proxy Squid à tous les postes par GPO : la navigation est limitée au web et journalisée.</p>
+                            <div class="shots shots--large">
+                                <figure class="shot">
+                                    <a href="../../assets/preuves/A1/annuaire-ad.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves/A1/annuaire-ad.webp" width="1242" height="1246" loading="lazy" decoding="async" alt="Console Utilisateurs et ordinateurs Active Directory : OU VEKTOR avec Computer, Group et User, et vérification en PowerShell"></a>
+                                    <figcaption>L&#x27;annuaire : l&#x27;OU VEKTOR et ses sous-OU, vérifiées en PowerShell.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves/A1/gpo-proxy.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves/A1/gpo-proxy.webp" width="1422" height="1398" loading="lazy" decoding="async" alt="GPO_Proxy-Standard liée à l&#x27;OU Computer, avec le traitement par bouclage activé en mode Fusionner"></a>
+                                    <figcaption>La GPO du proxy, liée aux ordinateurs, avec le bouclage en mode Fusionner.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves/A1/proxy-verrouille.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves/A1/proxy-verrouille.webp" width="1176" height="598" loading="lazy" decoding="async" alt="Sur le poste client : réglages du proxy grisés et clé de registre ProxyServer présente après gpupdate"></a>
+                                    <figcaption>Sur le poste : le proxy est imposé et grisé après gpupdate.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves/A1/journal-squid.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves/A1/journal-squid.webp" width="1600" height="447" loading="lazy" decoding="async" alt="Journal d&#x27;accès de Squid pendant une navigation vers Wikipédia depuis le poste client"></a>
+                                    <figcaption>Le journal de Squid enregistre la navigation du poste.</figcaption>
+                                </figure>
+                            </div>
+                        </article>
+                        <article class="brique" id="brique-a2">
+                            <h3><a class="brique-id" href="../tableau-e5.html#A2" title="Voir la ligne A2 du tableau E5">A2</a>Helpdesk GLPI relié à l&#x27;Active Directory en LDAPS</h3>
+                            <p>Les salariés ouvrent leurs tickets avec leur compte du domaine. GLPI interroge l&#x27;annuaire en LDAPS (chiffré) plutôt que d&#x27;affaiblir la sécurité du contrôleur de domaine. Les techniciens reçoivent leurs droits par un groupe, et quatre SLA fixent les délais.</p>
+                            <div class="shots shots--large">
+                                <figure class="shot">
+                                    <a href="../../assets/preuves/A2/test-ldaps.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves/A2/test-ldaps.webp" width="658" height="392" loading="lazy" decoding="async" alt="Test de l&#x27;annuaire dans GLPI : connexion au port 636, base DN, bind et recherche réussis"></a>
+                                    <figcaption>Test de l&#x27;annuaire en LDAPS (port 636) : toutes les étapes réussies.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves/A2/profil-technicien.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves/A2/profil-technicien.webp" width="1382" height="414" loading="lazy" decoding="async" alt="Utilisateur du groupe GG-IT connecté à GLPI avec le profil Technician"></a>
+                                    <figcaption>Un membre du groupe GG-IT reçoit seul le profil Technician.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves/A2/sla.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves/A2/sla.webp" width="1096" height="494" loading="lazy" decoding="async" alt="Les quatre SLA du niveau de service Support CORP : prise en charge et résolution des incidents et des demandes"></a>
+                                    <figcaption>Les 4 SLA : délais de prise en charge et de résolution.</figcaption>
+                                </figure>
+                            </div>
+                        </article>
+                        <article class="brique" id="brique-a3">
+                            <h3><a class="brique-id" href="../tableau-e5.html#A3" title="Voir la ligne A3 du tableau E5">A3</a>Supervision Zabbix et journaux centralisés (Grafana, Loki)</h3>
+                            <p>Zabbix surveille les serveurs et alerte si un agent ne répond plus ou si la mémoire dépasse 85 % ; j&#x27;ai testé l&#x27;alerte en coupant un agent. Les journaux du système, des conteneurs et du proxy sont regroupés dans Grafana grâce à Loki.</p>
+                            <div class="shots shots--large">
+                                <figure class="shot">
+                                    <a href="../../assets/preuves/A3/zabbix-hotes.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves/A3/zabbix-hotes.webp" width="1592" height="546" loading="lazy" decoding="async" alt="Zabbix : les deux hôtes supervisés, le serveur Linux et le contrôleur de domaine, avec l&#x27;agent disponible"></a>
+                                    <figcaption>Les deux serveurs supervisés par Zabbix.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves/A3/zabbix-alerte.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves/A3/zabbix-alerte.webp" width="1588" height="748" loading="lazy" decoding="async" alt="Zabbix : alerte « agent non disponible » sur le contrôleur de domaine après l&#x27;arrêt volontaire de l&#x27;agent"></a>
+                                    <figcaption>L&#x27;alerte levée quand j&#x27;ai coupé l&#x27;agent du contrôleur de domaine.</figcaption>
+                                </figure>
+                            </div>
+                        </article>
+                        <article class="brique" id="brique-a4">
+                            <h3><a class="brique-id" href="../tableau-e5.html#A4" title="Voir la ligne A4 du tableau E5">A4</a>Sauvegarde chiffrée et restauration testée (restic, MinIO)</h3>
+                            <p>Chaque nuit, les bases sont exportées puis sauvegardées et chiffrées par restic vers MinIO, avec 7 jours et 4 semaines de rétention. J&#x27;ai fait une vraie restauration : le service revient en 2 minutes environ, avec au plus 24 heures de données perdues.</p>
+                            <div class="shots shots--large">
+                                <figure class="shot">
+                                    <a href="../../assets/preuves/A4/sauvegarde-restic.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves/A4/sauvegarde-restic.webp" width="1600" height="837" loading="lazy" decoding="async" alt="Exécution du script de sauvegarde : dépôt restic créé sur MinIO, instantané enregistré, rétention 7 jours et 4 semaines"></a>
+                                    <figcaption>Le script de sauvegarde : instantané chiffré et rétention appliquée.</figcaption>
+                                </figure>
+                            </div>
+                        </article>
+                    </div>
+                </section>
 
                 <!-- Liens vers la réalisation précédente et la suivante -->
                 <nav class="project-nav divided" aria-label="Autres réalisations">
-                <a href="projet5.html"><span class="eyebrow">← Précédente</span>Bornes de congés</a>
-                <a class="next" href="projet7.html"><span class="eyebrow">Suivante →</span>VPN OpenVPN + AD</a>
+                <a href="../projects.html"><span class="label"><span class="fleche fleche--gauche" aria-hidden="true"></span> Précédente</span>Toutes les réalisations</a>
+                <a class="next" href="projet13.html"><span class="label">Suivante <span class="fleche" aria-hidden="true"></span></span>MicroTech</a>
                 </nav>
             </div>
         </section>
     </main>
 
     <site-footer></site-footer>
-
-    <script src="../../js/script.js"></script>
 </body>
 </html>

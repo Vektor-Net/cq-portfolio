@@ -1,0 +1,332 @@
+/* fiche.css — commun aux fiches de réalisation (pages/projets/projetN.html) : une mini fiche de documentation.
+ *
+ * Sommaire :
+ *  1. En-tête (.fiche-tete) : retour, titre, accroche, bande des faits clés, technologies
+ *  2. Captures d'abord, en grand (.doc-captures)
+ *  3. Texte en une colonne (.rows) et rail des repères (.doc-repere)
+ *  4. Briques : sous-parties d'une réalisation, avec leurs captures (mini-SI)
+ *  5. Navigation précédente / suivante
+ */
+
+/* ---------- 1. En-tête ---------- */
+.back-link {
+    display: inline-block;
+    margin-bottom: var(--e6);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    color: var(--texte-discret);
+}
+
+.back-link::before {
+    content: '← ';
+}
+
+.fiche-tete .page-hero {
+    margin-bottom: var(--e6);
+}
+
+.fiche-tete .page-hero h1 {
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+}
+
+/* Faits clés : une bande entre deux filets, libellés en chasse fixe */
+.project-facts {
+    gap: 0;
+    border-block: 1px solid var(--filet);
+}
+
+.project-facts > * {
+    padding: var(--e4) var(--e5);
+    border-top: none;
+    border-left: 1px solid var(--filet);
+}
+
+.project-facts > :first-child {
+    padding-left: 0;
+    border-left: none;
+}
+
+.project-facts dt {
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.project-facts dd {
+    margin-top: var(--e1);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--texte-fort);
+}
+
+.project-tags {
+    margin: var(--e4) 0 var(--e7);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+}
+
+/* ---------- 2. Captures ---------- */
+/* Les preuves avant le texte : la première occupe les deux tiers (format d'un écran, rien n'est
+   rogné), les autres à côté et dessous. Un clic ouvre la visionneuse. */
+.doc-captures {
+    margin-bottom: var(--e8);
+}
+
+.doc-captures > .shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.doc-captures > .shots > :only-child {
+    grid-column: 1 / -1;
+}
+
+.doc-captures > .shots > :only-child img {
+    aspect-ratio: 16 / 8;
+}
+
+.doc-captures > .shots:has(> :nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+}
+
+.doc-captures > .shots:has(> :nth-child(3)) > :first-child {
+    grid-area: span 2 / span 2;
+}
+
+.doc-captures > .shots:has(> :nth-child(3)) > :first-child img {
+    aspect-ratio: 16 / 9;
+}
+
+.doc-captures .more {
+    margin-top: var(--e4);
+}
+
+.doc-captures .more .shots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ---------- 3. Texte et repères ---------- */
+.doc-corps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: var(--e8);
+    align-items: start;
+}
+
+/* Les parties elles-mêmes (.rows) : composants.css */
+/* Le résultat : l'encadré « à retenir », sur du verre, trait d'accent à gauche */
+.rows > .row--key {
+    padding: var(--e5) var(--e6);
+    border: 1px solid var(--lisere);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 var(--rayon) var(--rayon) 0;
+    background: rgba(var(--rgb-accent), 0.06);
+}
+
+.rows > .row--key + * {
+    padding-top: 0;
+    border-top: none;
+}
+
+.rows > .row--key > h2 {
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.rows > .row--key > p:first-of-type {
+    font-size: var(--fs-lg);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--texte-fort);
+}
+
+/* Difficultés : un tableau à deux colonnes, le problème à gauche, sa solution à droite */
+.row--pairs ul {
+    display: block;
+}
+
+.row--pairs li {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--e5);
+    max-width: none;
+    padding: var(--e3) 0;
+    border-top: 1px solid var(--filet);
+    font-size: var(--fs-md);
+    line-height: 1.55;
+    color: var(--texte-discret);
+}
+
+.row--pairs li:first-child {
+    border-top: none;
+}
+
+.row--pairs li::before {
+    display: none;
+}
+
+.rows > .note {
+    padding: var(--e5);
+}
+
+/* Rail des repères (environnement, compétences) : il reste à l'écran pendant la lecture */
+.doc-repere {
+    position: sticky;
+    top: calc(var(--entete) + var(--e5));
+    display: grid;
+    gap: var(--e5);
+    padding: var(--e5);
+    border: 1px solid var(--lisere);
+    border-radius: var(--rayon-l);
+    background: var(--verre);
+    backdrop-filter: var(--flou);
+}
+
+.doc-repere h2 {
+    margin-bottom: var(--e3);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.doc-repere li {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+}
+
+.doc-repere > div + div {
+    padding-top: var(--e5);
+    border-top: 1px solid var(--filet);
+}
+
+/* ---------- 4. Briques ---------- */
+/* Une brique par ligne du tableau E5 : son numéro en chasse fixe mène à la ligne */
+.briques {
+    margin-top: var(--e8);
+    padding-top: var(--e7);
+    border-top: 1px solid var(--filet);
+}
+
+.briques .grid {
+    gap: 0;
+}
+
+.brique {
+    display: grid;
+    gap: var(--e4);
+    padding-block: var(--e6);
+    border-top: 1px solid var(--filet);
+    scroll-margin-top: calc(var(--entete) + var(--e4));
+}
+
+.brique:first-child {
+    border-top: none;
+}
+
+.brique h3 {
+    font-size: var(--fs-xl);
+}
+
+.brique > p {
+    max-width: var(--mesure);
+}
+
+.brique-id {
+    margin-right: var(--e3);
+    font-family: var(--police-mono);
+    font-size: var(--fs-md);
+    font-weight: 400;
+    color: rgb(var(--rgb-cat2));
+}
+
+/* ---------- 5. Navigation précédente / suivante ---------- */
+.project-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--e5);
+    margin-top: var(--e8);
+    padding-top: var(--e5);
+    border-top: 1px solid var(--filet);
+}
+
+.project-nav a {
+    display: grid;
+    gap: var(--e1);
+    max-width: 48%;
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    color: var(--texte-fort);
+}
+
+.project-nav a .label {
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+}
+
+.project-nav a:is(:hover, :focus-visible) {
+    color: var(--accent);
+}
+
+.project-nav .next {
+    margin-left: auto;
+    text-align: right;
+}
+
+@media (max-width: 960px) {
+    .doc-corps {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--e6);
+    }
+
+    .doc-repere {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .project-facts > * {
+        padding: var(--e3) 0;
+        border-top: 1px solid var(--filet);
+        border-left: none;
+    }
+
+    .project-facts > :first-child {
+        border-top: none;
+    }
+
+    .doc-captures > .shots,
+    .doc-captures > .shots:has(> :nth-child(3)),
+    .doc-captures .more .shots {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .doc-captures > .shots:has(> :nth-child(3)) > :first-child {
+        grid-area: auto;
+    }
+
+    .row--pairs li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--e1);
+    }
+
+    .project-nav {
+        flex-direction: column;
+    }
+
+    .project-nav a {
+        max-width: none;
+    }
+
+    .project-nav .next {
+        text-align: left;
+    }
+}

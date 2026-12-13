@@ -1,0 +1,366 @@
+/* entreprise.css — propre à pages/briefcase.html.
+ *
+ * Sommaire :
+ *  1. Ouverture : logo, présentation, chiffres clés qui comptent (js/compteur.js)
+ *  2. Le groupe : texte et cycle de vie en cercle, carte du monde
+ *  3. Le site : photo, texte, équipes
+ *  4. Missions et outils
+ */
+
+/* ---------- 1. Ouverture ---------- */
+.company-opening {
+    display: grid;
+    align-content: center;
+    gap: var(--e7);
+    min-height: calc(100svh - var(--entete) - 2 * var(--e8));
+}
+
+.company-hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--e8);
+    align-items: center;
+}
+
+.company-logo {
+    width: clamp(9rem, 20vw, 15rem);
+    animation: monte var(--lent) var(--courbe) backwards;
+}
+
+.company-hero p {
+    max-width: 34rem;
+    padding-left: var(--e6);
+    border-left: 1px solid var(--filet-fort);
+    font-size: var(--fs-xl);
+    line-height: 1.45;
+    color: var(--texte-fort);
+    animation: monte var(--lent) var(--courbe) 0.1s backwards;
+}
+
+/* Chiffres clés : une bande entre deux filets, les cases séparées par des filets verticaux */
+.figures {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-block: 1px solid var(--filet);
+}
+
+.figures li {
+    display: grid;
+    gap: var(--e1);
+    padding: var(--e5) var(--e5);
+    border-left: 1px solid var(--filet);
+}
+
+.figures li:first-child {
+    padding-left: 0;
+    border-left: none;
+}
+
+.figures strong {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+}
+
+.figures span {
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    color: var(--texte-discret);
+}
+
+/* ---------- 2. Le groupe ---------- */
+.company-opening + .company-block {
+    margin-top: var(--e8);
+}
+
+.group-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--e8);
+    align-items: center;
+}
+
+.group-intro .prose p {
+    font-size: var(--fs-lg);
+}
+
+/* Cycle de vie : cinq nœuds sur un anneau (le cycle se referme), un paquet qui en fait le tour.
+   Chaque nœud est placé par sin/cos de son angle ; son nom est à l'extérieur. */
+.cycle {
+    --d: 12rem;
+    position: relative;
+    width: var(--d);
+    height: var(--d);
+    margin: var(--e6) 6rem;
+    border: 1px solid rgba(var(--rgb-accent), 0.45);
+    border-radius: 50%;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--texte-fort);
+}
+
+/* Le paquet : un point entier, posé sur le trait de l'anneau, qui tourne autour du centre et passe
+   par-dessus les nœuds. (Avant : un point peint sur un calque, coupé en deux et décalé du trait.) */
+.cycle::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: calc(50% - 3.5px);
+    z-index: 1;
+    width: 7px;
+    height: 7px;
+    border-radius: var(--rayon-rond);
+    background: rgb(var(--rgb-blanc));
+    transform-origin: 50% calc(var(--d) / 2 + 3px);
+    animation: cycle-tour 9s linear infinite;
+}
+
+@keyframes cycle-tour {
+    to { rotate: 1turn; }
+}
+
+.cycle::after {
+    content: 'Cycle de vie';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-discret);
+}
+
+.cycle li {
+    position: absolute;
+    top: calc(50% - var(--d) / 2 * cos(var(--angle, 0deg)));
+    left: calc(50% + var(--d) / 2 * sin(var(--angle, 0deg)));
+}
+
+.cycle li:nth-child(2) { --angle: 72deg; }
+.cycle li:nth-child(3) { --angle: 144deg; }
+.cycle li:nth-child(4) { --angle: 216deg; }
+.cycle li:nth-child(5) { --angle: 288deg; }
+
+.cycle li::before {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: var(--rayon-rond);
+    background: var(--accent);
+    outline: 4px solid var(--fond);
+    translate: -50% -50%;
+}
+
+.cycle span {
+    position: absolute;
+    top: 0;
+    white-space: nowrap;
+    translate: var(--e4) -50%;
+}
+
+.cycle li:nth-child(1) span { translate: -50% calc(-100% - var(--e3)); }
+.cycle li:nth-child(n+4) span { translate: calc(-100% - var(--e4)) -50%; }
+
+.world-map {
+    margin-top: var(--e8);
+}
+
+.world-map img {
+    width: 100%;
+}
+
+.world-map figcaption {
+    margin-top: var(--e3);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    color: var(--texte-discret);
+}
+
+/* ---------- 3. Le site ---------- */
+/* Trois équipes, trois couleurs de catégorie */
+/* Mon site : le titre sur toute la largeur, puis la photo (un peu plus large) et le texte, alignés en haut */
+.site-corps {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--e7);
+    align-items: start;
+}
+
+.site-corps .prose > :first-child {
+    margin-top: 0;
+}
+
+@media (max-width: 860px) {
+    .site-corps {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--e6);
+    }
+}
+
+/* Équipes informatiques : un petit titre, puis une ligne par équipe */
+.prose > .label {
+    margin-top: var(--e6);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.teams {
+    display: grid;
+    margin-top: var(--e3);
+}
+
+/* Une équipe par ligne : l'effectif à sa couleur, puis le nom et une précision */
+.teams li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--e3);
+    padding-block: var(--e2);
+    border-top: 1px solid var(--filet);
+}
+
+.teams strong {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: rgb(var(--cat));
+}
+
+.teams span {
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+    color: var(--texte-discret);
+}
+
+.teams b {
+    margin-right: var(--e2);
+    font-weight: 600;
+    color: var(--texte-fort);
+}
+
+/* ---------- 4. Missions et outils ---------- */
+/* Deux colonnes ; chaque mission porte, à gauche, le filet de son domaine (trois couleurs) */
+.missions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e6) var(--e8);
+}
+
+.missions > li {
+    display: grid;
+    align-content: start;
+    gap: var(--e2);
+    padding-left: var(--e5);
+    border-left: 1.5px solid rgb(var(--cat));
+}
+
+.missions h3 {
+    font-size: var(--fs-lg);
+}
+
+.missions p {
+    font-size: var(--fs-md);
+}
+
+.toolbox {
+    margin-top: var(--e7);
+    padding-top: var(--e5);
+    border-top: 1px solid var(--filet);
+}
+
+.toolbox h3 {
+    margin-bottom: var(--e2);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte-discret);
+}
+
+.toolbox .chips {
+    font-size: var(--fs-md);
+    color: var(--texte);
+}
+
+@media (max-width: 860px) {
+    .company-opening {
+        min-height: 0;
+    }
+
+    .company-hero,
+    .group-intro {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--e6);
+    }
+
+    .company-hero p {
+        padding: 0;
+        border: none;
+    }
+
+    .figures {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .figures li:nth-child(odd) {
+        padding-left: 0;
+        border-left: none;
+    }
+
+    .figures li:nth-child(n+3) {
+        border-top: 1px solid var(--filet);
+    }
+
+    .cycle {
+        justify-self: center;
+    }
+
+    .missions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Petit téléphone : plus la place pour les noms autour de l'anneau, le cycle devient une liste */
+@media (max-width: 460px) {
+    .cycle {
+        display: grid;
+        gap: var(--e3);
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding-left: var(--e5);
+        border: none;
+        border-left: 1px solid rgba(var(--rgb-accent), 0.45);
+        border-radius: 0;
+        justify-self: stretch;
+    }
+
+    .cycle::before,
+    .cycle::after {
+        display: none;
+    }
+
+    .cycle li,
+    .cycle span {
+        position: relative;
+        top: auto;
+        left: auto;
+        translate: none !important;
+    }
+
+    .cycle li::before {
+        top: 0.8em;
+        left: calc(-1 * var(--e5));
+    }
+}

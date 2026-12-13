@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLAN imprimantes · Corentin QUINIO</title>
+    <meta name="description" content="Le réseau des imprimantes n&#x27;avait plus d&#x27;adresses libres. J&#x27;ai propagé le nouveau VLAN sur des switchs Aruba et D-Link en production, en deux interventions, sans couper les autres réseaux.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
+    <meta property="og:title" content="VLAN imprimantes · Corentin QUINIO">
+    <meta property="og:description" content="Le réseau des imprimantes n&#x27;avait plus d&#x27;adresses libres. J&#x27;ai propagé le nouveau VLAN sur des switchs Aruba et D-Link en production, en deux interventions, sans couper les autres réseaux.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/projets/projet10.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/projets/projet10.html">
+    <link rel="icon" href="../../assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/composants.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/visionneuse.css">
+    <link rel="stylesheet" href="../../css/pages/fiche.css">
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/lignes.js" defer></script>
+    <script src="../../js/apparition.js" defer></script>
+    <script src="../../js/visionneuse.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../../css/v6.css">
+    <script src="../../js/v6.js" defer></script>
+</head>
+<body>
+    <site-header></site-header>
+
+    <main id="contenu">
+        <section aria-labelledby="project-title">
+            <div class="container">
+                <a href="../projects.html" class="back-link underline-draw">Toutes les réalisations</a>
+
+                <div class="fiche-tete">
+                    <header class="page-hero">
+                        <p class="kicker">Entreprise · Fait, tests à finir</p>
+                        <h1 id="project-title">Nouveau VLAN imprimantes : du switch de tête jusqu&#x27;aux prises</h1>
+                        <p>Le réseau des imprimantes n&#x27;avait plus d&#x27;adresses libres. J&#x27;ai propagé le nouveau VLAN sur des switchs Aruba et D-Link en production, en deux interventions, sans couper les autres réseaux.</p>
+                    </header>
+                    <dl class="grid grid--3 grid--ruled project-facts">
+                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, 30/11 et 09/12/2026</dd></div>
+                        <div><dt class="label">Switchs</dt><dd>5, deux constructeurs</dd></div>
+                        <div><dt class="label">Coupure</dt><dd>Aucune</dd></div>
+                    </dl>
+                </div>
+
+                <ul class="chips project-tags" aria-label="Technologies utilisées"><li>VLAN</li><li>Aruba AOS-CX</li><li>D-Link</li><li>LLDP</li><li>LACP</li><li>NetBox</li><li>Zabbix</li></ul>
+
+                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
+                <div class="doc">
+                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
+                    <div class="doc-corps">
+                        <div class="rows" data-reveal="cascade">
+                            <article>
+                                <h2>Contexte &amp; problématique</h2>
+                                <p>Le site est découpé en VLAN (postes, usine, Wi-Fi, imprimantes). L'ancien VLAN imprimantes est plein : un nouveau est déclaré dans NetBox ; le routage et le DHCP sur le pare-feu sont faits par un collègue.</p><p>Mon rôle : amener ce VLAN jusqu'aux prises, puis répondre à une demande de brassage pour les équipements d'un client.</p>
+                            </article>
+                            <article>
+                                <h2>Démarche</h2>
+                                <ol class="steps"><li><strong>Retrouver le chemin</strong> : sans LLDP, par les tables d'adresses MAC des switchs, recoupées avec la carte Zabbix ; avec LLDP le 09/12.</li><li><strong>Vérifier avant de taper</strong> : sur Aruba, ajouter un VLAN à un lien en « allowed all » remplacerait la liste et couperait les autres. Ces liens-là sont laissés intacts.</li><li><strong>Propager</strong> : création du VLAN, ajout sur les liens montants, vérification par <code>show vlan</code>, sauvegarde après chaque étape.</li><li><strong>Configurer les prises</strong> : table prise murale ↔ port, 3 prises imprimantes et 1 prise client basculées, état avant / après capturé.</li><li>Switch injoignable à distance : intervention en console série plutôt qu'un redémarrage qui aurait coupé la cascade.</li><li>Plan de retour arrière écrit pour chaque switch, ticket clôturé avec une réponse en tableau.</li></ol>
+                            </article>
+                            <article class="row--key">
+                                <h2>Résultat</h2>
+                                <p>Nouveau VLAN disponible jusqu'aux prises sur trois switchs d'accès, sans coupure. Demande de brassage résolue le 09/12/2026.</p><p>4 anomalies de configuration relevées en chemin, remontées au responsable.</p>
+                            </article>
+                            <article class="row--pairs">
+                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li><strong>Chemin réseau non documenté, pas de LLDP</strong> → traçage par les tables MAC</li><li><strong>Aruba remplace une liste « all », D-Link ajoute</strong> → état vérifié avant chaque commande</li><li><strong>Switch injoignable mais fonctionnel</strong> → console série</li><li><strong>Sauvegarde en échec sur les D-Link</strong> → point ouvert, signalé au responsable</li></ul>
+                            </article>
+                        </div>
+                        <aside class="doc-repere" aria-label="Repères">
+                            <div>
+                                <h2>Environnement</h2>
+                                <ul class="bullet-list"><li>Switch de tête et de distribution Aruba (AOS-CX)</li><li>Switchs d'accès D-Link et Aruba</li><li>NetBox (inventaire des adresses), Zabbix (cartes)</li><li>GLPI pour la demande</li></ul>
+                            </div>
+                            <div>
+                                <h2>Compétences mobilisées</h2>
+                                <ul class="bullet-list"><li>Configuration de switchs (deux constructeurs)</li><li>Méthode en production (vérifier, sauvegarder, retour arrière)</li><li>Documentation réseau (NetBox, Zabbix)</li><li>Traitement d'une demande GLPI</li></ul>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+
+                <nav class="project-nav divided" aria-label="Autres réalisations">
+                <a href="projet19.html"><span class="label"><span class="fleche fleche--gauche" aria-hidden="true"></span> Précédente</span>Zabbix et NetBox</a>
+                <a class="next" href="projet20.html"><span class="label">Suivante <span class="fleche" aria-hidden="true"></span></span>SharePoint Online</a>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <site-footer></site-footer>
+</body>
+</html>

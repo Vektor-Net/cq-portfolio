@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPO de désinstallation · Corentin QUINIO</title>
+    <meta name="description" content="Un script PowerShell lancé au démarrage par GPO retire les logiciels interdits par la sécurité, sans fenêtre, supprime leurs raccourcis, vérifie le résultat et le journalise.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
+    <meta property="og:title" content="GPO de désinstallation · Corentin QUINIO">
+    <meta property="og:description" content="Un script PowerShell lancé au démarrage par GPO retire les logiciels interdits par la sécurité, sans fenêtre, supprime leurs raccourcis, vérifie le résultat et le journalise.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/projets/projet9.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/projets/projet9.html">
+    <link rel="icon" href="../../assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/composants.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/visionneuse.css">
+    <link rel="stylesheet" href="../../css/pages/fiche.css">
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/lignes.js" defer></script>
+    <script src="../../js/apparition.js" defer></script>
+    <script src="../../js/visionneuse.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../../css/v6.css">
+    <script src="../../js/v6.js" defer></script>
+</head>
+<body>
+    <site-header></site-header>
+
+    <main id="contenu">
+        <section aria-labelledby="project-title">
+            <div class="container">
+                <a href="../projects.html" class="back-link underline-draw">Toutes les réalisations</a>
+
+                <div class="fiche-tete">
+                    <header class="page-hero">
+                        <p class="kicker">Entreprise · En production</p>
+                        <h1 id="project-title">Désinstallation silencieuse des logiciels interdits par GPO</h1>
+                        <p>Un script PowerShell lancé au démarrage par GPO retire les logiciels interdits par la sécurité, sans fenêtre, supprime leurs raccourcis, vérifie le résultat et le journalise.</p>
+                    </header>
+                    <dl class="grid grid--3 grid--ruled project-facts">
+                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, juin – juil. 2026</dd></div>
+                        <div><dt class="label">Cibles</dt><dd>4 logiciels, dont Office 2010</dd></div>
+                        <div><dt class="label">Version</dt><dd>1.4 en production depuis le 01/07/2026</dd></div>
+                    </dl>
+                </div>
+
+                <ul class="chips project-tags" aria-label="Technologies utilisées"><li>PowerShell</li><li>GPO</li><li>Windows Installer</li><li>Active Directory</li></ul>
+
+                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
+                <div class="doc">
+                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
+                    <div class="doc-corps">
+                        <div class="rows" data-reveal="cascade">
+                            <article>
+                                <h2>Contexte &amp; problématique</h2>
+                                <p>La sécurité de Cordon Group interdit certains logiciels encore présents sur une partie du parc : un outil de prise en main non autorisé, d'anciennes suites Office. L'inventaire de juillet 2026 compte 455 postes concernés, dont 49 en Office 2010.</p><p>Il fallait les retirer sans passer sur chaque poste, sans gêner l'utilisateur ni bloquer le démarrage, et en gardant une trace.</p>
+                            </article>
+                            <article>
+                                <h2>Démarche</h2>
+                                <ol class="steps"><li>Commencer petit : un logiciel, 4 postes, pour valider la méthode.</li><li>Cibler étroitement : OU dédiée <strong>et</strong> groupe dédié, déploiement par vagues. Une GPO sur tout le parc a été écartée : un bug toucherait tout le monde.</li><li>Écrire le script piloté par une simple liste : un autre technicien ajoute un logiciel en une ligne.</li><li>Trois voies de désinstallation : msiexec, programme d'Office avec un fichier de réponse silencieux, exécutable du logiciel.</li><li>Décider du résultat par une relecture du registre, pas par le code retour ; ne rien écrire si rien n'est trouvé.</li><li>Tester en SYSTEM sur une machine dédiée, puis pilote, puis vagues.</li></ol>
+                            </article>
+                            <article class="row--key">
+                                <h2>Résultat</h2>
+                                <p>Version 1.4 en production depuis le 01/07/2026 : 4 cibles, sans fenêtre, avec un journal par poste.</p><p>Le 09/12/2026, j'ai trouvé pourquoi la GPO était refusée sur le poste de test (compte ordinateur absent du groupe), corrigé, puis vérifié avec gpresult.</p>
+                            </article>
+                            <article class="row--pairs">
+                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li><strong>Office 2010 échoue toujours en 1603 par msiexec</strong> → programme d'installation d'Office avec un fichier de réponse silencieux</li><li><strong>Code retour peu fiable via cmd /c</strong> → msiexec appelé directement, arguments en tableau</li><li><strong>Un désinstalleur bloqué retarderait le démarrage</strong> → délai maximum puis arrêt du processus</li><li><strong>Raccourcis sur des bureaux redirigés</strong> → lecture du vrai dossier Bureau de chaque profil</li></ul>
+                            </article>
+                        </div>
+                        <aside class="doc-repere" aria-label="Repères">
+                            <div>
+                                <h2>Environnement</h2>
+                                <ul class="bullet-list"><li>Parc Windows, deux forêts Active Directory</li><li>GPO ordinateur, script de démarrage en SYSTEM</li><li>OU dédiée + groupe de sécurité dédié</li><li>Windows PowerShell 5.1</li></ul>
+                            </div>
+                            <div>
+                                <h2>Compétences mobilisées</h2>
+                                <ul class="bullet-list"><li>Gestion du parc par GPO</li><li>Automatisation en PowerShell</li><li>Diagnostic (gpresult, codes Windows Installer)</li><li>Déploiement prudent par vagues</li></ul>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+
+                <nav class="project-nav divided" aria-label="Autres réalisations">
+                <a href="projet2.html"><span class="label"><span class="fleche fleche--gauche" aria-hidden="true"></span> Précédente</span>SentinelOne</a>
+                <a class="next" href="projet16.html"><span class="label">Suivante <span class="fleche" aria-hidden="true"></span></span>Matériel réseau</a>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <site-footer></site-footer>
+</body>
+</html>

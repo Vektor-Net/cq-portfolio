@@ -4,99 +4,138 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bornes de congés · Corentin QUINIO</title>
-    <meta name="description" content="Deux bornes tactiles permettent aux salariés de poser leurs congés avec leur badge. En 1re année : la borne en mode kiosque. En 2e année : la rendre fiable, sans rien acheter.">
+    <meta name="description" content="Le lecteur de badge se figeait et la borne restait bloquée jusqu&#x27;à 6 jours. J&#x27;ai trouvé la cause, puis conçu une supervision qui remet la borne en service seule, sans rien acheter.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
     <meta property="og:title" content="Bornes de congés · Corentin QUINIO">
-    <meta property="og:description" content="Deux bornes tactiles permettent aux salariés de poser leurs congés avec leur badge. En 1re année : la borne en mode kiosque. En 2e année : la rendre fiable, sans rien acheter.">
+    <meta property="og:description" content="Le lecteur de badge se figeait et la borne restait bloquée jusqu&#x27;à 6 jours. J&#x27;ai trouvé la cause, puis conçu une supervision qui remet la borne en service seule, sans rien acheter.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/projets/projet5.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/projets/projet5.html">
     <link rel="icon" href="../../assets/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/composants.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/visionneuse.css">
+    <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/lignes.js" defer></script>
+    <script src="../../js/apparition.js" defer></script>
+    <script src="../../js/visionneuse.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../../css/v6.css">
+    <script src="../../js/v6.js" defer></script>
 </head>
-<body class="page-secondary">
-    <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
+<body>
     <site-header></site-header>
 
-    <main>
+    <main id="contenu">
         <section aria-labelledby="project-title">
             <div class="container">
-                <a href="../projects.html" class="tag back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i>Toutes les réalisations</a>
+                <a href="../projects.html" class="back-link underline-draw">Toutes les réalisations</a>
 
-                <!-- En-tête de la fiche : présentation à gauche, faits clés à droite -->
-                <div class="split project-header">
-                    <div class="panel">
-                        <p class="kicker">Réalisation professionnelle</p>
-                        <i class="fas fa-tablet-screen-button icon-lg" aria-hidden="true"></i>
+                <div class="fiche-tete">
+                    <header class="page-hero">
+                        <p class="kicker">Entreprise · En cours</p>
                         <h1 id="project-title">Bornes de pose de congés en libre-service, et leur supervision</h1>
-                        <p class="project-lead">Deux bornes tactiles permettent aux salariés de poser leurs congés avec leur badge. En 1re année : la borne en mode kiosque. En 2e année : la rendre fiable, sans rien acheter.</p>
-                    </div>
-                    <dl class="panel project-facts">
-                        <div class="tile"><dt class="eyebrow">Cadre</dt><dd>Alternance · Cordon Group, 1re et 2e année</dd></div>
-                        <div class="tile"><dt class="eyebrow">Solution</dt><dd>Edge en mode kiosque + supervision</dd></div>
-                        <div class="tile"><dt class="eyebrow">Après une panne</dt><dd>Retour seul en 3 minutes environ</dd></div>
+                        <p>Le lecteur de badge se figeait et la borne restait bloquée jusqu&#x27;à 6 jours. J&#x27;ai trouvé la cause, puis conçu une supervision qui remet la borne en service seule, sans rien acheter.</p>
+                    </header>
+                    <dl class="grid grid--3 grid--ruled project-facts">
+                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, févr. – nov. 2026</dd></div>
+                        <div><dt class="label">Avant</dt><dd>Bloquée jusqu&#x27;à 6 jours</dd></div>
+                        <div><dt class="label">Après</dt><dd>Retour seul en 2 min 30 à 3 min 30</dd></div>
                     </dl>
                 </div>
 
-                <!-- Technologies utilisées -->
-                <ul class="tag-list project-tags" aria-label="Technologies utilisées"><li class="tag">Windows 11</li><li class="tag">Mode kiosque</li><li class="tag">GPO</li><li class="tag">Autologon</li><li class="tag">PowerShell</li><li class="tag">Supervision</li></ul>
+                <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Windows 11</li><li>Mode kiosque</li><li>GPO</li><li>PowerShell</li><li>WMI</li><li>BIOS</li><li>Supervision</li></ul>
 
-                <!-- Corps de la fiche : contexte, environnement, démarche, résultat, compétences -->
-                <div class="grid grid--2">
-                    <article class="card">
-                        <h2>Contexte &amp; problématique</h2>
-                        <p>Les salariés posent leurs congés eux-mêmes, sur une borne qui n'a qu'un écran tactile et un lecteur de badge. Elle doit être simple et impossible à détourner : pas d'autre page, pas de session ouverte.</p>
-                        <p>En service, le lecteur de badge se figeait régulièrement (19 fois en un peu plus de 3 mois), et la page restait parfois bloquée après une coupure du serveur ou du réseau. Il fallait alors se déplacer.</p>
-                    </article>
-                    <article class="card">
-                        <h2>Environnement</h2>
-                        <ul class="bullet-list"><li>Postes Windows 11 dédiés, écran tactile</li><li>Lecteur de badge USB et son contrôleur</li><li>Compte de service aux droits minimum, ouverture de session automatique</li><li>GPO de l'OU des bornes, Edge en mode kiosque</li><li>Supervision par tâche planifiée</li></ul>
-                    </article>
-                    <article class="card span-full">
-                        <h2>Démarche</h2>
-                        <ol class="steps">
-                            <li><strong>1re année</strong> : poste Windows 11 durci et rangé dans l'OU des bornes, compte de service aux droits minimum, ouverture de session automatique, Edge en mode kiosque sur une seule page.</li>
-                            <li><strong>2e année</strong> : reproduire la panne du lecteur et en trouver la cause dans les journaux : seule une vraie coupure d'alimentation le débloque.</li>
-                            <li>Écrire un installeur unique (installer, vérifier, revenir en arrière) qui applique puis relit chaque réglage.</li>
-                            <li>Superviser la borne toutes les 2 secondes : si le lecteur se fige, elle se met en veille prolongée pour couper l'USB, puis le BIOS la réveille.</li>
-                            <li>Afficher une page d'explication pendant la panne, avec un garde-fou au-delà de 5 récupérations en 2 heures.</li>
-                            <li>Tester sur une borne pilote, puis valider la recette.</li>
-                        </ol>
-                    </article>
-                    <article class="card card--highlight">
-                        <h2>Résultat</h2>
-                        <p>Installée sur la borne pilote le 28/10/2026 : quand le lecteur se fige, la borne revient seule en 2 min 30 à 3 min 30, sans intervention.</p>
-                        <p>Les scripts sont écrits avec l'aide de l'IA ; le diagnostic, les tests, les décisions et la recette sont les miens.</p>
-                    </article>
-                    <article class="card">
-                        <h2>Compétences mobilisées</h2>
-                        <ul class="bullet-list"><li>Durcissement d'un poste</li><li>Diagnostic par les journaux</li><li>Automatisation en PowerShell</li><li>Supervision</li><li>Documentation</li></ul>
-                    </article>
-                    <!-- Schéma de la démarche : pas de capture pour une réalisation en entreprise (documents internes non publiables) -->
-                    <article class="card span-full">
-                        <h2>En schéma</h2>
-                        <figure class="figure figure--flow">
-                            <ol class="flow"><li><span class="flow-step-num">01</span>Borne en <strong>kiosque</strong> sur la page de congés</li><li><span class="flow-step-num">02</span><strong>Supervision</strong> toutes les 2 secondes</li><li><span class="flow-step-num">03</span>Lecteur de badge <strong>figé</strong> détecté</li><li><span class="flow-step-num">04</span><strong>Veille prolongée</strong>, puis réveil par le BIOS</li><li><span class="flow-step-num">05</span>Retour <strong>automatique</strong> sur la page de congés</li></ol>
-                            <figcaption>La récupération automatique quand le lecteur de badge se fige.</figcaption>
-                        </figure>
-                    </article>
+                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
+                <div class="doc">
+                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
+                    <section class="doc-captures" aria-label="Captures">
+                        <div class="shots shots--large">
+                                <figure class="shot">
+                                    <a href="../../assets/preuves-v2/C2/photo-borne.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../../assets/preuves-v2/C2/photo-borne.webp" width="1080" height="930" loading="lazy" decoding="async" alt="La borne en place, au mur."></a>
+                                    <figcaption>La borne en place, au mur.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves-v2/C2/page-lecteur.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C2/page-lecteur.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Page affichée pendant la récupération du lecteur de badge, avec compte à rebours."></a>
+                                    <figcaption>Page affichée pendant la récupération du lecteur de badge, avec compte à rebours.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves-v2/C2/page-serveur.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C2/page-serveur.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Page « Application de congés indisponible » pendant la coupure du serveur."></a>
+                                    <figcaption>Page « Application de congés indisponible » pendant la coupure du serveur.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves-v2/C2/page-horsservice.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C2/page-horsservice.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Garde-fou : page « Lecteur de badge hors service », nouvel essai automatique."></a>
+                                    <figcaption>Garde-fou : page « Lecteur de badge hors service », nouvel essai automatique.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves-v2/C2/evenements.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C2/evenements.webp" width="950" height="611" loading="lazy" decoding="async" alt="Diagnostic : événements 619 puis 610, le lecteur ne répond plus."></a>
+                                    <figcaption>Diagnostic : événements 619 puis 610, le lecteur ne répond plus.</figcaption>
+                                </figure>
+                        </div>
+                        <details class="more">
+                            <summary>Voir les 3 autres images</summary>
+                            <div class="shots shots--large">
+                                    <figure class="shot">
+                                        <a href="../../assets/preuves-v2/C2/avant.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C2/avant.webp" width="1428" height="801" loading="lazy" decoding="async" alt="Avant la supervision : la borne restait sur une page d&#x27;erreur."></a>
+                                        <figcaption>Avant la supervision : la borne restait sur une page d&#x27;erreur.</figcaption>
+                                    </figure>
+                                    <figure class="shot">
+                                        <a href="../../assets/preuves-v2/C2/photo-reseau-indisponible.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../../assets/preuves-v2/C2/photo-reseau-indisponible.webp" width="1200" height="830" loading="lazy" decoding="async" alt="Sur la borne : page « Réseau indisponible », retour automatique dès que le réseau revient."></a>
+                                        <figcaption>Sur la borne : page « Réseau indisponible », retour automatique dès que le réseau revient.</figcaption>
+                                    </figure>
+                                    <figure class="shot">
+                                        <a href="../../assets/preuves-v2/C2/photo-blocage-lecteur.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../../assets/preuves-v2/C2/photo-blocage-lecteur.webp" width="1200" height="1250" loading="lazy" decoding="async" alt="Sur la borne : page « Blocage du lecteur de badge », redémarrage automatique avec compte à rebours."></a>
+                                        <figcaption>Sur la borne : page « Blocage du lecteur de badge », redémarrage automatique avec compte à rebours.</figcaption>
+                                    </figure>
+                            </div>
+                        </details>
+                    </section>
+                    <div class="doc-corps">
+                        <div class="rows" data-reveal="cascade">
+                            <article>
+                                <h2>Contexte &amp; problématique</h2>
+                                <p>Deux bornes tactiles, sans clavier ni souris, permettent aux salariés de poser leurs congés avec leur badge. Le paquet de l'éditeur reposait sur Internet Explorer, absent de Windows 11.</p><p>En service, le lecteur de badge se figeait : 19 fois en un peu plus de 3 mois. La borne restait bloquée jusqu'au passage d'un technicien ou au redémarrage du dimanche.</p>
+                            </article>
+                            <article>
+                                <h2>Démarche</h2>
+                                <ol class="steps"><li><strong>1re année</strong> : mise en service sous Windows 11, Edge en kiosque lancé par script, session automatique, veille USB coupée.</li><li><strong>Diagnostic</strong> : journaux Windows (événements 619 et 610) et du contrôleur, comparaison des deux bornes. Le 21/10/2026, panne reproduite à volonté : seule une vraie coupure d'alimentation débloque le lecteur.</li><li><strong>Sans achat</strong> (hub USB pilotable refusé) : la borne se met en veille prolongée, ce qui coupe l'USB, et le BIOS la rallume.</li><li><strong>Supervision</strong> : lecteur figé détecté en 10 s, 2e forme de panne relancée en 5 s, pages claires pour le réseau ou le serveur, garde-fou au-delà de 5 récupérations en 2 h ou 10 en 24 h.</li><li><strong>Un seul installeur</strong> : contrôle, sauvegarde, installation, audit sans modification, retour arrière automatique, empreintes SHA-256.</li><li>Borne pilote d'abord, une seule à la fois, recettes successives.</li></ol>
+                            </article>
+                            <article class="row--key">
+                                <h2>Résultat</h2>
+                                <p>Récupération passée de 7 min 30 (première version) à 2 min 30 – 3 min 30. Du 28/10 au 02/11, la coupure nocturne du serveur a été gérée chaque nuit sans intervention.</p><p>Paquet 1.0 installé sur la borne pilote le 28/10/2026. La seconde borne reste à migrer.</p><p>Les scripts sont écrits avec l'aide d'un assistant IA ; le besoin, les tests, les corrections et les décisions sont les miens.</p>
+                            </article>
+                            <article class="row--pairs">
+                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li><strong>Ni redémarrage ni débranchement ne débloquent le lecteur</strong> → veille prolongée qui coupe l'USB, réveil par le BIOS</li><li><strong>Écran resté éteint après le réveil</strong> → réveil par le BIOS plutôt que par Windows</li><li><strong>Lecteur encore en erreur après un réveil trop court</strong> → réveil fixé à 90 s minimum</li><li><strong>Droits NTFS vides après une commande récursive</strong> → trouvé sur la borne pilote seule, corrigé avant la seconde</li></ul>
+                            </article>
+                        </div>
+                        <aside class="doc-repere" aria-label="Repères">
+                            <div>
+                                <h2>Environnement</h2>
+                                <ul class="bullet-list"><li>PC Dell sous Windows 11, écran tactile</li><li>Lecteur de badge USB et contrôleur de l'éditeur</li><li>Session automatique, shell remplacé par un lanceur (GPO)</li><li>Tâches planifiées en SYSTEM</li></ul>
+                            </div>
+                            <div>
+                                <h2>Compétences mobilisées</h2>
+                                <ul class="bullet-list"><li>Diagnostic par les journaux</li><li>Automatisation en PowerShell et WMI</li><li>Supervision</li><li>Mode projet (pilote, recettes, retour arrière)</li><li>Documentation</li></ul>
+                            </div>
+                        </aside>
+                    </div>
                 </div>
 
-                <!-- Liens vers la réalisation précédente et la suivante -->
                 <nav class="project-nav divided" aria-label="Autres réalisations">
-                <a href="projet4.html"><span class="eyebrow">← Précédente</span>Accès Citrix et script du kit</a>
-                <a class="next" href="projet6.html"><span class="eyebrow">Suivante →</span>Mini-SI d'entreprise</a>
+                <a href="projet4.html"><span class="label"><span class="fleche fleche--gauche" aria-hidden="true"></span> Précédente</span>Accès Citrix</a>
+                <a class="next" href="projet18.html"><span class="label">Suivante <span class="fleche" aria-hidden="true"></span></span>Lenteurs de téléchargement</a>
                 </nav>
             </div>
         </section>
     </main>
 
     <site-footer></site-footer>
-
-    <script src="../../js/script.js"></script>
 </body>
 </html>

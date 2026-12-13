@@ -1,0 +1,165 @@
+/* contact.css — propre à pages/contact.html : le formulaire sur un panneau de verre, les informations à côté.
+ *
+ * Sommaire :
+ *  1. Mise en page
+ *  2. Formulaire : champs à trait bas, erreurs, état de l'envoi (js/contact.js)
+ *  3. Colonne d'informations
+ */
+
+/* ---------- 1. Mise en page ---------- */
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--e8);
+    align-items: start;
+}
+
+/* ---------- 2. Formulaire ---------- */
+.contact-form {
+    display: grid;
+    gap: var(--e5);
+    padding: var(--e6);
+    border: 1px solid var(--lisere);
+    border-radius: var(--rayon-l);
+    background: var(--verre);
+    backdrop-filter: var(--flou);
+}
+
+.contact-form .section-title {
+    margin-bottom: 0;
+}
+
+.fields {
+    gap: var(--e5);
+}
+
+.field {
+    display: grid;
+    gap: var(--e2);
+}
+
+.field label {
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte-discret);
+    transition: color var(--vite) var(--courbe);
+}
+
+.field:focus-within label {
+    color: var(--accent);
+}
+
+/* Champ sans cadre : un fond à peine plus clair et un trait bas, qui s'allume de gauche à droite au focus */
+.field :is(input, textarea) {
+    width: 100%;
+    padding: var(--e3);
+    border: none;
+    border-bottom: 1px solid var(--filet-fort);
+    border-radius: var(--rayon-s) var(--rayon-s) 0 0;
+    outline: none;
+    background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1.5px no-repeat, rgba(var(--rgb-blanc), 0.03);
+    transition: background-size var(--lent) var(--courbe);
+}
+
+.field :is(input, textarea):focus {
+    background-size: 100% 1.5px, auto;
+}
+
+.field textarea {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+.field ::placeholder {
+    color: rgba(var(--rgb-ardoise), 0.5);
+}
+
+.field [aria-invalid="true"] {
+    border-bottom-color: rgb(var(--rgb-erreur));
+}
+
+.field-error {
+    min-height: 1.2em;
+    font-size: var(--fs-sm);
+    line-height: 1.2;
+    color: rgb(var(--rgb-erreur));
+}
+
+.contact-form-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e3) var(--e5);
+}
+
+.form-status {
+    font-size: var(--fs-sm);
+    color: var(--texte-discret);
+}
+
+.form-status.is-success { color: var(--accent, rgb(var(--rgb-accent))); }
+.form-status.is-error { color: rgb(var(--rgb-erreur)); }
+
+.form-note {
+    font-size: var(--fs-sm);
+    color: var(--texte-discret);
+}
+
+/* ---------- 3. Informations ---------- */
+.contact-side {
+    display: grid;
+    justify-items: start;
+    gap: var(--e5);
+}
+
+.contact-facts {
+    display: grid;
+    width: 100%;
+}
+
+.contact-facts > div {
+    padding-block: var(--e4);
+    border-top: 1px solid var(--filet);
+}
+
+.contact-facts > div:first-child {
+    padding-top: 0;
+    border-top: none;
+}
+
+.contact-facts dt {
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.contact-facts dt + dd {
+    margin-top: var(--e1);
+    font-weight: 600;
+    color: var(--texte-fort);
+}
+
+.contact-facts dd + dd {
+    font-size: var(--fs-sm);
+    color: var(--texte-discret);
+}
+
+.contact-note {
+    font-size: var(--fs-sm);
+    color: var(--texte-discret);
+}
+
+@media (max-width: 860px) {
+    .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--e6);
+    }
+
+    .contact-form {
+        padding: var(--e5) var(--e4);
+    }
+}

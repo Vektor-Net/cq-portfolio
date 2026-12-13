@@ -3,100 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accès Citrix et script du kit · Corentin QUINIO</title>
-    <meta name="description" content="Équiper les postes des utilisateurs qui travaillent pour un client grand compte : l&#x27;accès à son portail Citrix avec un badge à puce, puis l&#x27;automatisation de la mise à jour du kit de connexion imposé par le client. Client anonymisé.">
+    <title>Accès Citrix · Corentin QUINIO</title>
+    <meta name="description" content="Un client grand compte impose un kit de connexion (Citrix, pilotes de badge, certificats). J&#x27;ai remplacé une mise à jour manuelle, longue et risquée, par un script relançable qui corrige seulement les écarts et vérifie l&#x27;état réel du poste.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
-    <meta property="og:title" content="Accès Citrix et script du kit · Corentin QUINIO">
-    <meta property="og:description" content="Équiper les postes des utilisateurs qui travaillent pour un client grand compte : l&#x27;accès à son portail Citrix avec un badge à puce, puis l&#x27;automatisation de la mise à jour du kit de connexion imposé par le client. Client anonymisé.">
+    <meta property="og:title" content="Accès Citrix · Corentin QUINIO">
+    <meta property="og:description" content="Un client grand compte impose un kit de connexion (Citrix, pilotes de badge, certificats). J&#x27;ai remplacé une mise à jour manuelle, longue et risquée, par un script relançable qui corrige seulement les écarts et vérifie l&#x27;état réel du poste.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/projets/projet4.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/projets/projet4.html">
     <link rel="icon" href="../../assets/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/composants.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/visionneuse.css">
+    <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/lignes.js" defer></script>
+    <script src="../../js/apparition.js" defer></script>
+    <script src="../../js/visionneuse.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../../css/v6.css">
+    <script src="../../js/v6.js" defer></script>
 </head>
-<body class="page-secondary">
-    <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
+<body>
     <site-header></site-header>
 
-    <main>
+    <main id="contenu">
         <section aria-labelledby="project-title">
             <div class="container">
-                <a href="../projects.html" class="tag back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i>Toutes les réalisations</a>
+                <a href="../projects.html" class="back-link underline-draw">Toutes les réalisations</a>
 
-                <!-- En-tête de la fiche : présentation à gauche, faits clés à droite -->
-                <div class="split project-header">
-                    <div class="panel">
-                        <p class="kicker">Réalisation professionnelle</p>
-                        <i class="fas fa-id-card icon-lg" aria-hidden="true"></i>
-                        <h1 id="project-title">Accès sécurisé au portail d'un client via Citrix, et script de mise à jour du kit</h1>
-                        <p class="project-lead">Équiper les postes des utilisateurs qui travaillent pour un client grand compte : l'accès à son portail Citrix avec un badge à puce, puis l'automatisation de la mise à jour du kit de connexion imposé par le client. Client anonymisé.</p>
-                    </div>
-                    <dl class="panel project-facts">
-                        <div class="tile"><dt class="eyebrow">Cadre</dt><dd>Alternance · Cordon Group, 1re et 2e année</dd></div>
-                        <div class="tile"><dt class="eyebrow">Solution</dt><dd>Citrix Workspace + NetScaler</dd></div>
-                        <div class="tile"><dt class="eyebrow">Automatisation</dt><dd>Script PowerShell, relançable sans risque</dd></div>
+                <div class="fiche-tete">
+                    <header class="page-hero">
+                        <p class="kicker">Entreprise · En cours</p>
+                        <h1 id="project-title">Accès Citrix sécurisé pour un client, et script d&#x27;installation du kit</h1>
+                        <p>Un client grand compte impose un kit de connexion (Citrix, pilotes de badge, certificats). J&#x27;ai remplacé une mise à jour manuelle, longue et risquée, par un script relançable qui corrige seulement les écarts et vérifie l&#x27;état réel du poste.</p>
+                    </header>
+                    <dl class="grid grid--3 grid--ruled project-facts">
+                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, oct. – déc. 2026</dd></div>
+                        <div><dt class="label">Script</dt><dd>Version 1.9, 10 versions, ~980 lignes</dd></div>
+                        <div><dt class="label">Mise à jour</dt><dd>4 minutes, code 0 « TOUT EST OK »</dd></div>
                     </dl>
                 </div>
 
-                <!-- Technologies utilisées -->
-                <ul class="tag-list project-tags" aria-label="Technologies utilisées"><li class="tag">Citrix</li><li class="tag">NetScaler</li><li class="tag">PKI</li><li class="tag">certutil</li><li class="tag">Carte à puce</li><li class="tag">PowerShell</li><li class="tag">MeshCentral</li></ul>
+                <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Citrix Workspace</li><li>PowerShell</li><li>Certificats</li><li>Badge à puce</li><li>MeshCentral</li></ul>
 
-                <!-- Corps de la fiche : contexte, environnement, démarche, résultat, compétences -->
-                <div class="grid grid--2">
-                    <article class="card">
-                        <h2>Contexte &amp; problématique</h2>
-                        <p>Le client publie ses applications via un portail Citrix sécurisé. Pour s'y connecter, le poste doit être conforme (mises à jour, antivirus, pare-feu) et l'utilisateur s'authentifie avec un badge à puce et un code PIN.</p>
-                        <p>Le client fournit un kit de connexion (logiciels, pilotes du badge, certificats) qu'il met à jour régulièrement. En 2e année, des postes avaient encore une ancienne version, et la mise à jour à la main était longue et source d'erreurs, avec une date limite imposée par le client.</p>
-                    </article>
-                    <article class="card">
-                        <h2>Environnement</h2>
-                        <ul class="bullet-list"><li>Postes Windows 10 et 11</li><li>Badge à puce et ses pilotes</li><li>NetScaler Gateway, Citrix Workspace et contrôle de conformité (Endpoint Analysis)</li><li>Certificats fournis par le client</li><li>MeshCentral pour lancer le script à distance</li></ul>
-                    </article>
-                    <article class="card span-full">
-                        <h2>Démarche</h2>
-                        <ol class="steps">
-                            <li><strong>1re année</strong> : préparer l'accès sur chaque poste : conformité, pilotes du badge et PIN, Citrix Workspace, certificats avec <code>certutil</code>, puis test complet avec le badge.</li>
-                            <li><strong>2e année</strong> : analyser le nouveau kit et tester chaque commande à la main sur un poste de test, avant d'écrire le moindre script.</li>
-                            <li>Écrire un script PowerShell qui compare le poste au kit et n'installe que ce qui manque : anciens composants retirés, certificats ajoutés seulement s'ils manquent, pilotes mis à jour si besoin.</li>
-                            <li>Faire décider le résultat par une vérification finale sur l'état réel du poste, avec un code de sortie et un journal à chaque exécution.</li>
-                            <li>Tester 14 scénarios simulés, puis déployer par clé USB et à distance avec MeshCentral. Un bloc de 11 contrôles, sans rien modifier, confirme chaque poste.</li>
-                            <li>Rédiger l'instruction de travail et un guide pratique pour l'équipe.</li>
-                        </ol>
-                    </article>
-                    <article class="card card--highlight">
-                        <h2>Résultat</h2>
-                        <p>Un poste se met à niveau en une seule exécution, et le script peut être relancé sans risque. La vérification finale et le bloc de contrôle disent tout de suite si un poste est conforme ; le résumé du journal va dans le ticket GLPI.</p>
-                        <p>Le script a été écrit avec l'aide de l'IA : je l'ai piloté, testé sur le terrain et validé, et je sais l'expliquer.</p>
-                    </article>
-                    <article class="card">
-                        <h2>Compétences mobilisées</h2>
-                        <ul class="bullet-list"><li>Certificats et PKI sous Windows</li><li>Automatisation en PowerShell</li><li>Tests avant déploiement</li><li>Déploiement à distance</li><li>Rédaction de procédure</li></ul>
-                    </article>
-                    <!-- Schéma de la démarche : pas de capture pour une réalisation en entreprise (client anonymisé) -->
-                    <article class="card span-full">
-                        <h2>En schéma</h2>
-                        <figure class="figure figure--flow">
-                            <ol class="flow"><li><span class="flow-step-num">01</span>Kit du client analysé, commandes <strong>testées à la main</strong></li><li><span class="flow-step-num">02</span><strong>Contrôles préalables</strong> : sinon arrêt, sans rien modifier</li><li><span class="flow-step-num">03</span>Seul <strong>ce qui manque</strong> est installé</li><li><span class="flow-step-num">04</span><strong>Vérification finale</strong> sur l'état réel du poste</li><li><span class="flow-step-num">05</span><strong>Journal</strong> et code de sortie, résumé dans le ticket</li></ol>
-                            <figcaption>Ce que fait le script sur chaque poste, du kit à la vérification finale.</figcaption>
-                        </figure>
-                    </article>
+                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
+                <div class="doc">
+                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
+                    <section class="doc-captures" aria-label="Captures">
+                        <div class="shots shots--large">
+                                <figure class="shot">
+                                    <a href="../../assets/preuves-v2/C1/analyse-poste.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C1/analyse-poste.webp" width="767" height="617" loading="lazy" decoding="async" alt="Côté utilisateur : le module d&#x27;analyse du poste demandé par le portail."></a>
+                                    <figcaption>Côté utilisateur : le module d&#x27;analyse du poste demandé par le portail.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves-v2/C1/portail.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C1/portail.webp" width="840" height="307" loading="lazy" decoding="async" alt="Ouverture de session sur le portail du client."></a>
+                                    <figcaption>Ouverture de session sur le portail du client.</figcaption>
+                                </figure>
+                        </div>
+                    </section>
+                    <div class="doc-corps">
+                        <div class="rows" data-reveal="cascade">
+                            <article>
+                                <h2>Contexte &amp; problématique</h2>
+                                <p>Des utilisateurs de Cordon Group travaillent pour un client grand compte, qu'ils joignent par Citrix avec un badge à puce. En octobre 2026, le client publie une nouvelle version de son kit et fixe une échéance au 05/12/2026.</p><p>À la main, la mise à jour est longue et facile à rater : sur le poste de test, deux composants n'étaient pas à la bonne version, et deux versions du module d'analyse côte à côte bloquent l'accès au portail.</p>
+                            </article>
+                            <article>
+                                <h2>Démarche</h2>
+                                <ol class="steps"><li>Tester chaque commande à la main sur un poste de test : c'est là que sont apparues des erreurs dans la documentation du fournisseur.</li><li>Écrire le script (versions 1.0 à 1.8 en une journée) : copie locale du kit, contrôles préalables, désinstallation des anciens modules en 3 niveaux, installation, certificats comparés par empreinte, pilotes comparés par version.</li><li>Décider sur l'état réel du poste (6 contrôles), pas sur les codes retour ; ne rien toucher si le poste est déjà à jour.</li><li>Banc de test de 14 scénarios simulés, puis poste pilote, puis postes réels sur place (clé USB) et à distance (MeshCentral).</li><li>Bloc de contrôle à distance en lecture seule (11 contrôles) et instruction de travail (version A).</li></ol>
+                            </article>
+                            <article class="row--key">
+                                <h2>Résultat</h2>
+                                <p>Mise à jour complète d'un poste en une exécution : 4 minutes, « TOUT EST OK » (24/11/2026). Un poste déjà à jour garde ses sessions ouvertes.</p><p>Deux postes difficiles résolus en corrigeant le script. Le 02/12, un poste signalé non conforme par le client a été vérifié à distance sans le toucher : il était conforme.</p><p>Les scripts sont écrits avec l'aide d'un assistant IA ; le besoin, les tests, les corrections et les décisions sont les miens.</p>
+                            </article>
+                            <article class="row--pairs">
+                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li><strong>Commandes de la documentation fournisseur en erreur</strong> → corrigées dans le script et signalées dans l'instruction</li><li><strong>Ancien module toujours présent après une désinstallation « réussie »</strong> → recherche sur tous les utilisateurs du poste et nettoyage en 3 niveaux</li><li><strong>Nouveau module emporté par la désinstallation de l'ancien</strong> → réinstallation puis second passage de nettoyage</li><li><strong>Bloc de contrôle cassé dans MeshCentral</strong> → une instruction par ligne</li></ul>
+                            </article>
+                        </div>
+                        <aside class="doc-repere" aria-label="Repères">
+                            <div>
+                                <h2>Environnement</h2>
+                                <ul class="bullet-list"><li>Postes Windows en production</li><li>Citrix Workspace, module d'analyse du poste, 2 pilotes de badge, 10 certificats</li><li>MeshCentral pour l'intervention à distance</li><li>Windows PowerShell 5.1</li></ul>
+                            </div>
+                            <div>
+                                <h2>Compétences mobilisées</h2>
+                                <ul class="bullet-list"><li>Automatisation en PowerShell</li><li>Gestion des certificats et des pilotes</li><li>Diagnostic sur postes en production</li><li>Mode projet avec échéance client</li><li>Documentation</li></ul>
+                            </div>
+                        </aside>
+                    </div>
                 </div>
 
-                <!-- Liens vers la réalisation précédente et la suivante -->
                 <nav class="project-nav divided" aria-label="Autres réalisations">
-                <a href="projet3.html"><span class="eyebrow">← Précédente</span>Interconnexion pfSense</a>
-                <a class="next" href="projet5.html"><span class="eyebrow">Suivante →</span>Bornes de congés</a>
+                <a href="projet17.html"><span class="label"><span class="fleche fleche--gauche" aria-hidden="true"></span> Précédente</span>Microsoft 365</a>
+                <a class="next" href="projet5.html"><span class="label">Suivante <span class="fleche" aria-hidden="true"></span></span>Bornes de congés</a>
                 </nav>
             </div>
         </section>
     </main>
 
     <site-footer></site-footer>
-
-    <script src="../../js/script.js"></script>
 </body>
 </html>

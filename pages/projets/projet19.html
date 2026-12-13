@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zabbix et NetBox · Corentin QUINIO</title>
+    <meta name="description" content="Supervision Zabbix, cartes réseau et inventaire des adresses IP dans NetBox chez Cordon Group, par Corentin QUINIO, BTS SIO SISR.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
+    <meta property="og:title" content="Zabbix et NetBox · Corentin QUINIO">
+    <meta property="og:description" content="Supervision Zabbix, cartes réseau et inventaire des adresses IP dans NetBox chez Cordon Group, par Corentin QUINIO, BTS SIO SISR.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/projets/projet19.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/projets/projet19.html">
+    <link rel="icon" href="../../assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/composants.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/visionneuse.css">
+    <link rel="stylesheet" href="../../css/pages/fiche.css">
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/lignes.js" defer></script>
+    <script src="../../js/apparition.js" defer></script>
+    <script src="../../js/visionneuse.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../../css/v6.css">
+    <script src="../../js/v6.js" defer></script>
+</head>
+<body>
+    <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
+    <site-header></site-header>
+
+    <main id="contenu">
+        <section aria-labelledby="project-title">
+            <div class="container">
+                <a href="../projects.html" class="back-link underline-draw">Toutes les réalisations</a>
+
+                <!-- En-tête de la fiche : présentation, puis faits clés (ligne C4 du tableau E5) -->
+                <div class="fiche-tete">
+                    <header class="page-hero">
+                        <p class="kicker">Entreprise · en continu</p>
+                        <h1 id="project-title">Supervision, cartographie Zabbix et inventaire NetBox</h1>
+                        <p>Tenir l'inventaire des adresses IP dans NetBox et suivre le réseau dans Zabbix. Pendant un changement réseau, la coupure du switch principal d'un bâtiment a été vue en direct et corrigée en moins de 5 minutes.</p>
+                    </header>
+                    <dl class="grid grid--3 grid--ruled project-facts">
+                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, 2025 – 2027</dd></div>
+                        <div><dt class="label">Supervision</dt><dd>375 hôtes dans Zabbix</dd></div>
+                        <div><dt class="label">Incident</dt><dd>Corrigé en moins de 5 min</dd></div>
+                    </dl>
+                </div>
+
+                <!-- Technologies utilisées -->
+                <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Zabbix</li><li>NetBox</li><li>SNMP</li><li>VLAN</li><li>Cartographie</li></ul>
+
+                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
+                <div class="doc">
+                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
+                    <div class="doc-corps">
+                        <div class="rows" data-reveal="cascade">
+                            <article>
+                                <h2>Contexte &amp; problématique</h2>
+                                <p>Avant d'attribuer une adresse ou d'ajouter un équipement, il faut savoir ce qui est libre ; et il faut voir une panne avant que les utilisateurs appellent.</p>
+                            </article>
+                            <article>
+                                <h2>Démarche</h2>
+                                <ol class="steps"><li><strong>NetBox</strong> : vérifier qu'une adresse est libre avant de l'attribuer, puis la déclarer.</li><li><strong>Cartes Zabbix</strong> : dessiner les équipements et leurs liens ; chacun prend la couleur de son état.</li><li><strong>Alertes</strong> : surveiller les problèmes en cours et ouvrir le ticket correspondant.</li><li><strong>Incident</strong> : une mauvaise commande pendant l'ajout d'un VLAN coupe le switch principal d'un bâtiment ; l'alerte Zabbix le montre aussitôt, la dernière modification est annulée.</li></ol>
+                            </article>
+                            <article class="row--key">
+                                <h2>Résultat</h2>
+                                <p>Une coupure vue en direct et corrigée en moins de 5 minutes. Les nouveaux réseaux, comme le VLAN des imprimantes, sont déclarés dans NetBox avant d'être utilisés.</p>
+                            </article>
+                        </div>
+                        <aside class="doc-repere" aria-label="Repères">
+                            <div>
+                                <h2>Environnement</h2>
+                                <ul class="bullet-list"><li>NetBox : sous-réseaux, VLAN, adresses IP et équipements</li><li>Zabbix : supervision par agent, SNMP ou ping, alertes et cartes</li></ul>
+                            </div>
+                            <div>
+                                <h2>Compétences mobilisées</h2>
+                                <ul class="bullet-list"><li>Gérer le patrimoine informatique</li><li>Répondre aux incidents et aux demandes</li></ul>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+
+                <nav class="project-nav divided" aria-label="Autres réalisations">
+                <a href="projet18.html"><span class="label"><span class="fleche fleche--gauche" aria-hidden="true"></span> Précédente</span>Lenteurs de téléchargement</a>
+                <a class="next" href="projet10.html"><span class="label">Suivante <span class="fleche" aria-hidden="true"></span></span>VLAN imprimantes</a>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <site-footer></site-footer>
+</body>
+</html>

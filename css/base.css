@@ -1,0 +1,217 @@
+/* base.css — socle de la V4 « Signal » : variables de la charte, remise à zéro, balises, utilitaires.
+ *
+ * Sommaire :
+ *  1. Variables : couleurs (canaux R, G, B), texte, espaces, arrondis, mouvement
+ *  2. Remise à zéro et balises
+ *  3. Utilitaires : .container, .visually-hidden, .mono, couleurs de catégorie (.sig-1/2/3)
+ *  4. Mouvement réduit
+ *
+ * Règle : aucune couleur, aucun espace ni aucun arrondi en dur ailleurs ; tout vient d'ici.
+ */
+
+/* ---------- 1. Variables ---------- */
+:root {
+    /* Couleurs de base en canaux R, G, B : toute teinte s'écrit rgba(var(--rgb-…), opacité).
+       js/pluie.js lit --rgb-accent. */
+    --rgb-nuit: 9, 14, 30;              /* #090E1E : fond de page, nuit bleutée */
+    --rgb-nuit-haut: 15, 22, 44;        /* #0F162C : surface en retrait (champs, aperçus) */
+    --rgb-accent: 158, 197, 255;        /* #9EC5FF : le seul bleu (liens, traits, état actif) */
+    --rgb-texte: 203, 213, 225;         /* #CBD5E1 : texte courant */
+    --rgb-ardoise: 163, 177, 198;       /* #A3B1C6 : filets, textes discrets */
+    --rgb-blanc: 255, 255, 255;
+    --rgb-erreur: 240, 128, 128;        /* #F08080 : erreurs du formulaire, rien d'autre */
+    /* Trois couleurs de catégorie, réservées à ce qui va par trois (groupes de réalisations,
+       catégories du tableau, années de la veille, équipes, domaines des missions) */
+    --rgb-cat1: 158, 197, 255;          /* #9EC5FF bleu : 1er groupe d'une page */
+    --rgb-cat2: 163, 131, 255;          /* #A383FF violet : 2e groupe */
+    --rgb-cat3: 242, 98, 98;            /* #F26262 rouge franc : 3e groupe */
+    --cat: var(--rgb-accent);           /* couleur de catégorie de l'élément (changée par .sig-1/2/3) */
+
+    --fond: rgb(var(--rgb-nuit));
+    --accent: rgb(var(--rgb-accent));
+    --texte-fort: rgb(var(--rgb-blanc));
+    --texte: rgb(var(--rgb-texte));
+    --texte-discret: rgba(var(--rgb-ardoise), 0.82);
+    --filet: rgba(var(--rgb-ardoise), 0.16);
+    --filet-fort: rgba(var(--rgb-ardoise), 0.3);
+    --lisere: rgba(var(--rgb-accent), 0.2);
+    /* Verre : teinte de nuit à 78 %, flou du fond. À poser avec backdrop-filter: var(--flou). */
+    --verre: rgba(var(--rgb-nuit-haut), 0.78);
+    --flou: blur(16px) saturate(140%);
+
+    --police: 'Inter', system-ui, sans-serif;
+    --police-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;   /* repères techniques seulement */
+    --fs-xs: 0.78rem;
+    --fs-sm: 0.86rem;
+    --fs-md: 0.94rem;
+    --fs-base: 1rem;
+    --fs-lg: 1.12rem;
+    --fs-xl: 1.32rem;
+    --fs-titre: clamp(1.7rem, 3vw, 2.3rem);
+    --fs-geant: clamp(2.6rem, 7vw, 5.2rem);
+
+    --e1: 0.25rem;
+    --e2: 0.5rem;
+    --e3: 0.75rem;
+    --e4: 1rem;
+    --e5: 1.5rem;
+    --e6: 2rem;
+    --e7: 3rem;
+    --e8: 4.5rem;
+    --e9: 7rem;
+
+    --rayon-s: 4px;
+    --rayon: 8px;
+    --rayon-l: 14px;
+    --rayon-rond: 999px;
+
+    --entete: 60px;                     /* hauteur de la barre de navigation fixe */
+    --page: 1120px;                     /* largeur de la colonne de la page */
+    --mesure: 46rem;                    /* longueur de ligne confortable */
+
+    /* Une seule courbe (easeOutQuint) ; l'interface en 300 ms, les tracés plus lentement */
+    --courbe: cubic-bezier(0.22, 1, 0.36, 1);
+    --vite: 0.3s;
+    --lent: 0.9s;
+}
+
+/* ---------- 2. Remise à zéro et balises ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--entete) + var(--e5));
+    color-scheme: dark;
+}
+
+body {
+    min-height: 100svh;
+    overflow-x: hidden;                 /* rien ne sort de la colonne de la page */
+    font-family: var(--police);
+    font-size: var(--fs-base);
+    line-height: 1.65;
+    color: var(--texte);
+    background: var(--fond);
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    position: relative;                 /* porte le rail des lignes tech (js/lignes.js) */
+    padding-top: var(--entete);
+}
+
+h1, h2, h3, h4, h5 {
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--texte-fort);
+}
+
+strong {
+    font-weight: 600;
+    color: var(--texte-fort);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color var(--vite) var(--courbe);
+}
+
+/* Liens dans du texte : soulignés (les cartes et le menu ne le sont pas) */
+:is(p, dd, td, figcaption, .bullet-list, .steps) a {
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--rgb-accent), 0.4);
+    text-underline-offset: 3px;
+}
+
+:is(p, dd, td, figcaption, .bullet-list, .steps) a:hover {
+    text-decoration-color: currentColor;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+img, svg, canvas {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+button, input, textarea {
+    font: inherit;
+    color: inherit;
+}
+
+code {
+    padding: 0.1em 0.35em;
+    border-radius: var(--rayon-s);
+    font-family: var(--police-mono);
+    font-size: 0.9em;
+    background: rgba(var(--rgb-accent), 0.1);
+}
+
+:focus-visible {
+    outline: 1.5px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--rayon-s);
+}
+
+::selection {
+    color: var(--fond);
+    background: var(--accent);
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+/* ---------- 3. Utilitaires ---------- */
+.container {
+    width: 100%;
+    max-width: var(--page);
+    margin-inline: auto;
+    padding-inline: var(--e5);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Seulement sur les groupes de la page Réalisations ; le tableau E5 et la veille ont leurs propres règles */
+.work-group.sig-1 { --cat: var(--rgb-cat1); }
+.work-group.sig-2 { --cat: var(--rgb-cat2); }
+.work-group.sig-3 { --cat: var(--rgb-cat3); }
+
+@media (max-width: 640px) {
+    .container {
+        padding-inline: var(--e4);
+    }
+}
+
+/* ---------- 4. Mouvement réduit ---------- */
+/* Tout est figé dans son état final : le site reste complet et lisible sans animation */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    @view-transition {
+        navigation: none;
+    }
+}

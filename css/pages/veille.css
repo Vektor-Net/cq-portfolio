@@ -1,0 +1,234 @@
+/* veille.css — propre à pages/veille.html.
+ *
+ * Sommaire :
+ *  1. Lexique
+ *  2. Frise des failles : un câble vertical, un nœud par faille, une couleur de catégorie par année ;
+ *     un clic sur une ligne déplie son détail (js/frise.js)
+ *  3. Méthode, sources, conclusion
+ */
+
+/* ---------- 1. Lexique ---------- */
+.glossary dt {
+    margin-bottom: var(--e1);
+    font-weight: 600;
+    color: var(--texte-fort);
+}
+
+.glossary dd {
+    font-size: var(--fs-md);
+    color: var(--texte-discret);
+}
+
+/* ---------- 2. Frise ---------- */
+.vuln-hint {
+    margin-bottom: var(--e5);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    color: var(--texte-discret);
+}
+
+/* Le câble : un filet à gauche, sur toute la hauteur de la liste */
+.timeline-points {
+    --noeud: 9px;
+    position: relative;
+    padding-left: var(--e6);
+}
+
+.timeline-points::before {
+    content: '';
+    position: absolute;
+    top: var(--e3);
+    bottom: var(--e4);
+    left: calc(var(--noeud) / 2);
+    width: 1px;
+    background: var(--filet-fort);
+}
+
+/* Une couleur par année : le repère et les lignes qui le suivent */
+.vuln-year-mark, .vuln-year-mark ~ li { --cat: var(--rgb-cat1); }
+.vuln-year-mark ~ .vuln-year-mark, .vuln-year-mark ~ .vuln-year-mark ~ li { --cat: var(--rgb-cat2); }
+.vuln-year-mark ~ .vuln-year-mark ~ .vuln-year-mark, .vuln-year-mark ~ .vuln-year-mark ~ .vuln-year-mark ~ li { --cat: var(--rgb-cat3); }
+
+.vuln-year-mark {
+    padding: var(--e5) 0 var(--e2);
+}
+
+.vuln-year-mark:first-child {
+    padding-top: 0;
+}
+
+.vuln-year-mark h3 {
+    font-family: var(--police-mono);
+    font-size: var(--fs-titre);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: rgb(var(--cat));
+}
+
+.timeline-node {
+    position: relative;
+    border-top: 1px solid var(--filet);
+}
+
+/* Le nœud sur le câble */
+.timeline-node::before {
+    content: '';
+    position: absolute;
+    top: 1.35rem;
+    left: calc(-1 * var(--e6));
+    width: var(--noeud);
+    height: var(--noeud);
+    border: 1.5px solid rgb(var(--cat));
+    border-radius: var(--rayon-rond);
+    background: var(--fond);
+    transition: background-color var(--vite) var(--courbe);
+}
+
+.timeline-node:is(:hover, .est-ouvert)::before {
+    background: rgb(var(--cat));
+}
+
+/* Le bouton couvre toute la ligne : on clique où l'on veut */
+.timeline-dot {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 3.4rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* La ligne : date, nom, logiciel, identifiants, exploitation */
+.timeline-label {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1.1fr) minmax(0, 1fr) 13rem 11rem;
+    grid-template-areas: 'date nom logiciel ids etat';
+    align-items: baseline;
+    gap: var(--e4);
+    min-height: 3.4rem;
+    padding-block: var(--e4);
+}
+
+.timeline-label h4 {
+    grid-area: nom;
+    font-size: var(--fs-lg);
+    transition: color var(--vite) var(--courbe);
+}
+
+.timeline-node:is(:hover, .est-ouvert) h4 {
+    color: rgb(var(--cat));
+}
+
+.timeline-role {
+    grid-area: logiciel;
+    font-size: var(--fs-md);
+}
+
+.timeline-label .label {
+    grid-area: date;
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+}
+
+.vuln-label-ids {
+    grid-area: ids;
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    color: var(--texte-discret);
+}
+
+.vuln-exploit {
+    grid-area: etat;
+    justify-self: end;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--texte-fort);
+}
+
+/* Le détail se déplie comme un tiroir (0fr → 1fr), sans fondu */
+.timeline-detail {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--vite) var(--courbe);
+}
+
+.timeline-detail > div {
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s var(--vite);
+}
+
+.est-ouvert .timeline-detail {
+    grid-template-rows: 1fr;
+}
+
+.est-ouvert .timeline-detail > div {
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.vuln-detail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e3) var(--e6);
+    margin: 0 0 var(--e5) calc(9rem + var(--e4));
+    padding: var(--e5);
+    border: 1px solid var(--lisere);
+    border-left: 2px solid rgb(var(--cat));
+    border-radius: 0 var(--rayon) var(--rayon) 0;
+    background: var(--verre);
+}
+
+.vuln-detail h5 {
+    margin-bottom: var(--e1);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgb(var(--cat));
+}
+
+.vuln-detail p {
+    font-size: var(--fs-md);
+}
+
+.vuln-source-line {
+    grid-column: 1 / -1;
+    font-size: var(--fs-sm);
+}
+
+/* ---------- 3. Méthode, sources, conclusion ---------- */
+.veille-block.split {
+    align-items: start;
+}
+
+.sources h3 {
+    margin-bottom: var(--e3);
+}
+
+.veille-block + .takeaway {
+    margin-top: var(--e8);
+    padding-top: var(--e7);
+    border-top: 1px solid var(--filet);
+}
+
+@media (max-width: 960px) {
+    .timeline-label {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: 'date etat' 'nom nom' 'logiciel logiciel' 'ids ids';
+        gap: var(--e1) var(--e4);
+    }
+
+    .timeline-dot {
+        height: 100%;
+        max-height: 7rem;
+    }
+
+    .vuln-detail {
+        grid-template-columns: minmax(0, 1fr);
+        margin-left: 0;
+    }
+}

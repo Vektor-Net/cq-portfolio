@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matériel réseau · Corentin QUINIO</title>
+    <meta name="description" content="Gestion, dépannage et configuration du matériel réseau chez Cordon Group : switchs, imprimantes, Wi-Fi, DHCP, par Corentin QUINIO, BTS SIO SISR.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
+    <meta property="og:title" content="Matériel réseau · Corentin QUINIO">
+    <meta property="og:description" content="Gestion, dépannage et configuration du matériel réseau chez Cordon Group : switchs, imprimantes, Wi-Fi, DHCP, par Corentin QUINIO, BTS SIO SISR.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/projets/projet16.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/projets/projet16.html">
+    <link rel="icon" href="../../assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/composants.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/visionneuse.css">
+    <link rel="stylesheet" href="../../css/pages/fiche.css">
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/lignes.js" defer></script>
+    <script src="../../js/apparition.js" defer></script>
+    <script src="../../js/visionneuse.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../../css/v6.css">
+    <script src="../../js/v6.js" defer></script>
+</head>
+<body>
+    <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
+    <site-header></site-header>
+
+    <main id="contenu">
+        <section aria-labelledby="project-title">
+            <div class="container">
+                <a href="../projects.html" class="back-link underline-draw">Toutes les réalisations</a>
+
+                <!-- En-tête de la fiche : présentation, puis faits clés (ligne B6 du tableau E5) -->
+                <div class="fiche-tete">
+                    <header class="page-hero">
+                        <p class="kicker">Entreprise · en continu</p>
+                        <h1 id="project-title">Matériel réseau : switchs, imprimantes et Wi-Fi</h1>
+                        <p>Configurer et dépanner le matériel du site : brassage et switchs, imprimantes partagées et imprimantes d'étiquettes, Wi-Fi et adresses IP.</p>
+                    </header>
+                    <dl class="grid grid--3 grid--ruled project-facts">
+                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, 2025 – 2027</dd></div>
+                        <div><dt class="label">Switchs</dt><dd>Aruba, D-Link, Huawei</dd></div>
+                        <div><dt class="label">Impression</dt><dd>Serveur CUPS et imprimantes réseau</dd></div>
+                    </dl>
+                </div>
+
+                <!-- Technologies utilisées -->
+                <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Switchs</li><li>Brassage</li><li>CUPS</li><li>Zebra</li><li>Wi-Fi</li><li>DHCP</li></ul>
+
+                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
+                <div class="doc">
+                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
+                    <section class="doc-captures" aria-label="Captures">
+                        <div class="shots shots--large">
+                                <figure class="shot">
+                                    <a href="../../assets/preuves-v2/B6/brassage.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B6/brassage.webp" width="928" height="806" loading="lazy" decoding="async" alt="Brassage d&#x27;une vingtaine de prises sur un nouvel îlot, puis PC remis en route (barrette de RAM)."></a>
+                                    <figcaption>Brassage d&#x27;une vingtaine de prises sur un nouvel îlot, puis PC remis en route (barrette de RAM).</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves-v2/B6/zebra.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B6/zebra.webp" width="859" height="690" loading="lazy" decoding="async" alt="Imprimante d&#x27;étiquettes Zebra : services réseau coupés en configuration USB."></a>
+                                    <figcaption>Imprimante d&#x27;étiquettes Zebra : services réseau coupés en configuration USB.</figcaption>
+                                </figure>
+                        </div>
+                    </section>
+                    <div class="doc-corps">
+                        <div class="rows" data-reveal="cascade">
+                            <article>
+                                <h2>Contexte &amp; problématique</h2>
+                                <p>Le site compte plusieurs bâtiments, des postes de production et de nombreuses imprimantes, dont des imprimantes d'étiquettes. Une partie de mon quotidien est d'installer, de configurer et de dépanner ce matériel.</p>
+                            </article>
+                            <article>
+                                <h2>Démarche</h2>
+                                <ol class="steps"><li><strong>Brassage</strong> d'une vingtaine de prises sur un nouvel îlot, puis remise en route des PC.</li><li><strong>Impression</strong> : files d'attente des imprimantes d'étiquettes sur le serveur CUPS.</li><li><strong>Imprimantes Zebra</strong> : depuis août 2025, elles sont livrées sécurisées par défaut (directive européenne RED). Instruction de travail mise au format qualité, puis appliquée en dépannage : mot de passe du mode protégé, services réseau coupés en configuration USB.</li><li><strong>Wi-Fi</strong> : contrôle des réseaux du site et de leur sécurité (clé partagée ou 802.1X).</li><li><strong>Adresses IP</strong> : baux DHCP, réservations et filtres.</li></ol>
+                            </article>
+                            <article class="row--key">
+                                <h2>Résultat</h2>
+                                <p>Un îlot de production raccordé et en service, des imprimantes d'étiquettes configurées avec le minimum de services ouverts, et une instruction réutilisable par l'équipe.</p>
+                            </article>
+                            <article class="row--pairs">
+                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li><strong>Imprimante protégée avec un mauvais mot de passe</strong> → procédure de reprise en main décrite dans l'instruction</li><li><strong>Services anciens ou non chiffrés (FTP, SNMP v1/v2…)</strong> → laissés coupés : on n'active que le nécessaire</li></ul>
+                            </article>
+                        </div>
+                        <aside class="doc-repere" aria-label="Repères">
+                            <div>
+                                <h2>Environnement</h2>
+                                <ul class="bullet-list"><li>Switchs Aruba, D-Link et Huawei</li><li>Serveur d'impression CUPS (partages SMB) et imprimantes réseau</li><li>Imprimantes d'étiquettes Zebra</li><li>Contrôleur Wi-Fi, console DHCP</li></ul>
+                            </div>
+                            <div>
+                                <h2>Compétences mobilisées</h2>
+                                <ul class="bullet-list"><li>Gérer le patrimoine informatique</li><li>Répondre aux incidents et aux demandes</li></ul>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+
+                <nav class="project-nav divided" aria-label="Autres réalisations">
+                <a href="projet9.html"><span class="label"><span class="fleche fleche--gauche" aria-hidden="true"></span> Précédente</span>GPO de désinstallation</a>
+                <a class="next" href="projet17.html"><span class="label">Suivante <span class="fleche" aria-hidden="true"></span></span>Microsoft 365</a>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <site-footer></site-footer>
+</body>
+</html>

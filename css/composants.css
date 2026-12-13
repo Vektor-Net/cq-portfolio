@@ -1,0 +1,477 @@
+/* composants.css — les briques communes à plusieurs pages.
+ *
+ * Sommaire :
+ *  1. Titres et repères : .page-hero, .kicker, .section-title, .section-intro, .label, .badge, .group-head
+ *  2. Boutons et liens : .btn (+ --cadre, --secondary), .btn-row, .link-more, .fleche, .underline-draw
+ *  3. Grilles : .grid (+ --2/3/4, --ruled), .span-full, .split
+ *  4. Texte : .prose, .bullet-list, .steps, .rows, .chips, .tag-list, .note, .takeaway
+ *  5. Images : .figure, .shots, .shot, details.more
+ *  6. Bouton rond : .rond
+ *  7. Apparition au défilement ([data-reveal], js/apparition.js)
+ *
+ * Pas de carte générique : la hiérarchie vient de la typographie, de l'air et de filets de 1 px.
+ */
+
+/* ---------- 1. Titres et repères ---------- */
+/* En-tête d'une page intérieure : repère en chasse fixe, grand titre, accroche. Il arrive ligne par ligne. */
+.page-hero {
+    display: grid;
+    gap: var(--e4);
+    max-width: 52rem;
+    margin-bottom: var(--e7);
+}
+
+.page-hero > * {
+    animation: monte var(--lent) var(--courbe) backwards;
+}
+
+.page-hero > :nth-child(2) { animation-delay: 0.08s; }
+.page-hero > :nth-child(3) { animation-delay: 0.16s; }
+
+@keyframes monte {
+    from { opacity: 0; translate: 0 18px; }
+}
+
+.page-hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+
+.page-hero > p:last-child {
+    max-width: var(--mesure);
+    font-size: var(--fs-lg);
+}
+
+/* Repère technique : petite ligne en chasse fixe, précédée d'un trait (une amorce de câble) */
+.kicker {
+    display: flex;
+    align-items: center;
+    gap: var(--e3);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.kicker::before {
+    content: '';
+    width: var(--e5);
+    height: 1px;
+    background: currentColor;
+}
+
+.section-title {
+    margin-bottom: var(--e5);
+    font-size: var(--fs-titre);
+}
+
+.section-title--sm {
+    font-size: var(--fs-xl);
+}
+
+.section-intro {
+    max-width: var(--mesure);
+    margin: calc(-1 * var(--e3)) 0 var(--e5);
+    color: var(--texte-discret);
+}
+
+.label {
+    font-size: var(--fs-sm);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--texte-discret);
+}
+
+/* Repère de relecture (« V2 ») */
+.badge {
+    margin-right: var(--e2);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    color: var(--texte-discret);
+}
+
+/* Titre d'un groupe : un filet à la couleur de sa catégorie, le titre, puis un compteur discret */
+.group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e2) var(--e4);
+    margin-bottom: var(--e5);
+    padding-top: var(--e4);
+    border-top: 1.5px solid rgb(var(--cat));
+    font-size: var(--fs-xl);
+}
+
+.group-head :is(h2, h3) {
+    font-size: inherit;
+}
+
+.group-head > span {
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--texte-discret);
+}
+
+/* ---------- 2. Boutons et liens ---------- */
+/* Bouton plein : l'aplat bleu, pour l'action principale d'un formulaire */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--e3) var(--e5);
+    border: 1px solid var(--accent);
+    border-radius: var(--rayon);
+    font-size: var(--fs-md);
+    font-weight: 600;
+    color: var(--fond);
+    background: var(--accent);
+    cursor: pointer;
+    transition: background-color var(--vite) var(--courbe), border-color var(--vite) var(--courbe), color var(--vite) var(--courbe);
+}
+
+.btn:hover {
+    border-color: var(--texte-fort);
+    background: var(--texte-fort);
+}
+
+.btn[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+/* Bouton cadre : juste le cadre bleu, sans remplissage ; au survol, une teinte légère */
+.btn--cadre {
+    color: var(--texte-fort);
+    background: none;
+}
+
+.btn--cadre:hover {
+    border-color: var(--accent);
+    background: rgba(var(--rgb-accent), 0.12);
+}
+
+.btn--secondary {
+    border-color: var(--filet-fort);
+    color: var(--texte-fort);
+    background: none;
+}
+
+.btn--secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: none;
+}
+
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e3);
+}
+
+.link-more {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--accent);
+}
+
+/* Flèche : un chevron fin, dessiné (pas un caractère de la police), à la couleur du texte.
+   Dans un lien ou une carte, elle avance un peu au survol. */
+.fleche {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.14em;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: translate var(--vite) var(--courbe);
+}
+
+.fleche--gauche {
+    scale: -1 1;
+}
+
+a:is(:hover, :focus-visible) .fleche:not(.fleche--gauche) {
+    translate: 3px 0;
+}
+
+a:is(:hover, :focus-visible) .fleche--gauche {
+    translate: -3px 0;
+}
+
+/* Lien dont le soulignement se trace de gauche à droite au survol */
+.underline-draw {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size var(--vite) var(--courbe), color var(--vite) var(--courbe);
+}
+
+.underline-draw:is(:hover, :focus-visible) {
+    background-size: 100% 1px;
+}
+
+/* ---------- 3. Grilles ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e5);
+}
+
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.grid--ruled > * {
+    padding-top: var(--e3);
+    border-top: 1px solid var(--filet-fort);
+}
+
+.span-full {
+    grid-column: 1 / -1;
+}
+
+/* Texte et visuel côte à côte */
+.split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e7);
+    align-items: center;
+}
+
+@media (max-width: 860px) {
+    .grid--3, .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--e6);
+    }
+}
+
+@media (max-width: 560px) {
+    .grid--2, .grid--3, .grid--4 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- 4. Texte ---------- */
+.prose :where(p, ul, ol) {
+    max-width: var(--mesure);
+}
+
+.prose :where(p, ul, ol) + :where(p, ul, ol) {
+    margin-top: var(--e4);
+}
+
+/* Listes : un petit point rond pour .bullet-list, un numéro à l'accent pour .steps */
+.bullet-list,
+.steps {
+    display: grid;
+    gap: var(--e2);
+    counter-reset: etape;
+}
+
+:is(.bullet-list, .steps) li {
+    position: relative;
+    padding-left: var(--e5);
+    counter-increment: etape;
+}
+
+.bullet-list li::before {
+    content: '';
+    position: absolute;
+    top: 0.72em;
+    left: var(--e1);
+    width: 5px;
+    height: 5px;
+    border-radius: var(--rayon-rond);
+    background: rgb(var(--cat));
+}
+
+.steps {
+    gap: var(--e3);
+}
+
+.steps li {
+    padding-left: var(--e6);
+}
+
+.steps li::before {
+    content: counter(etape);
+    position: absolute;
+    left: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+}
+
+/* Suite de parties d'une page de texte (fiches, mentions légales, notes) : .rows > article */
+.rows > * + * {
+    margin-top: var(--e6);
+    padding-top: var(--e6);
+    border-top: 1px solid var(--filet);
+}
+
+.rows > * > h2 {
+    margin-bottom: var(--e3);
+    font-size: var(--fs-xl);
+}
+
+.rows > * > * + * + * {
+    margin-top: var(--e3);
+}
+
+.rows :is(p, li) {
+    max-width: var(--mesure);
+}
+
+/* Outils et technologies : du texte séparé par des points, pas des pastilles */
+.chips,
+.tag-list {
+    font-size: var(--fs-sm);
+    color: var(--texte-discret);
+}
+
+:is(.chips, .tag-list) li {
+    display: inline;
+}
+
+:is(.chips, .tag-list) li:not(:last-child)::after {
+    content: '\00a0· ';
+}
+
+/* Note de relecture (« À compléter », « À vérifier ») : en retrait, cadre en pointillés */
+.note {
+    padding: var(--e5);
+    border: 1px dashed var(--filet-fort);
+    border-radius: var(--rayon);
+    color: var(--texte-discret);
+}
+
+/* Phrase de conclusion d'une page */
+.takeaway {
+    max-width: 52rem;
+    font-size: var(--fs-xl);
+    line-height: 1.45;
+    color: var(--texte);
+}
+
+/* ---------- 5. Images ---------- */
+.figure img,
+.shot a {
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+}
+
+.figure img {
+    width: 100%;
+}
+
+:is(.figure, .shot) figcaption {
+    margin-top: var(--e2);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--texte-discret);
+}
+
+/* Grille de captures : vignettes recadrées sur le haut ; un clic ouvre la capture entière */
+.shots {
+    --mini: 240px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--mini)), 1fr));
+    gap: var(--e5);
+}
+
+.shots--large {
+    --mini: 340px;
+}
+
+.shot a {
+    display: block;
+    overflow: hidden;
+    transition: border-color var(--vite) var(--courbe);
+}
+
+.shot a:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+}
+
+.shot img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+    filter: brightness(0.92);
+    transition: filter var(--vite) var(--courbe);
+}
+
+.shot a:is(:hover, :focus-visible) img {
+    filter: none;
+}
+
+.shot--pending {
+    display: grid;
+    place-items: center;
+    min-height: 120px;
+    border: 1px dashed var(--filet-fort);
+    border-radius: var(--rayon);
+    font-size: var(--fs-sm);
+    color: var(--texte-discret);
+}
+
+/* « Voir les N autres captures » */
+.more summary {
+    width: fit-content;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+}
+
+.more[open] summary {
+    margin-bottom: var(--e4);
+}
+
+/* ---------- 6. Bouton rond (flèches des vitrines, visionneuse) ---------- */
+.rond {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--filet-fort);
+    border-radius: var(--rayon-rond);
+    font-size: var(--fs-md);
+    color: var(--texte-fort);
+    background: var(--verre);
+    backdrop-filter: var(--flou);
+    cursor: pointer;
+    transition: border-color var(--vite) var(--courbe), color var(--vite) var(--courbe), opacity var(--vite) var(--courbe);
+}
+
+.rond:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.rond:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+
+/* ---------- 7. Apparition au défilement ---------- */
+/* .js-apparition est posée par js/apparition.js : sans script, rien n'est masqué */
+.js-apparition [data-reveal]:not([data-reveal="cascade"]),
+.js-apparition [data-reveal="cascade"] > * {
+    opacity: 0;
+    translate: 0 20px;
+    transition: opacity var(--lent) var(--courbe), translate var(--lent) var(--courbe);
+    transition-delay: calc(var(--rang, 0) * 70ms);
+}
+
+.js-apparition [data-reveal].est-visible:not([data-reveal="cascade"]),
+.js-apparition [data-reveal="cascade"].est-visible > * {
+    opacity: 1;
+    translate: 0;
+}

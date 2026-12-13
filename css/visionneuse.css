@@ -1,0 +1,69 @@
+/* visionneuse.css — la capture en grand par-dessus la page (js/visionneuse.js) : fond de verre sombre,
+ * image entière, légende dessous, boutons ronds (.rond, composants.css). Chargée par les pages à captures.
+ */
+
+/* La capture en grand par-dessus la page : fond de verre sombre, image entière, légende dessous */
+.visionneuse {
+    width: 100vw;
+    max-width: none;
+    height: 100svh;
+    max-height: none;
+    padding: var(--e7) var(--e8);
+    border: none;
+    color: var(--texte);
+    background: transparent;
+}
+
+.visionneuse::backdrop {
+    background: rgba(var(--rgb-nuit), 0.82);
+    backdrop-filter: blur(18px);
+}
+
+.visionneuse figure {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    gap: var(--e3);
+    height: 100%;
+}
+
+.visionneuse img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border: 1px solid var(--lisere);
+    border-radius: var(--rayon);
+}
+
+.visionneuse figcaption {
+    font-size: var(--fs-sm);
+    text-align: center;
+    color: var(--texte-discret);
+}
+
+.visionneuse figcaption span {
+    margin-left: var(--e3);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+}
+
+.visionneuse .rond {
+    position: fixed;
+}
+
+.visionneuse-fermer { top: var(--e5); right: var(--e5); }
+.visionneuse-avant { top: 50%; left: var(--e4); translate: 0 -50%; }
+.visionneuse-apres { top: 50%; right: var(--e4); translate: 0 -50%; }
+
+@media (max-width: 640px) {
+    .visionneuse {
+        padding: var(--e8) var(--e3);
+    }
+
+    .visionneuse-avant,
+    .visionneuse-apres {
+        top: auto;
+        bottom: var(--e4);
+        translate: none;
+    }
+}

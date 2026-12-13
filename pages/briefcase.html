@@ -10,122 +10,130 @@
     <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
     <meta property="og:title" content="Entreprise · Corentin QUINIO">
     <meta property="og:description" content="Cordon Group, l&#x27;entreprise où Corentin QUINIO effectue son alternance en BTS SIO SISR, et ses missions au service informatique.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/briefcase.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/briefcase.html">
     <link rel="icon" href="../assets/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/composants.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/pages/entreprise.css">
     <script src="../js/layout.js"></script>
+    <script src="../js/lignes.js" defer></script>
+    <script src="../js/apparition.js" defer></script>
+    <script src="../js/compteur.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../css/v6.css">
+    <script src="../js/v6.js" defer></script>
 </head>
-<body class="page-secondary">
+<body>
     <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
     <site-header></site-header>
 
-    <main>
+    <main id="contenu">
         <section aria-labelledby="page-title">
             <div class="container">
-                <!-- En-tête : logo, présentation et chiffres clés du groupe -->
+                <!-- Bandeau d'ouverture : le logo en grand, la présentation, puis les chiffres clés du groupe -->
+                <div class="company-opening">
                 <div class="company-hero">
                     <h1 id="page-title" class="visually-hidden">Mon entreprise : Cordon Group</h1>
                     <img src="../assets/cordon/logo-cordon-group-blanc.png" alt="Cordon Group" class="company-logo" width="571" height="468">
                     <p>Acteur européen du SAV de produits électroniques et de l'économie circulaire. Le groupe suit un produit sur tout son cycle de vie : fabrication, logistique, réparation, reconditionnement et recyclage.</p>
-                    <ul class="grid grid--4">
-                        <li class="card media">
-                            <span class="icon-box"><i class="fas fa-calendar-check" aria-hidden="true"></i></span>
-                            <div><span class="kpi-value">1989</span><p>Création, à Dinan</p></div>
-                        </li>
-                        <li class="card media">
-                            <span class="icon-box"><i class="fas fa-users" aria-hidden="true"></i></span>
-                            <div><span class="kpi-value">3 800</span><p>Collaborateurs</p></div>
-                        </li>
-                        <li class="card media">
-                            <span class="icon-box"><i class="fas fa-earth-europe" aria-hidden="true"></i></span>
-                            <div><span class="kpi-value">42 sites</span><p>Dans 13 pays</p></div>
-                        </li>
-                        <li class="card media">
-                            <span class="icon-box"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
-                            <div><span class="kpi-value">420 M€</span><p>Chiffre d'affaires</p></div>
-                        </li>
-                    </ul>
+                </div>
+                <ul class="figures">
+                    <li><strong data-compte>1989</strong><span>Création, à Dinan</span></li>
+                    <li><strong data-compte>3 800</strong><span>Collaborateurs</span></li>
+                    <li><strong data-compte>42 sites</strong><span>Dans 13 pays</span></li>
+                    <li><strong data-compte>420 M€</strong><span>Chiffre d'affaires</span></li>
+                </ul>
                 </div>
 
-                <!-- Le groupe : activités et implantations -->
-                <section class="split company-block divided" aria-labelledby="group-title">
-                    <div class="prose">
-                        <h2 id="group-title" class="section-title section-title--left section-title--sm">Le groupe</h2>
-                        <p>Fondé par Serge Cordon, le groupe rassemble une dizaine de sociétés qui couvrent chacune une étape du traitement d'un produit électronique : smartphones, box internet, ordinateurs, terminaux de paiement, matériel médical…</p>
-                        <ul class="domains" aria-label="Domaines d'activité">
-                            <li><i class="fas fa-industry" aria-hidden="true"></i>Fabrication</li>
-                            <li><i class="fas fa-truck-fast" aria-hidden="true"></i>Logistique</li>
-                            <li><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i>Réparation</li>
-                            <li><i class="fas fa-recycle" aria-hidden="true"></i>Seconde vie</li>
-                            <li><i class="fas fa-leaf" aria-hidden="true"></i>Recyclage</li>
-                        </ul>
+                <!-- Le groupe : activités, puis la carte des implantations sur toute la largeur -->
+                <section class="company-block" aria-labelledby="group-title" data-reveal>
+                    <h2 id="group-title" class="section-title">Le groupe</h2>
+                    <div class="group-intro">
+                        <div class="prose">
+                            <p>Fondé par Serge Cordon, le groupe rassemble une dizaine de sociétés qui couvrent chacune une étape du traitement d'un produit électronique : smartphones, box internet, ordinateurs, terminaux de paiement, matériel médical…</p>
+                        </div>
+                        <!-- Cycle de vie d'un produit : cinq étapes sur un cercle (une frise verticale au téléphone) -->
+                        <ol class="cycle" aria-label="Domaines d'activité, du début à la fin de vie d'un produit">
+                            <li><span>Fabrication</span></li>
+                            <li><span>Logistique</span></li>
+                            <li><span>Réparation</span></li>
+                            <li><span>Seconde vie</span></li>
+                            <li><span>Recyclage</span></li>
+                        </ol>
                     </div>
-                    <figure class="figure">
-                        <img src="../assets/cordon/cordon-group-monde.webp" alt="Carte des implantations de Cordon Group en Europe et sur le continent américain" width="1160" height="678" loading="lazy" decoding="async">
+                    <figure class="world-map">
+                        <img src="../assets/cordon/cordon-group-monde.svg" alt="Carte des implantations de Cordon Group en Europe et sur le continent américain" width="1320" height="610" loading="lazy" decoding="async">
                         <figcaption>Implantations du groupe : Europe, Amérique du Nord et Amérique latine.</figcaption>
                     </figure>
                 </section>
 
                 <!-- Le site où se déroule l'alternance -->
-                <section class="split company-block divided" aria-labelledby="site-title">
-                    <figure class="figure">
-                        <img src="../assets/cordon/cordon-quevert.webp" alt="Entrée du site Cordon Electronics à Quévert" width="680" height="453" loading="lazy" decoding="async">
-                        <figcaption>Le siège de Quévert, près de Dinan.</figcaption>
-                    </figure>
-                    <div class="prose">
-                        <h2 id="site-title" class="section-title section-title--left section-title--sm">Mon site : le siège de Quévert</h2>
-                        <p>Je travaille au siège social, à Quévert dans les Côtes-d'Armor. C'est le plus gros site du groupe : environ 900 collaborateurs répartis dans 8 bâtiments (production, administration, R&amp;D).</p>
-                        <p>Le parc compte environ 1 500 PC. Les postes de bureau sont entièrement gérés dans le cloud via Intune ; les postes de production sont en hybride, entre l'Active Directory local et Intune.</p>
-                        <ul class="grid grid--3 grid--tight stat-grid" aria-label="Équipes informatiques">
-                            <li class="tile stat"><strong>5</strong><span>techniciens à l'IT local, mon équipe</span></li>
-                            <li class="tile stat"><strong>4</strong><span>personnes au service SSI</span></li>
-                            <li class="tile stat"><strong>13</strong><span>personnes à l'IT Group</span></li>
-                        </ul>
+                <section class="company-block" aria-labelledby="site-title" data-reveal>
+                    <h2 id="site-title" class="section-title">Mon site : le siège de Quévert</h2>
+                    <div class="site-corps">
+                        <figure class="figure">
+                            <img src="../assets/cordon/cordon-quevert.webp" alt="Entrée du siège de Cordon Group à Quévert" width="680" height="453" loading="lazy" decoding="async">
+                            <figcaption>Le siège de Quévert, près de Dinan.</figcaption>
+                        </figure>
+                        <div class="prose">
+                            <p>Je travaille au siège social, à Quévert, dans les Côtes-d'Armor. C'est le plus gros site du groupe : environ 900&nbsp;collaborateurs, 8 bâtiments (production, administration, R&amp;D) et un parc d'environ 1&nbsp;500&nbsp;PC.</p>
+                            <p>L'infrastructure repose sur deux datacenters, l'un à Quévert, l'autre sur le site de Taden, à 2&nbsp;km. Une interconnexion les relie.</p>
+                            <p>Les postes de bureau sont gérés dans le cloud avec Intune. Ceux de production sont en hybride, entre l'Active Directory local et Intune.</p>
+                            <h3 class="label">Les équipes informatiques</h3>
+                            <ul class="teams">
+                                <li class="sig-1"><strong data-compte>5</strong><span><b>IT local, mon équipe</b>Techniciens systèmes et réseaux.</span></li>
+                                <li class="sig-2"><strong data-compte>13</strong><span><b>IT Group</b>Sur le site de Taden : il nous épaule.</span></li>
+                                <li class="sig-3"><strong data-compte>4</strong><span><b>Service SSI</b>Sécurité des systèmes d'information.</span></li>
+                            </ul>
+                        </div>
                     </div>
                 </section>
 
-                <!-- Missions confiées en alternance et outils utilisés -->
-                <section class="company-block divided" aria-labelledby="missions-title">
+                <!-- Missions confiées en alternance : liste numérotée sur deux colonnes. La couleur du
+                     numéro regroupe les missions par domaine (utilisateurs, infrastructure, sécurité et
+                     automatisation) ; les étiquettes reprennent les outils cités dans le texte. -->
+                <section class="company-block" aria-labelledby="missions-title">
                     <h2 id="missions-title" class="section-title">Mes missions</h2>
-                    <div class="grid grid--3">
-                        <article class="card">
-                            <i class="fas fa-ticket icon-lg" aria-hidden="true"></i>
+                    <ol class="missions" data-reveal="cascade">
+                        <li class="sig-1">
                             <h3>Support utilisateurs</h3>
                             <p>Incidents et demandes dans GLPI, support N1/N2 : diagnostic, dépannage matériel et logiciel, logiciels métier. J'interviens à distance avec MeshCentral et Guacamole.</p>
-                        </article>
-                        <article class="card">
-                            <i class="fas fa-laptop icon-lg" aria-hidden="true"></i>
+                            <ul class="chips" aria-label="Outils"><li>GLPI</li><li>MeshCentral</li><li>Guacamole</li></ul>
+                        </li>
+                        <li class="sig-1">
                             <h3>Postes &amp; arrivées</h3>
                             <p>Comptes et PC des nouveaux arrivants, préparation des postes et migration du parc vers Windows 11, enrôlement dans Intune.</p>
-                        </article>
-                        <article class="card">
-                            <i class="fas fa-sitemap icon-lg" aria-hidden="true"></i>
+                            <ul class="chips" aria-label="Outils"><li>Windows 11</li><li>Intune</li></ul>
+                        </li>
+                        <li class="sig-2">
                             <h3>Annuaire &amp; Microsoft 365</h3>
                             <p>Comptes, groupes et GPO, migration des utilisateurs et des PC vers la nouvelle forêt Active Directory. Licences, listes de distribution, droits sur le serveur de fichiers et sites SharePoint.</p>
-                        </article>
-                        <article class="card">
-                            <i class="fas fa-network-wired icon-lg" aria-hidden="true"></i>
+                            <ul class="chips" aria-label="Outils"><li>Active Directory</li><li>GPO</li><li>SharePoint</li></ul>
+                        </li>
+                        <li class="sig-2">
                             <h3>Réseau &amp; impression</h3>
                             <p>Switchs Aruba, D-Link et Huawei, accès VPN (OpenVPN, certificats), adresses IP dans NetBox et supervision dans Zabbix. Imprimantes réseau et imprimantes partagées par un serveur CUPS.</p>
-                        </article>
-                        <article class="card">
-                            <i class="fas fa-shield-halved icon-lg" aria-hidden="true"></i>
+                            <ul class="chips" aria-label="Outils"><li>OpenVPN</li><li>NetBox</li><li>Zabbix</li><li>CUPS</li></ul>
+                        </li>
+                        <li class="sig-3">
                             <h3>Sécurité des postes</h3>
                             <p>Console de l'antivirus EDR SentinelOne : diagnostic des agents, rattachement au bon site, mise en conformité du parc. Retrait par GPO des logiciels interdits par la sécurité.</p>
-                        </article>
-                        <article class="card">
-                            <i class="fas fa-terminal icon-lg" aria-hidden="true"></i>
+                            <ul class="chips" aria-label="Outils"><li>SentinelOne</li><li>GPO</li></ul>
+                        </li>
+                        <li class="sig-3">
                             <h3>Scripts &amp; procédures</h3>
                             <p>Scripts PowerShell déployés par GPO ou à distance, par exemple pour mettre à jour le kit d'accès d'un client. Procédures techniques rédigées au format qualité du groupe.</p>
-                        </article>
-                    </div>
-
-                    <div class="tools">
-                        <h3 class="eyebrow">Outils au quotidien</h3>
-                        <ul class="tag-list"><li class="tag">Microsoft 365</li><li class="tag">Intune</li><li class="tag">Exchange</li><li class="tag">SharePoint</li><li class="tag">GLPI</li><li class="tag">SentinelOne</li><li class="tag">MeshCentral</li><li class="tag">Guacamole</li><li class="tag">NetBox</li><li class="tag">Zabbix</li><li class="tag">Bitwarden</li><li class="tag">OpenVPN</li><li class="tag">PowerShell</li></ul>
+                            <ul class="chips" aria-label="Outils"><li>PowerShell</li><li>GPO</li></ul>
+                        </li>
+                    </ol>
+                    <div class="toolbox" data-reveal>
+                        <h3>Outils au quotidien</h3>
+                        <ul class="chips"><li>Microsoft 365</li><li>Intune</li><li>Exchange</li><li>SharePoint</li><li>GLPI</li><li>SentinelOne</li><li>MeshCentral</li><li>Guacamole</li><li>NetBox</li><li>Zabbix</li><li>Bitwarden</li><li>OpenVPN</li><li>PowerShell</li></ul>
                     </div>
                 </section>
             </div>
@@ -133,7 +141,5 @@
     </main>
 
     <site-footer></site-footer>
-
-    <script src="../js/script.js"></script>
 </body>
 </html>

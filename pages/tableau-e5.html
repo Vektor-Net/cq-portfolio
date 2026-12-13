@@ -10,373 +10,573 @@
     <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
     <meta property="og:title" content="Tableau E5 · Corentin QUINIO">
     <meta property="og:description" content="Tableau de synthèse E5 de Corentin QUINIO : réalisations en formation et en entreprise, avec les compétences du bloc 1 du BTS SIO SISR.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/tableau-e5.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/tableau-e5.html">
     <link rel="icon" href="../assets/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/composants.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/visionneuse.css">
+    <link rel="stylesheet" href="../css/pages/tableau-e5.css">
     <script src="../js/layout.js"></script>
+    <script src="../js/lignes.js" defer></script>
+    <script src="../js/apparition.js" defer></script>
+    <script src="../js/tri-tableau.js" defer></script>
+    <script src="../js/depliables.js" defer></script>
+    <script src="../js/visionneuse.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../css/v6.css">
+    <script src="../js/v6.js" defer></script>
 </head>
-<body class="page-secondary">
+<body>
     <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
     <site-header></site-header>
 
-    <main>
+    <main id="contenu">
         <section aria-labelledby="page-title">
             <div class="container">
                 <div class="page-hero">
                     <p class="kicker">Épreuve E5</p>
                     <h1 id="page-title" class="section-title">Tableau de synthèse</h1>
                     <p>Correspondance entre mes réalisations et les compétences du bloc 1 « Support et mise à disposition de services informatiques », classées comme dans le tableau officiel : en formation, puis en entreprise par année.</p>
+                    <p><a class="btn btn--cadre" href="../documents/Tableau-synthese-E5-QUINIO.xlsx" download>Télécharger le tableau officiel (Excel)</a></p>
                 </div>
 
                 <!-- Une ligne par réalisation, une colonne par compétence du bloc 1.
                      Contenu repris de dossier-e5/tableau/remplir_e5.py (même intitulés, périodes, compétences) -->
-                <div class="panel table-scroll e5-panel">
-                    <table class="e5-table">
-                        <colgroup><col><col class="e5-col-period"><col class="e5-col-comp"><col class="e5-col-comp"><col class="e5-col-comp"><col class="e5-col-comp"><col class="e5-col-comp"><col class="e5-col-comp"></colgroup>
+                <!-- Tri (js/tri-tableau.js) : la barre reste masquée sans JavaScript -->
+                <div class="e5-sort" data-sort-bar hidden>
+                    <p data-sort-status role="status">Cliquez sur un en-tête de colonne pour trier le tableau.</p>
+                    <button class="btn btn--secondary" type="button" data-sort-reset hidden>Revenir à l'ordre du tableau officiel</button>
+                </div>
+                <div class="table-scroll">
+                    <table class="e5-table" data-sortable>
+                        <colgroup><col class="e5-col-id"><col><col class="e5-col-period"><col class="e5-col-comp"><col class="e5-col-comp"><col class="e5-col-comp"><col class="e5-col-comp"><col class="e5-col-comp"><col class="e5-col-comp"></colgroup>
                         <thead>
-                            <tr><th scope="col">Réalisation</th><th scope="col">Période</th><th scope="col" title="Gérer le patrimoine informatique"><span aria-hidden="true">Patrimoine</span><span class="visually-hidden">Gérer le patrimoine informatique</span></th><th scope="col" title="Répondre aux incidents et aux demandes"><span aria-hidden="true">Incidents</span><span class="visually-hidden">Répondre aux incidents et aux demandes</span></th><th scope="col" title="Développer la présence en ligne"><span aria-hidden="true">Présence en ligne</span><span class="visually-hidden">Développer la présence en ligne</span></th><th scope="col" title="Travailler en mode projet"><span aria-hidden="true">Projet</span><span class="visually-hidden">Travailler en mode projet</span></th><th scope="col" title="Mettre à disposition un service informatique"><span aria-hidden="true">Mise à disposition</span><span class="visually-hidden">Mettre à disposition un service informatique</span></th><th scope="col" title="Organiser son développement professionnel"><span aria-hidden="true">Dév. pro</span><span class="visually-hidden">Organiser son développement professionnel</span></th></tr>
+                            <tr><th scope="col">N°</th><th scope="col">Réalisation</th><th scope="col">Période</th><th scope="col" title="Gérer le patrimoine informatique"><span aria-hidden="true">Patrimoine</span><span class="visually-hidden">Gérer le patrimoine informatique</span></th><th scope="col" title="Répondre aux incidents et aux demandes"><span aria-hidden="true">Incidents</span><span class="visually-hidden">Répondre aux incidents et aux demandes</span></th><th scope="col" title="Développer la présence en ligne"><span aria-hidden="true">Présence en ligne</span><span class="visually-hidden">Développer la présence en ligne</span></th><th scope="col" title="Travailler en mode projet"><span aria-hidden="true">Projet</span><span class="visually-hidden">Travailler en mode projet</span></th><th scope="col" title="Mettre à disposition un service informatique"><span aria-hidden="true">Mise à disposition</span><span class="visually-hidden">Mettre à disposition un service informatique</span></th><th scope="col" title="Organiser son développement professionnel"><span aria-hidden="true">Dév. pro</span><span class="visually-hidden">Organiser son développement professionnel</span></th></tr>
                         </thead>
                         <tbody class="e5-group e5-group--a">
-                            <tr class="e5-cat"><th scope="colgroup" colspan="8">Réalisations en cours de formation<span class="e5-cat-count">10 réalisations</span></th></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#A1"><span class="e5-id">A1</span><span>Mini-SI : annuaire Active Directory et filtrage web par proxy (GPO, Squid)</span></a><span class="e5-docs">Documents : dossier technique, captures</span></th><td class="e5-period" data-label="Période">24/09/26 au 08/10/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#A2"><span class="e5-id">A2</span><span>Mini-SI : helpdesk GLPI relié à l&#x27;Active Directory en LDAPS</span></a><span class="e5-docs">Documents : dossier technique, captures</span></th><td class="e5-period" data-label="Période">24/09/26 au 08/10/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#A3"><span class="e5-id">A3</span><span>Mini-SI : supervision Zabbix et journaux centralisés (Grafana, Loki)</span></a><span class="e5-docs">Documents : dossier technique, captures</span></th><td class="e5-period" data-label="Période">24/09/26 au 08/10/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#A4"><span class="e5-id">A4</span><span>Mini-SI : sauvegarde chiffrée et restauration testée (restic, MinIO)</span></a><span class="e5-docs">Documents : dossier technique, captures</span></th><td class="e5-period" data-label="Période">24/09/26 au 08/10/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#A5"><span class="e5-id">A5</span><span>Infrastructure réseau d&#x27;une PME, en équipe</span></a><span class="e5-docs">Documents : Gantt, plan réseau, compte rendu</span></th><td class="e5-period" data-label="Période">depuis le 15/10/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#A6"><span class="e5-id">A6</span><span>Déploiement d&#x27;un VPN avec authentification Active Directory</span></a><span class="e5-docs">Documents : procédure, captures</span></th><td class="e5-period" data-label="Période">10/09/26 au 17/09/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#A7"><span class="e5-id">A7</span><span>Oghma : outil de gestion de projet en vibecoding</span></a><span class="e5-docs">Documents : cahier des charges, prototype</span></th><td class="e5-period" data-label="Période">depuis le 28/10/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel"><span class="e5-check" role="img" aria-label="Oui"></span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#A8"><span class="e5-id">A8</span><span>Portfolio web : référencement et mentions légales</span></a><span class="e5-docs">Documents : site, page mentions légales</span></th><td class="e5-period" data-label="Période">depuis le 01/04/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel"><span class="e5-check" role="img" aria-label="Oui"></span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#A9"><span class="e5-id">A9</span><span>Profil LinkedIn</span></a><span class="e5-docs">Documents : profil</span></th><td class="e5-period" data-label="Période">depuis le 09/11/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel"><span class="e5-check" role="img" aria-label="Oui"></span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#A10"><span class="e5-id">A10</span><span>Veille : failles de sécurité 2025-2027</span></a><span class="e5-docs">Documents : page Veille du portfolio</span></th><td class="e5-period" data-label="Période">depuis le 01/09/25</td><td data-label="Gérer le patrimoine informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel"><span class="e5-check" role="img" aria-label="Oui"></span></td></tr>
+                            <tr class="e5-cat"><th scope="colgroup" colspan="9">Réalisations en cours de formation<span class="e5-cat-count">10 réalisations</span></th></tr>
+                            <tr class="e5-row"><td class="e5-id">A1</td><th scope="row"><a class="e5-row-link" href="#A1">Mini-SI : annuaire Active Directory et filtrage web par proxy (GPO, Squid)</a><span class="e5-docs">Documents : dossier technique, captures</span></th><td class="e5-period" data-label="Période" data-sort-value="2026-09-24">24/09/26 au 08/10/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">A2</td><th scope="row"><a class="e5-row-link" href="#A2">Mini-SI : helpdesk GLPI relié à l&#x27;Active Directory en LDAPS</a><span class="e5-docs">Documents : dossier technique, captures</span></th><td class="e5-period" data-label="Période" data-sort-value="2026-09-24">24/09/26 au 08/10/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">A3</td><th scope="row"><a class="e5-row-link" href="#A3">Mini-SI : supervision Zabbix et journaux centralisés (Grafana, Loki)</a><span class="e5-docs">Documents : dossier technique, captures</span></th><td class="e5-period" data-label="Période" data-sort-value="2026-09-24">24/09/26 au 08/10/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">A4</td><th scope="row"><a class="e5-row-link" href="#A4">Mini-SI : sauvegarde chiffrée et restauration testée (restic, MinIO)</a><span class="e5-docs">Documents : dossier technique, captures</span></th><td class="e5-period" data-label="Période" data-sort-value="2026-09-24">24/09/26 au 08/10/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">A5</td><th scope="row"><a class="e5-row-link" href="#A5">Infrastructure réseau d&#x27;une PME, en équipe</a><span class="e5-docs">Documents : Gantt, plan réseau, compte rendu</span></th><td class="e5-period" data-label="Période" data-sort-value="2026-10-15">depuis le 15/10/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">A6</td><th scope="row"><a class="e5-row-link" href="#A6">Déploiement d&#x27;un VPN avec authentification Active Directory</a><span class="e5-docs">Documents : procédure, captures</span></th><td class="e5-period" data-label="Période" data-sort-value="2026-09-10">10/09/26 au 17/09/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">A7</td><th scope="row"><a class="e5-row-link" href="#A7">Oghma : outil de gestion de projet en vibecoding</a><span class="e5-docs">Documents : cahier des charges, prototype</span></th><td class="e5-period" data-label="Période" data-sort-value="2026-10-28">depuis le 28/10/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">A8</td><th scope="row"><a class="e5-row-link" href="#A8">Portfolio web : référencement et mentions légales</a><span class="e5-docs">Documents : site, page mentions légales</span></th><td class="e5-period" data-label="Période" data-sort-value="2026-04-01">depuis le 01/04/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">A9</td><th scope="row"><a class="e5-row-link" href="#A9">Profil LinkedIn</a><span class="e5-docs">Documents : profil</span></th><td class="e5-period" data-label="Période" data-sort-value="2026-11-09">depuis le 09/11/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">A10</td><th scope="row"><a class="e5-row-link" href="#A10">Veille : failles de sécurité 2025-2027</a><span class="e5-docs">Documents : page Veille du portfolio</span></th><td class="e5-period" data-label="Période" data-sort-value="2025-09-01">depuis le 01/09/25</td><td data-label="Gérer le patrimoine informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td></tr>
                         </tbody>
                         <tbody class="e5-group e5-group--b">
-                            <tr class="e5-cat"><th scope="colgroup" colspan="8">En entreprise, première année<span class="e5-cat-count">7 réalisations</span></th></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#B1"><span class="e5-id">B1</span><span>Support utilisateurs via GLPI et prise en main à distance de postes et de serveurs (MeshCentral, Guacamole)</span></a><span class="e5-docs">Documents : tickets anonymisés</span></th><td class="e5-period" data-label="Période">2025-2027</td><td data-label="Gérer le patrimoine informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#B2"><span class="e5-id">B2</span><span>Migration de domaine Active Directory (postes et utilisateurs)</span></a><span class="e5-docs">Documents : captures</span></th><td class="e5-period" data-label="Période">01/09/25 au 16/12/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#B3"><span class="e5-id">B3</span><span>Installation et enrôlement de postes Windows et Linux</span></a><span class="e5-docs">Documents : captures</span></th><td class="e5-period" data-label="Période">2025-2027</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#B4"><span class="e5-id">B4</span><span>Migration et conformité de l&#x27;antivirus EDR sur le site</span></a><span class="e5-docs">Documents : instruction de travail, captures</span></th><td class="e5-period" data-label="Période">2025-2027</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#B5"><span class="e5-id">B5</span><span>Désinstallation des logiciels interdits par GPO</span></a><span class="e5-docs">Documents : script, GPO, journaux</span></th><td class="e5-period" data-label="Période">04/05/26 au 24/06/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#B6"><span class="e5-id">B6</span><span>Gestion, dépannage et configuration du matériel réseau (switchs, imprimantes)</span></a><span class="e5-docs">Documents : captures</span></th><td class="e5-period" data-label="Période">2025-2027</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#B7"><span class="e5-id">B7</span><span>Administration Microsoft 365 (Exchange, Intune)</span></a></th><td class="e5-period" data-label="Période">2025-2027</td><td data-label="Gérer le patrimoine informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-cat"><th scope="colgroup" colspan="9">En entreprise, première année<span class="e5-cat-count">7 réalisations</span></th></tr>
+                            <tr class="e5-row"><td class="e5-id">B1</td><th scope="row"><a class="e5-row-link" href="#B1">Support utilisateurs via GLPI et prise en main à distance de postes et de serveurs (MeshCentral, Guacamole)</a><span class="e5-docs">Documents : tickets anonymisés</span></th><td class="e5-period" data-label="Période" data-sort-value="2025">2025-2027</td><td data-label="Gérer le patrimoine informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">B2</td><th scope="row"><a class="e5-row-link" href="#B2">Migration de domaine Active Directory (postes et utilisateurs)</a><span class="e5-docs">Documents : captures</span></th><td class="e5-period" data-label="Période" data-sort-value="2025-09-01">01/09/25 au 16/12/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">B3</td><th scope="row"><a class="e5-row-link" href="#B3">Installation et enrôlement de postes Windows et Linux</a><span class="e5-docs">Documents : captures</span></th><td class="e5-period" data-label="Période" data-sort-value="2025">2025-2027</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">B4</td><th scope="row"><a class="e5-row-link" href="#B4">Migration et conformité de l&#x27;antivirus EDR sur le site</a><span class="e5-docs">Documents : instruction de travail, captures</span></th><td class="e5-period" data-label="Période" data-sort-value="2025">2025-2027</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">B5</td><th scope="row"><a class="e5-row-link" href="#B5">Désinstallation des logiciels interdits par GPO</a><span class="e5-docs">Documents : script, GPO, journaux</span></th><td class="e5-period" data-label="Période" data-sort-value="2026-05-04">04/05/26 au 24/06/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">B6</td><th scope="row"><a class="e5-row-link" href="#B6">Gestion, dépannage et configuration du matériel réseau (switchs, imprimantes)</a><span class="e5-docs">Documents : captures</span></th><td class="e5-period" data-label="Période" data-sort-value="2025">2025-2027</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">B7</td><th scope="row"><a class="e5-row-link" href="#B7">Administration Microsoft 365 (Exchange, Intune)</a></th><td class="e5-period" data-label="Période" data-sort-value="2025">2025-2027</td><td data-label="Gérer le patrimoine informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
                         </tbody>
                         <tbody class="e5-group e5-group--c">
-                            <tr class="e5-cat"><th scope="colgroup" colspan="8">En entreprise, seconde année<span class="e5-cat-count">6 réalisations</span></th></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#C1"><span class="e5-id">C1</span><span>Accès Citrix sécurisé pour un client et script d&#x27;installation et de mise à jour</span></a><span class="e5-docs">Documents : procédure, script, grille de test</span></th><td class="e5-period" data-label="Période">20/10/26 au 02/12/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#C2"><span class="e5-id">C2</span><span>Bornes de pose de congés en libre-service et supervision</span></a><span class="e5-docs">Documents : procédure, scripts, journaux</span></th><td class="e5-period" data-label="Période">21/09/26 au 28/10/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#C3"><span class="e5-id">C3</span><span>Diagnostic de lenteurs de téléchargement sur une ligne de production</span></a><span class="e5-docs">Documents : rapport d&#x27;analyse</span></th><td class="e5-period" data-label="Période">03/11/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#C4"><span class="e5-id">C4</span><span>Supervision, cartographie Zabbix et inventaire NetBox</span></a><span class="e5-docs">Documents : captures, rapport d&#x27;incident</span></th><td class="e5-period" data-label="Période">2025-2027</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#C5"><span class="e5-id">C5</span><span>Création d&#x27;un nouveau VLAN pour les imprimantes (plus d&#x27;adresses IP disponibles)</span></a></th><td class="e5-period" data-label="Période">14/09/26 au 16/09/26</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
-                            <tr class="e5-row"><th scope="row"><a class="e5-row-link" href="#C6"><span class="e5-id">C6</span><span>Migration d&#x27;un serveur de fichiers vers SharePoint Online</span></a><span class="e5-docs">Documents : captures</span></th><td class="e5-period" data-label="Période">04/01/27 au 10/02/27</td><td data-label="Gérer le patrimoine informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Travailler en mode projet"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-cat"><th scope="colgroup" colspan="9">En entreprise, seconde année<span class="e5-cat-count">6 réalisations</span></th></tr>
+                            <tr class="e5-row"><td class="e5-id">C1</td><th scope="row"><a class="e5-row-link" href="#C1">Accès Citrix sécurisé pour un client et script d&#x27;installation et de mise à jour</a><span class="e5-docs">Documents : procédure, script, grille de test</span></th><td class="e5-period" data-label="Période" data-sort-value="2026-10-20">20/10/26 au 02/12/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">C2</td><th scope="row"><a class="e5-row-link" href="#C2">Bornes de pose de congés en libre-service et supervision</a><span class="e5-docs">Documents : procédure, scripts, journaux</span></th><td class="e5-period" data-label="Période" data-sort-value="2026-09-21">21/09/26 au 28/10/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">C3</td><th scope="row"><a class="e5-row-link" href="#C3">Diagnostic de lenteurs de téléchargement sur une ligne de production</a><span class="e5-docs">Documents : rapport d&#x27;analyse</span></th><td class="e5-period" data-label="Période" data-sort-value="2026-11-03">03/11/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">C4</td><th scope="row"><a class="e5-row-link" href="#C4">Supervision, cartographie Zabbix et inventaire NetBox</a><span class="e5-docs">Documents : captures, rapport d&#x27;incident</span></th><td class="e5-period" data-label="Période" data-sort-value="2025">2025-2027</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">C5</td><th scope="row"><a class="e5-row-link" href="#C5">Création d&#x27;un nouveau VLAN pour les imprimantes (plus d&#x27;adresses IP disponibles)</a></th><td class="e5-period" data-label="Période" data-sort-value="2026-09-14">14/09/26 au 16/09/26</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Développer la présence en ligne" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
+                            <tr class="e5-row"><td class="e5-id">C6</td><th scope="row"><a class="e5-row-link" href="#C6">Migration d&#x27;un serveur de fichiers vers SharePoint Online</a><span class="e5-docs">Documents : captures</span></th><td class="e5-period" data-label="Période" data-sort-value="2027-01-04">04/01/27 au 10/02/27</td><td data-label="Gérer le patrimoine informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Répondre aux incidents et aux demandes" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Développer la présence en ligne" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Travailler en mode projet" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td><td data-label="Mettre à disposition un service informatique" data-sort-value="1"><span class="e5-check" role="img" aria-label="Oui"></span></td><td data-label="Organiser son développement professionnel" data-sort-value="0"><span class="e5-empty" aria-hidden="true"></span><span class="visually-hidden">Non</span></td></tr>
                         </tbody>
                         <tfoot>
-                            <tr><th scope="row" colspan="2">Réalisations par compétence</th><td>17</td><td>10</td><td>2</td><td>5</td><td>14</td><td>4</td></tr>
+                            <tr><th scope="row" colspan="3">Réalisations par compétence</th><td>17</td><td>10</td><td>2</td><td>5</td><td>14</td><td>4</td></tr>
                         </tfoot>
                     </table>
                 </div>
 
                 <!-- Une ligne dépliable par ligne du tableau, même numéro (le titre de la ligne y mène et l’ouvre) -->
                 <section class="e5-details" aria-labelledby="details-title">
-                    <h2 id="details-title" class="section-title section-title--left">Preuves, ligne par ligne</h2>
-                    <p class="section-intro">Chaque ligne du tableau a ici son numéro : dépliez-la pour l’explication et les captures.</p>
+                    <h2 id="details-title" class="section-title">Preuves, ligne par ligne</h2>
+                    <p class="section-intro">Chaque ligne du tableau a ici son numéro : dépliez-la pour l'explication et les captures.</p>
                     <!-- EXPLICATIONS -->
-                    <div class="e5-group--a">
-                        <h3 class="e5-notes-title">Réalisations en cours de formation</h3>
-                        <div class="e5-notes">
-                            <details class="tile e5-note" id="A1">
+                    <div class="e5-group--a" data-reveal>
+                        <h3 class="group-head">Réalisations en cours de formation</h3>
+                        <div>
+                            <details class="e5-note" id="A1">
                                 <summary><span class="e5-id">A1</span><span>Mini-SI : annuaire Active Directory et filtrage web par proxy (GPO, Squid)</span><span class="e5-note-period">24/09/26 au 08/10/26</span></summary>
                                 <div class="e5-note-body">
                                     <p>Pour une PME fictive, j&#x27;ai monté le domaine Active Directory avec son DNS et son autorité de certification, puis imposé un proxy Squid à tous les postes par GPO : la navigation est limitée au web et journalisée.</p>
-                                    <div class="e5-shots">
-                                        <figure class="e5-shot">
+                                    <div class="shots">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A1/annuaire-ad.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A1/annuaire-ad.webp" width="1242" height="1246" loading="lazy" decoding="async" alt="Console Utilisateurs et ordinateurs Active Directory : OU VEKTOR avec Computer, Group et User, et vérification en PowerShell"></a>
                                             <figcaption>L&#x27;annuaire : l&#x27;OU VEKTOR et ses sous-OU, vérifiées en PowerShell.</figcaption>
                                         </figure>
-                                        <figure class="e5-shot">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A1/gpo-proxy.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A1/gpo-proxy.webp" width="1422" height="1398" loading="lazy" decoding="async" alt="GPO_Proxy-Standard liée à l&#x27;OU Computer, avec le traitement par bouclage activé en mode Fusionner"></a>
                                             <figcaption>La GPO du proxy, liée aux ordinateurs, avec le bouclage en mode Fusionner.</figcaption>
                                         </figure>
-                                        <figure class="e5-shot">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A1/proxy-verrouille.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A1/proxy-verrouille.webp" width="1176" height="598" loading="lazy" decoding="async" alt="Sur le poste client : réglages du proxy grisés et clé de registre ProxyServer présente après gpupdate"></a>
                                             <figcaption>Sur le poste : le proxy est imposé et grisé après gpupdate.</figcaption>
                                         </figure>
-                                        <figure class="e5-shot">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A1/journal-squid.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A1/journal-squid.webp" width="1600" height="447" loading="lazy" decoding="async" alt="Journal d&#x27;accès de Squid pendant une navigation vers Wikipédia depuis le poste client"></a>
                                             <figcaption>Le journal de Squid enregistre la navigation du poste.</figcaption>
                                         </figure>
                                     </div>
-                                    <a class="link-more" href="projets/projet6.html">Lire la fiche détaillée →</a>
+                                    <a class="link-more" href="projets/projet6.html#brique-a1">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="A2">
+                            <details class="e5-note" id="A2">
                                 <summary><span class="e5-id">A2</span><span>Mini-SI : helpdesk GLPI relié à l&#x27;Active Directory en LDAPS</span><span class="e5-note-period">24/09/26 au 08/10/26</span></summary>
                                 <div class="e5-note-body">
                                     <p>Les salariés ouvrent leurs tickets avec leur compte du domaine. GLPI interroge l&#x27;annuaire en LDAPS (chiffré) plutôt que d&#x27;affaiblir la sécurité du contrôleur de domaine. Les techniciens reçoivent leurs droits par un groupe, et quatre SLA fixent les délais.</p>
-                                    <div class="e5-shots">
-                                        <figure class="e5-shot">
+                                    <div class="shots">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A2/test-ldaps.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A2/test-ldaps.webp" width="658" height="392" loading="lazy" decoding="async" alt="Test de l&#x27;annuaire dans GLPI : connexion au port 636, base DN, bind et recherche réussis"></a>
                                             <figcaption>Test de l&#x27;annuaire en LDAPS (port 636) : toutes les étapes réussies.</figcaption>
                                         </figure>
-                                        <figure class="e5-shot">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A2/profil-technicien.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A2/profil-technicien.webp" width="1382" height="414" loading="lazy" decoding="async" alt="Utilisateur du groupe GG-IT connecté à GLPI avec le profil Technician"></a>
                                             <figcaption>Un membre du groupe GG-IT reçoit seul le profil Technician.</figcaption>
                                         </figure>
-                                        <figure class="e5-shot">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A2/sla.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A2/sla.webp" width="1096" height="494" loading="lazy" decoding="async" alt="Les quatre SLA du niveau de service Support CORP : prise en charge et résolution des incidents et des demandes"></a>
                                             <figcaption>Les 4 SLA : délais de prise en charge et de résolution.</figcaption>
                                         </figure>
                                     </div>
-                                    <a class="link-more" href="projets/projet6.html">Lire la fiche détaillée →</a>
+                                    <a class="link-more" href="projets/projet6.html#brique-a2">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="A3">
+                            <details class="e5-note" id="A3">
                                 <summary><span class="e5-id">A3</span><span>Mini-SI : supervision Zabbix et journaux centralisés (Grafana, Loki)</span><span class="e5-note-period">24/09/26 au 08/10/26</span></summary>
                                 <div class="e5-note-body">
                                     <p>Zabbix surveille les serveurs et alerte si un agent ne répond plus ou si la mémoire dépasse 85 % ; j&#x27;ai testé l&#x27;alerte en coupant un agent. Les journaux du système, des conteneurs et du proxy sont regroupés dans Grafana grâce à Loki.</p>
-                                    <div class="e5-shots">
-                                        <figure class="e5-shot">
+                                    <div class="shots">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A3/zabbix-hotes.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A3/zabbix-hotes.webp" width="1592" height="546" loading="lazy" decoding="async" alt="Zabbix : les deux hôtes supervisés, le serveur Linux et le contrôleur de domaine, avec l&#x27;agent disponible"></a>
                                             <figcaption>Les deux serveurs supervisés par Zabbix.</figcaption>
                                         </figure>
-                                        <figure class="e5-shot">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A3/zabbix-alerte.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A3/zabbix-alerte.webp" width="1588" height="748" loading="lazy" decoding="async" alt="Zabbix : alerte « agent non disponible » sur le contrôleur de domaine après l&#x27;arrêt volontaire de l&#x27;agent"></a>
                                             <figcaption>L&#x27;alerte levée quand j&#x27;ai coupé l&#x27;agent du contrôleur de domaine.</figcaption>
                                         </figure>
                                     </div>
-                                    <a class="link-more" href="projets/projet6.html">Lire la fiche détaillée →</a>
+                                    <a class="link-more" href="projets/projet6.html#brique-a3">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="A4">
+                            <details class="e5-note" id="A4">
                                 <summary><span class="e5-id">A4</span><span>Mini-SI : sauvegarde chiffrée et restauration testée (restic, MinIO)</span><span class="e5-note-period">24/09/26 au 08/10/26</span></summary>
                                 <div class="e5-note-body">
                                     <p>Chaque nuit, les bases sont exportées puis sauvegardées et chiffrées par restic vers MinIO, avec 7 jours et 4 semaines de rétention. J&#x27;ai fait une vraie restauration : le service revient en 2 minutes environ, avec au plus 24 heures de données perdues.</p>
-                                    <div class="e5-shots">
-                                        <figure class="e5-shot">
+                                    <div class="shots">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A4/sauvegarde-restic.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A4/sauvegarde-restic.webp" width="1600" height="837" loading="lazy" decoding="async" alt="Exécution du script de sauvegarde : dépôt restic créé sur MinIO, instantané enregistré, rétention 7 jours et 4 semaines"></a>
                                             <figcaption>Le script de sauvegarde : instantané chiffré et rétention appliquée.</figcaption>
                                         </figure>
                                     </div>
-                                    <a class="link-more" href="projets/projet6.html">Lire la fiche détaillée →</a>
+                                    <a class="link-more" href="projets/projet6.html#brique-a4">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="A5">
+                            <details class="e5-note" id="A5">
                                 <summary><span class="e5-id">A5</span><span>Infrastructure réseau d&#x27;une PME, en équipe</span><span class="e5-note-period">depuis le 15/10/26</span></summary>
                                 <div class="e5-note-body">
                                     <p>Projet à quatre dont je suis chef de projet : planning, répartition des tâches et dépôt commun. Côté technique : un VLAN par service, un pare-feu qui filtre entre les VLAN et une administration réservée au réseau d&#x27;administration.</p>
-                                    <div class="e5-shots">
-                                        <figure class="e5-shot">
+                                    <div class="shots">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A5/vlan-fortigate.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A5/vlan-fortigate.webp" width="1096" height="1600" loading="lazy" decoding="async" alt="Interfaces du pare-feu FortiGate : un VLAN par service (administration, commercial, invités, DMZ…)"></a>
                                             <figcaption>Le pare-feu : un VLAN par service.</figcaption>
                                         </figure>
                                     </div>
+                                    <a class="link-more" href="projets/projet13.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="A6">
+                            <details class="e5-note" id="A6">
                                 <summary><span class="e5-id">A6</span><span>Déploiement d&#x27;un VPN avec authentification Active Directory</span><span class="e5-note-period">10/09/26 au 17/09/26</span></summary>
                                 <div class="e5-note-body">
                                     <p>Accès distant au réseau interne avec OpenVPN sur pfSense, réservé aux membres d&#x27;un groupe Active Directory : un membre est accepté, un non-membre refusé, et la connexion fonctionne aussi depuis un téléphone.</p>
-                                    <div class="e5-shots">
-                                        <figure class="e5-shot">
+                                    <div class="shots">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A6/connexion-vpn.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A6/connexion-vpn.webp" width="1416" height="1396" loading="lazy" decoding="async" alt="Client OpenVPN connecté au serveur pfSense, avec une adresse du tunnel attribuée"></a>
                                             <figcaption>Le client se connecte et reçoit une adresse du tunnel.</figcaption>
                                         </figure>
-                                        <figure class="e5-shot">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A6/serveur-ldap.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A6/serveur-ldap.webp" width="898" height="1196" loading="lazy" decoding="async" alt="pfSense : serveur d&#x27;authentification LDAP vers l&#x27;Active Directory, limité à l&#x27;OU VPN"></a>
                                             <figcaption>pfSense demande à l&#x27;Active Directory, limité à l&#x27;OU du VPN.</figcaption>
                                         </figure>
                                     </div>
-                                    <a class="link-more" href="projets/projet7.html">Lire la fiche détaillée →</a>
+                                    <a class="link-more" href="projets/projet7.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="A7">
+                            <details class="e5-note" id="A7">
                                 <summary><span class="e5-id">A7</span><span>Oghma : outil de gestion de projet en vibecoding</span><span class="e5-note-period">depuis le 28/10/26</span></summary>
                                 <div class="e5-note-body">
                                     <p>Outil personnel de gestion de projets dont le code est écrit par une IA, à partir de mes consignes. Mon rôle : rédiger le cahier des charges, tenir le registre des décisions et le journal, tester et valider chaque étape.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de A7 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
+                                    <div class="shots">
+                                        <p class="shot shot--pending">Captures en cours d'ajout</p>
                                     </div>
+                                    <a class="link-more" href="projets/projet14.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="A8">
+                            <details class="e5-note" id="A8">
                                 <summary><span class="e5-id">A8</span><span>Portfolio web : référencement et mentions légales</span><span class="e5-note-period">depuis le 01/04/26</span></summary>
                                 <div class="e5-note-body">
                                     <p>Ce site : mentions légales et information sur les données personnelles, aucun cookie, balises pour les moteurs de recherche et les réseaux sociaux, plan du site. Il est hébergé sur GitHub Pages.</p>
-                                    <div class="e5-shots">
-                                        <figure class="e5-shot">
+                                    <div class="shots">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A8/mentions-legales.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A8/mentions-legales.webp" width="853" height="1600" loading="lazy" decoding="async" alt="Page Mentions légales du portfolio"></a>
                                             <figcaption>La page Mentions légales du site.</figcaption>
                                         </figure>
                                     </div>
-                                    <a class="link-more" href="../index.html">Lire la fiche détaillée →</a>
+                                    <a class="link-more" href="../index.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="A9">
+                            <details class="e5-note" id="A9">
                                 <summary><span class="e5-id">A9</span><span>Profil LinkedIn</span><span class="e5-note-period">depuis le 09/11/26</span></summary>
                                 <div class="e5-note-body">
                                     <p>Profil professionnel pour gérer mon identité en ligne et relayer ce portfolio.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de A9 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
+                                    <div class="shots">
+                                        <p class="shot shot--pending">Captures en cours d'ajout</p>
                                     </div>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="A10">
+                            <details class="e5-note" id="A10">
                                 <summary><span class="e5-id">A10</span><span>Veille : failles de sécurité 2025-2027</span><span class="e5-note-period">depuis le 01/09/25</span></summary>
                                 <div class="e5-note-body">
                                     <p>Suivi des failles de sécurité majeures depuis 2025, à partir du CERT-FR et du catalogue de la CISA, et de ce qu&#x27;elles changent pour mon travail.</p>
-                                    <div class="e5-shots">
-                                        <figure class="e5-shot">
+                                    <div class="shots">
+                                        <figure class="shot">
                                             <a href="../assets/preuves/A10/page-veille.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves/A10/page-veille.webp" width="853" height="1600" loading="lazy" decoding="async" alt="Page Veille du portfolio : les failles de sécurité majeures de 2025 et 2026"></a>
                                             <figcaption>La page Veille du site.</figcaption>
                                         </figure>
                                     </div>
-                                    <a class="link-more" href="veille.html">Lire la fiche détaillée →</a>
+                                    <a class="link-more" href="veille.html">Voir la page Veille <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
                         </div>
                     </div>
-                    <div class="e5-group--b">
-                        <h3 class="e5-notes-title">En entreprise, première année</h3>
-                        <div class="e5-notes">
-                            <details class="tile e5-note" id="B1">
-                                <summary><span class="e5-id">B1</span><span>Support utilisateurs via GLPI et prise en main à distance de postes et de serveurs (MeshCentral, Guacamole)</span><span class="e5-note-period">2025-2027</span></summary>
+                    <div class="e5-group--b" data-reveal>
+                        <h3 class="group-head">En entreprise, première année</h3>
+                        <div>
+                            <details class="e5-note" id="B1">
+                                <summary><span class="e5-id">B1</span><span>Support utilisateurs via GLPI et prise en main à distance de postes et de serveurs (MeshCentral, Guacamole)</span> <span class="e5-note-period">2025-2027</span></summary>
                                 <div class="e5-note-body">
                                     <p>Je traite les incidents et les demandes des utilisateurs dans GLPI, et j&#x27;interviens à distance sur les postes et les serveurs avec MeshCentral et Guacamole.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de B1 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
+                                    <div class="shots">
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B1/liste-tickets.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B1/liste-tickets.webp" width="1600" height="773" loading="lazy" decoding="async" alt="Ma file GLPI : 343 tickets qui me sont attribués."></a>
+                                            <figcaption>Ma file GLPI : 343 tickets qui me sont attribués.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B1/telephones-dns.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B1/telephones-dns.webp" width="896" height="702" loading="lazy" decoding="async" alt="Téléphones bloqués à la configuration : tests croisés, puis le DNS principal du Wi-Fi mis en cause."></a>
+                                            <figcaption>Téléphones bloqués à la configuration : tests croisés, puis le DNS principal du Wi-Fi mis en cause.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B1/veille-gpo.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B1/veille-gpo.webp" width="905" height="771" loading="lazy" decoding="async" alt="PC qui s&#x27;éteint seul : journaux Windows, puis GPO d&#x27;hibernation corrigée."></a>
+                                            <figcaption>PC qui s&#x27;éteint seul : journaux Windows, puis GPO d&#x27;hibernation corrigée.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B1/nouvel-arrivant.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B1/nouvel-arrivant.webp" width="916" height="686" loading="lazy" decoding="async" alt="Nouvel arrivant : compte créé, besoins demandés, PC préparé et prêt au service."></a>
+                                            <figcaption>Nouvel arrivant : compte créé, besoins demandés, PC préparé et prêt au service.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B1/carte-10g.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B1/carte-10g.webp" width="1600" height="770" loading="lazy" decoding="async" alt="Carte réseau 10 Gb/s : journaux Windows (défaut matériel, température), carte remplacée."></a>
+                                            <figcaption>Carte réseau 10 Gb/s : journaux Windows (défaut matériel, température), carte remplacée.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B1/photo-cartes-10g.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../assets/preuves-v2/B1/photo-cartes-10g.webp" width="1070" height="1440" loading="lazy" decoding="async" alt="2. La carte en panne, retirée du poste, et sa remplaçante encore dans son emballage."></a>
+                                            <figcaption>2. La carte en panne, retirée du poste, et sa remplaçante encore dans son emballage.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B1/photo-carte-en-place.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../assets/preuves-v2/B1/photo-carte-en-place.webp" width="1200" height="1340" loading="lazy" decoding="async" alt="3. La nouvelle carte en place dans le poste."></a>
+                                            <figcaption>3. La nouvelle carte en place dans le poste.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B1/photo-ports.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../assets/preuves-v2/B1/photo-ports.webp" width="1000" height="640" loading="lazy" decoding="async" alt="4. Les ports de la carte, à l&#x27;arrière du poste."></a>
+                                            <figcaption>4. Les ports de la carte, à l&#x27;arrière du poste.</figcaption>
+                                        </figure>
                                     </div>
+                                    <a class="link-more" href="projets/projet12.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="B2">
-                                <summary><span class="e5-id">B2</span><span>Migration de domaine Active Directory (postes et utilisateurs)</span><span class="e5-note-period">01/09/25 au 16/12/26</span></summary>
+                            <details class="e5-note" id="B2">
+                                <summary><span class="e5-id">B2</span><span>Migration de domaine Active Directory (postes et utilisateurs)</span> <span class="e5-note-period">01/09/25 au 16/12/26</span></summary>
                                 <div class="e5-note-body">
-                                    <p>Passage des utilisateurs et des postes de l&#x27;ancienne forêt Active Directory vers la nouvelle, avec la synchronisation du compte Microsoft 365 et l&#x27;enrôlement du poste.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de B2 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
+                                    <p>Passage des postes et des utilisateurs de l&#x27;ancienne forêt Active Directory vers la nouvelle (Windows Server 2022), avec Windows 11 : postes de production avec comptes de service, postes d&#x27;utilisateurs avec leurs données, puis désactivation des anciens comptes.</p>
+                                    <div class="shots">
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B2/apres-2022.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B2/apres-2022.webp" width="1600" height="756" loading="lazy" decoding="async" alt="Après : le même compte dans la nouvelle forêt, sous Windows Server 2022."></a>
+                                            <figcaption>Après : le même compte dans la nouvelle forêt, sous Windows Server 2022.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B2/lot-production.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B2/lot-production.webp" width="1390" height="720" loading="lazy" decoding="async" alt="Lot de production : 31 postes migrés en une intervention de 15 h, hors production, imprimantes et compte de service."></a>
+                                            <figcaption>Lot de production : 31 postes migrés en une intervention de 15 h, hors production, imprimantes et compte de service.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B2/lot-magasin.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B2/lot-magasin.webp" width="1383" height="685" loading="lazy" decoding="async" alt="Lot magasin : planning par utilisateur, points d&#x27;attention, solution approuvée."></a>
+                                            <figcaption>Lot magasin : planning par utilisateur, points d&#x27;attention, solution approuvée.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B2/compte-service.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B2/compte-service.webp" width="1600" height="784" loading="lazy" decoding="async" alt="Création d&#x27;un compte de service dans la nouvelle forêt."></a>
+                                            <figcaption>Création d&#x27;un compte de service dans la nouvelle forêt.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B2/comptes-desactives.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B2/comptes-desactives.webp" width="791" height="345" loading="lazy" decoding="async" alt="Ancienne forêt : 496 comptes utilisateurs désactivés (relevé en lecture seule)."></a>
+                                            <figcaption>Ancienne forêt : 496 comptes utilisateurs désactivés (relevé en lecture seule).</figcaption>
+                                        </figure>
                                     </div>
+                                    <a class="link-more" href="projets/projet11.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="B3">
-                                <summary><span class="e5-id">B3</span><span>Installation et enrôlement de postes Windows et Linux</span><span class="e5-note-period">2025-2027</span></summary>
+                            <details class="e5-note" id="B3">
+                                <summary><span class="e5-id">B3</span><span>Installation et enrôlement de postes Windows et Linux</span> <span class="e5-note-period">2025-2027</span></summary>
                                 <div class="e5-note-body">
                                     <p>Préparation et installation des postes Windows et Linux, notamment pour les nouveaux arrivants, puis enrôlement dans la gestion du parc.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de B3 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
+                                    <div class="shots">
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B3/jonction-domaine.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B3/jonction-domaine.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Préparation Windows 11 : renommage du poste et jonction au domaine."></a>
+                                            <figcaption>Préparation Windows 11 : renommage du poste et jonction au domaine.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B3/deplacement-ou.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B3/deplacement-ou.webp" width="1008" height="429" loading="lazy" decoding="async" alt="Le poste rangé dans l&#x27;OU de son site."></a>
+                                            <figcaption>Le poste rangé dans l&#x27;OU de son site.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B3/comptes-locaux.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B3/comptes-locaux.webp" width="970" height="330" loading="lazy" decoding="async" alt="Comptes et groupes locaux nettoyés après installation."></a>
+                                            <figcaption>Comptes et groupes locaux nettoyés après installation.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B3/execution-auto.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B3/execution-auto.webp" width="951" height="562" loading="lazy" decoding="async" alt="Poste de l&#x27;outil métier : exécution automatique désactivée sur tous les lecteurs."></a>
+                                            <figcaption>Poste de l&#x27;outil métier : exécution automatique désactivée sur tous les lecteurs.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B3/localisation.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B3/localisation.webp" width="710" height="523" loading="lazy" decoding="async" alt="Fiche réflexe : réactiver la localisation Windows pour un outil qui l&#x27;exige."></a>
+                                            <figcaption>Fiche réflexe : réactiver la localisation Windows pour un outil qui l&#x27;exige.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B3/photo-demarrage-usb.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../assets/preuves-v2/B3/photo-demarrage-usb.webp" width="1450" height="1150" loading="lazy" decoding="async" alt="Démarrage du poste sur la clé USB d&#x27;installation."></a>
+                                            <figcaption>Démarrage du poste sur la clé USB d&#x27;installation.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B3/photo-installation.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../assets/preuves-v2/B3/photo-installation.webp" width="1400" height="1100" loading="lazy" decoding="async" alt="Installation de Windows 11 en cours sur un poste."></a>
+                                            <figcaption>Installation de Windows 11 en cours sur un poste.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B3/photo-script.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../assets/preuves-v2/B3/photo-script.webp" width="1420" height="1000" loading="lazy" decoding="async" alt="Après l&#x27;installation : script d&#x27;enrôlement et de mises à jour lancé en ligne de commande."></a>
+                                            <figcaption>Après l&#x27;installation : script d&#x27;enrôlement et de mises à jour lancé en ligne de commande.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B3/photo-autopilot.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../assets/preuves-v2/B3/photo-autopilot.webp" width="900" height="730" loading="lazy" decoding="async" alt="Pré-approvisionnement du poste avec Windows Autopilot."></a>
+                                            <figcaption>Pré-approvisionnement du poste avec Windows Autopilot.</figcaption>
+                                        </figure>
                                     </div>
+                                    <a class="link-more" href="projets/projet15.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="B4">
-                                <summary><span class="e5-id">B4</span><span>Migration et conformité de l&#x27;antivirus EDR sur le site</span><span class="e5-note-period">2025-2027</span></summary>
+                            <details class="e5-note" id="B4">
+                                <summary><span class="e5-id">B4</span><span>Migration et conformité de l&#x27;antivirus EDR sur le site</span> <span class="e5-note-period">2025-2027</span></summary>
                                 <div class="e5-note-body">
-                                    <p>Changement de site de l&#x27;antivirus EDR SentinelOne sur 64 PC et serveurs, alors que sa protection anti-désinstallation bloquait l&#x27;opération. Puis mise en conformité du parc et rédaction d&#x27;une instruction de travail.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de B4 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
+                                    <p>Rattachement des agents SentinelOne au bon site de la console, alors que l&#x27;anti-altération bloquait l&#x27;opération : une méthode en deux cas (passphrase connue ou non), 57 machines suivies une par une, et une instruction de travail.</p>
+                                    <div class="shots">
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B4/poste-sans-protection.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B4/poste-sans-protection.webp" width="670" height="400" loading="lazy" decoding="async" alt="Constat : un poste sans protection (ancien antivirus périmé, pas d&#x27;agent EDR)."></a>
+                                            <figcaption>Constat : un poste sans protection (ancien antivirus périmé, pas d&#x27;agent EDR).</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B4/agent-1.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B4/agent-1.webp" width="731" height="510" loading="lazy" decoding="async" alt="Un agent SentinelOne vu sur le poste : site, état, version."></a>
+                                            <figcaption>Un agent SentinelOne vu sur le poste : site, état, version.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B4/suivi.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B4/suivi.webp" width="1150" height="560" loading="lazy" decoding="async" alt="Suivi poste par poste (lignes réelles, noms remplacés, totaux réels)."></a>
+                                            <figcaption>Suivi poste par poste (lignes réelles, noms remplacés, totaux réels).</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B4/ticket-a.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B4/ticket-a.webp" width="866" height="752" loading="lazy" decoding="async" alt="Cas réel : agent absent de la console, diagnostic dans le ticket."></a>
+                                            <figcaption>Cas réel : agent absent de la console, diagnostic dans le ticket.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B4/ticket-c.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B4/ticket-c.webp" width="905" height="503" loading="lazy" decoding="async" alt="Réinstallation, mise à jour automatique vérifiée, solution approuvée par l&#x27;utilisateur."></a>
+                                            <figcaption>Réinstallation, mise à jour automatique vérifiée, solution approuvée par l&#x27;utilisateur.</figcaption>
+                                        </figure>
                                     </div>
-                                    <a class="link-more" href="projets/projet2.html">Lire la fiche détaillée →</a>
+                                    <a class="link-more" href="projets/projet2.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="B5">
-                                <summary><span class="e5-id">B5</span><span>Désinstallation des logiciels interdits par GPO</span><span class="e5-note-period">04/05/26 au 24/06/26</span></summary>
+                            <details class="e5-note" id="B5">
+                                <summary><span class="e5-id">B5</span><span>Désinstallation des logiciels interdits par GPO</span> <span class="e5-note-period">04/05/26 au 24/06/26</span></summary>
                                 <div class="e5-note-body">
                                     <p>Un script PowerShell lancé au démarrage des PC par GPO retire en silence les logiciels interdits par la sécurité, vérifie le résultat dans le registre et le journalise. Déploiement progressif, groupe par groupe.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de B5 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
-                                    </div>
+                                    <a class="link-more" href="projets/projet9.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="B6">
-                                <summary><span class="e5-id">B6</span><span>Gestion, dépannage et configuration du matériel réseau (switchs, imprimantes)</span><span class="e5-note-period">2025-2027</span></summary>
+                            <details class="e5-note" id="B6">
+                                <summary><span class="e5-id">B6</span><span>Gestion, dépannage et configuration du matériel réseau (switchs, imprimantes)</span> <span class="e5-note-period">2025-2027</span></summary>
                                 <div class="e5-note-body">
                                     <p>Configuration et dépannage des switchs (Aruba, D-Link, Huawei) et des imprimantes partagées ou réseau.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de B6 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
+                                    <div class="shots">
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B6/brassage.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B6/brassage.webp" width="928" height="806" loading="lazy" decoding="async" alt="Brassage d&#x27;une vingtaine de prises sur un nouvel îlot, puis PC remis en route (barrette de RAM)."></a>
+                                            <figcaption>Brassage d&#x27;une vingtaine de prises sur un nouvel îlot, puis PC remis en route (barrette de RAM).</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B6/zebra.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B6/zebra.webp" width="859" height="690" loading="lazy" decoding="async" alt="Imprimante d&#x27;étiquettes Zebra : services réseau coupés en configuration USB."></a>
+                                            <figcaption>Imprimante d&#x27;étiquettes Zebra : services réseau coupés en configuration USB.</figcaption>
+                                        </figure>
                                     </div>
+                                    <a class="link-more" href="projets/projet16.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="B7">
-                                <summary><span class="e5-id">B7</span><span>Administration Microsoft 365 (Exchange, Intune)</span><span class="e5-note-period">2025-2027</span></summary>
+                            <details class="e5-note" id="B7">
+                                <summary><span class="e5-id">B7</span><span>Administration Microsoft 365 (Exchange, Intune)</span> <span class="e5-note-period">2025-2027</span></summary>
                                 <div class="e5-note-body">
-                                    <p>Administration de Microsoft 365 au quotidien : la messagerie Exchange et la gestion des appareils avec Intune.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de B7 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
+                                    <p>Gestion courante de Microsoft 365 : licences attribuées par groupe, listes de distribution, boîtes partagées, clés BitLocker dans le portail Azure.</p>
+                                    <div class="shots">
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/B7/bitlocker.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/B7/bitlocker.webp" width="892" height="338" loading="lazy" decoding="async" alt="Recherche d&#x27;une clé de récupération BitLocker dans le portail Azure."></a>
+                                            <figcaption>Recherche d&#x27;une clé de récupération BitLocker dans le portail Azure.</figcaption>
+                                        </figure>
                                     </div>
+                                    <a class="link-more" href="projets/projet17.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
                         </div>
                     </div>
-                    <div class="e5-group--c">
-                        <h3 class="e5-notes-title">En entreprise, seconde année</h3>
-                        <div class="e5-notes">
-                            <details class="tile e5-note" id="C1">
-                                <summary><span class="e5-id">C1</span><span>Accès Citrix sécurisé pour un client et script d&#x27;installation et de mise à jour</span><span class="e5-note-period">20/10/26 au 02/12/26</span></summary>
+                    <div class="e5-group--c" data-reveal>
+                        <h3 class="group-head">En entreprise, seconde année</h3>
+                        <div>
+                            <details class="e5-note" id="C1">
+                                <summary><span class="e5-id">C1</span><span>Accès Citrix sécurisé pour un client et script d&#x27;installation et de mise à jour</span> <span class="e5-note-period">20/10/26 au 02/12/26</span></summary>
                                 <div class="e5-note-body">
                                     <p>Des utilisateurs se connectent aux portails d&#x27;un client grand compte avec un badge à puce, via Citrix. J&#x27;ai automatisé la mise à jour du kit de connexion : le script n&#x27;installe que ce qui manque et vérifie l&#x27;état réel du poste à la fin.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de C1 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
+                                    <div class="shots">
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C1/analyse-poste.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C1/analyse-poste.webp" width="767" height="617" loading="lazy" decoding="async" alt="Côté utilisateur : le module d&#x27;analyse du poste demandé par le portail."></a>
+                                            <figcaption>Côté utilisateur : le module d&#x27;analyse du poste demandé par le portail.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C1/portail.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C1/portail.webp" width="840" height="307" loading="lazy" decoding="async" alt="Ouverture de session sur le portail du client."></a>
+                                            <figcaption>Ouverture de session sur le portail du client.</figcaption>
+                                        </figure>
                                     </div>
-                                    <a class="link-more" href="projets/projet4.html">Lire la fiche détaillée →</a>
+                                    <a class="link-more" href="projets/projet4.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="C2">
-                                <summary><span class="e5-id">C2</span><span>Bornes de pose de congés en libre-service et supervision</span><span class="e5-note-period">21/09/26 au 28/10/26</span></summary>
+                            <details class="e5-note" id="C2">
+                                <summary><span class="e5-id">C2</span><span>Bornes de pose de congés en libre-service et supervision</span> <span class="e5-note-period">21/09/26 au 28/10/26</span></summary>
                                 <div class="e5-note-body">
                                     <p>Deux bornes tactiles permettent aux salariés de poser leurs congés. J&#x27;ai trouvé pourquoi le lecteur de badge se figeait, puis mis en place une supervision qui remet la borne en service seule en 3 minutes environ, sans rien acheter.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de C2 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
+                                    <div class="shots">
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C2/page-lecteur.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C2/page-lecteur.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Page affichée pendant la récupération du lecteur de badge, avec compte à rebours."></a>
+                                            <figcaption>Page affichée pendant la récupération du lecteur de badge, avec compte à rebours.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C2/page-serveur.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C2/page-serveur.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Page « Application de congés indisponible » pendant la coupure du serveur."></a>
+                                            <figcaption>Page « Application de congés indisponible » pendant la coupure du serveur.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C2/page-horsservice.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C2/page-horsservice.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Garde-fou : page « Lecteur de badge hors service », nouvel essai automatique."></a>
+                                            <figcaption>Garde-fou : page « Lecteur de badge hors service », nouvel essai automatique.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C2/evenements.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C2/evenements.webp" width="950" height="611" loading="lazy" decoding="async" alt="Diagnostic : événements 619 puis 610, le lecteur ne répond plus."></a>
+                                            <figcaption>Diagnostic : événements 619 puis 610, le lecteur ne répond plus.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C2/avant.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C2/avant.webp" width="1428" height="801" loading="lazy" decoding="async" alt="Avant la supervision : la borne restait sur une page d&#x27;erreur."></a>
+                                            <figcaption>Avant la supervision : la borne restait sur une page d&#x27;erreur.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C2/photo-borne.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../assets/preuves-v2/C2/photo-borne.webp" width="1080" height="930" loading="lazy" decoding="async" alt="La borne en place, au mur."></a>
+                                            <figcaption>La borne en place, au mur.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C2/photo-reseau-indisponible.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../assets/preuves-v2/C2/photo-reseau-indisponible.webp" width="1200" height="830" loading="lazy" decoding="async" alt="Sur la borne : page « Réseau indisponible », retour automatique dès que le réseau revient."></a>
+                                            <figcaption>Sur la borne : page « Réseau indisponible », retour automatique dès que le réseau revient.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C2/photo-blocage-lecteur.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../assets/preuves-v2/C2/photo-blocage-lecteur.webp" width="1200" height="1250" loading="lazy" decoding="async" alt="Sur la borne : page « Blocage du lecteur de badge », redémarrage automatique avec compte à rebours."></a>
+                                            <figcaption>Sur la borne : page « Blocage du lecteur de badge », redémarrage automatique avec compte à rebours.</figcaption>
+                                        </figure>
                                     </div>
-                                    <a class="link-more" href="projets/projet5.html">Lire la fiche détaillée →</a>
+                                    <a class="link-more" href="projets/projet5.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="C3">
-                                <summary><span class="e5-id">C3</span><span>Diagnostic de lenteurs de téléchargement sur une ligne de production</span><span class="e5-note-period">03/11/26</span></summary>
+                            <details class="e5-note" id="C3">
+                                <summary><span class="e5-id">C3</span><span>Diagnostic de lenteurs de téléchargement sur une ligne de production</span> <span class="e5-note-period">03/11/26</span></summary>
                                 <div class="e5-note-body">
-                                    <p>Les téléchargements Apple étaient très lents. Mes tests ont montré que le DNS envoyait vers un serveur lent, et non la connexion ou le pare-feu. J&#x27;ai proposé une redirection DNS ciblée, sans rien changer sur les appareils.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de C3 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
-                                    </div>
+                                    <p>Les téléchargements d'un fabricant étaient très lents. Mes tests ont montré que le DNS envoyait vers un serveur lent, et non la connexion ou le pare-feu. J&#x27;ai proposé une redirection DNS ciblée, sans rien changer sur les appareils.</p>
+                                    <a class="link-more" href="projets/projet18.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="C4">
-                                <summary><span class="e5-id">C4</span><span>Supervision, cartographie Zabbix et inventaire NetBox</span><span class="e5-note-period">2025-2027</span></summary>
+                            <details class="e5-note" id="C4">
+                                <summary><span class="e5-id">C4</span><span>Supervision, cartographie Zabbix et inventaire NetBox</span> <span class="e5-note-period">2025-2027</span></summary>
                                 <div class="e5-note-body">
                                     <p>Inventaire des adresses IP dans NetBox et cartes de supervision dans Zabbix. Pendant un changement réseau, la coupure du switch principal d&#x27;un bâtiment a été vue en direct et corrigée en moins de 5 minutes.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de C4 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
-                                    </div>
+                                    <a class="link-more" href="projets/projet19.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="C5">
-                                <summary><span class="e5-id">C5</span><span>Création d&#x27;un nouveau VLAN pour les imprimantes (plus d&#x27;adresses IP disponibles)</span><span class="e5-note-period">14/09/26 au 16/09/26</span></summary>
+                            <details class="e5-note" id="C5">
+                                <summary><span class="e5-id">C5</span><span>Création d&#x27;un nouveau VLAN pour les imprimantes (plus d&#x27;adresses IP disponibles)</span> <span class="e5-note-period">14/09/26 au 16/09/26</span></summary>
                                 <div class="e5-note-body">
-                                    <p>Le réseau des imprimantes n&#x27;avait plus d&#x27;adresses IP libres : j&#x27;ai créé un nouveau VLAN dédié pour les accueillir.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de C5 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
-                                    </div>
+                                    <p>Le réseau des imprimantes n&#x27;avait plus d&#x27;adresses libres : j&#x27;ai propagé le nouveau VLAN du switch de tête jusqu&#x27;aux prises, sur des switchs Aruba et D-Link en production, en deux interventions.</p>
+                                    <a class="link-more" href="projets/projet10.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
-                            <details class="tile e5-note" id="C6">
-                                <summary><span class="e5-id">C6</span><span>Migration d&#x27;un serveur de fichiers vers SharePoint Online</span><span class="e5-note-period">04/01/27 au 10/02/27</span></summary>
+                            <details class="e5-note" id="C6">
+                                <summary><span class="e5-id">C6</span><span>Migration d&#x27;un serveur de fichiers vers SharePoint Online</span> <span class="e5-note-period">04/01/27 au 10/02/27</span></summary>
                                 <div class="e5-note-body">
                                     <p>Migration des dossiers d&#x27;un serveur de fichiers vers SharePoint Online, avec la création des sites et des droits par groupes.</p>
-                                    <div class="e5-shots">
-                                        <!-- TODO : captures de C6 (dossier-e5/preuves) -->
-                                        <p class="e5-shot e5-shot--pending">Captures en cours d'ajout</p>
+                                    <div class="shots">
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C6/sharepoint-admin.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C6/sharepoint-admin.webp" width="1600" height="760" loading="lazy" decoding="async" alt="Centre d&#x27;administration SharePoint."></a>
+                                            <figcaption>Centre d&#x27;administration SharePoint.</figcaption>
+                                        </figure>
                                     </div>
+                                    <a class="link-more" href="projets/projet20.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
+                                </div>
+                            </details>
+                            <details class="e5-note" id="C7">
+                                <summary><span class="e5-id">C7</span><span>Point d'accès Wi-Fi sécurisé pour un poste de diagnostic</span><span class="badge">Proposée</span><span class="e5-note-period">24/11/26 au 09/12/26</span></summary>
+                                <div class="e5-note-body">
+                                    <p>Ligne proposée, absente de l'Excel : une ligne de réparation de montres connectées était bloquée. J'ai créé un Wi-Fi caché, en WPA3 et filtré, émis par Debian dans WSL2, pour répondre aux 7 exigences du RSSI. Compétences proposées : patrimoine, incidents, projet, mise à disposition, développement professionnel.</p>
+                                    <div class="shots">
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C7/branchement.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C7/branchement.webp" width="1119" height="751" loading="lazy" decoding="async" alt="La clé branchée : la fenêtre s&#x27;ouvre seule."></a>
+                                            <figcaption>La clé branchée : la fenêtre s&#x27;ouvre seule.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C7/actif.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C7/actif.webp" width="1035" height="576" loading="lazy" decoding="async" alt="Une seule fenêtre UAC, puis « Point d&#x27;accès ACTIF »."></a>
+                                            <figcaption>Une seule fenêtre UAC, puis « Point d&#x27;accès ACTIF ».</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C7/reseau-masque.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C7/reseau-masque.webp" width="1231" height="234" loading="lazy" decoding="async" alt="Vu d&#x27;un client : « Réseau masqué », le nom doit être saisi."></a>
+                                            <figcaption>Vu d&#x27;un client : « Réseau masqué », le nom doit être saisi.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C7/wpa3.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C7/wpa3.webp" width="1600" height="852" loading="lazy" decoding="async" alt="Côté client : WPA3-Personnel, réseau masqué, Internet injoignable."></a>
+                                            <figcaption>Côté client : WPA3-Personnel, réseau masqué, Internet injoignable.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C7/filtre.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C7/filtre.webp" width="972" height="742" loading="lazy" decoding="async" alt="Une seule adresse distribuée, rejets du filtre tracés."></a>
+                                            <figcaption>Une seule adresse distribuée, rejets du filtre tracés.</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C7/port-avant.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C7/port-avant.webp" width="709" height="461" loading="lazy" decoding="async" alt="Faille trouvée : le port usbipd joignable depuis le réseau (True)."></a>
+                                            <figcaption>Faille trouvée : le port usbipd joignable depuis le réseau (True).</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C7/port-apres.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C7/port-apres.webp" width="960" height="478" loading="lazy" decoding="async" alt="Après correction : port fermé hors activité (False)."></a>
+                                            <figcaption>Après correction : port fermé hors activité (False).</figcaption>
+                                        </figure>
+                                        <figure class="shot">
+                                            <a href="../assets/preuves-v2/C7/retrait.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../assets/preuves-v2/C7/retrait.webp" width="851" height="403" loading="lazy" decoding="async" alt="Clé retirée : service arrêté, route supprimée, Debian arrêtée."></a>
+                                            <figcaption>Clé retirée : service arrêté, route supprimée, Debian arrêtée.</figcaption>
+                                        </figure>
+                                    </div>
+                                    <a class="link-more" href="projets/projet8.html">Lire la fiche détaillée <span class="fleche" aria-hidden="true"></span></a>
                                 </div>
                             </details>
                         </div>
@@ -388,7 +588,5 @@
     </main>
 
     <site-footer></site-footer>
-
-    <script src="../js/script.js"></script>
 </body>
 </html>

@@ -10,187 +10,296 @@
     <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
     <meta property="og:title" content="Réalisations · Corentin QUINIO">
     <meta property="og:description" content="Réalisations professionnelles et scolaires de Corentin QUINIO pour l&#x27;épreuve E5 du BTS SIO SISR.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/projects.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/projects.html">
     <link rel="icon" href="../assets/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/composants.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/pages/realisations.css">
     <script src="../js/layout.js"></script>
+    <script src="../js/lignes.js" defer></script>
+    <script src="../js/apparition.js" defer></script>
+    <script src="../js/vitrine.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../css/v6.css">
+    <script src="../js/v6.js" defer></script>
 </head>
-<body class="page-secondary">
+<body>
     <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
     <site-header></site-header>
 
-    <main>
+    <main id="contenu">
         <section aria-labelledby="page-title">
             <div class="container">
                 <div class="page-hero">
                     <p class="kicker">Épreuve E5</p>
                     <h1 id="page-title" class="section-title">Réalisations</h1>
-                    <p>Trois réalisations en entreprise chez Cordon Group, quatre projets menés en lab pendant la formation, et deux projets personnels. Ouvrez une fiche pour le contexte, la démarche et le résultat.</p>
+                    <p>Quatorze réalisations en entreprise chez Cordon Group, un projet en pause, quatre projets de formation et deux projets personnels. Ouvrez une fiche pour le contexte, la démarche et le résultat.</p>
                 </div>
 
-                <!-- Trois groupes de cartes : entreprise, formation, projets personnels.
-                     Aperçu de chaque carte : une capture (<img>) ou, en attendant, une icône. -->
-                <section class="work-group work-group--pro" aria-labelledby="groupe-pro">
-                    <div class="work-group-head">
-                        <h2 id="groupe-pro">En entreprise · Cordon Group</h2>
-                        <span class="work-group-count">3 réalisations</span>
+                <!-- Trois vitrines : les réalisations d'un groupe en cartes, sur une piste qui défile vers
+                     la droite (flèches ajoutées par js/vitrine.js). L'état est écrit dans le texte (.work-state). -->
+                <section class="work-group sig-1" aria-labelledby="groupe-pro">
+                    <div class="group-head">
+                        <h2 id="groupe-pro">En entreprise</h2>
+                        <span>14 réalisations · 1 en pause</span>
                     </div>
-                    <ul class="work-grid">
+                    <ul class="vitrine-piste" data-reveal="cascade">
                         <li>
-                            <a class="work-card" href="projets/projet2.html">
-                                <div class="work-card-media">
-                                    <span class="work-card-badge">Entreprise</span>
-                                    <span class="work-card-placeholder" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
-                                </div>
-                                <div class="work-card-body">
-                                    <p class="work-card-meta">1re année · Sécurité du parc</p>
-                                    <h3>Migration de postes vers un nouveau site SentinelOne</h3>
-                                    <p>64 postes et serveurs à rattacher à leur nouveau site, alors que l&#x27;anti-altération de l&#x27;agent bloquait la procédure habituelle.</p>
-                                    <ul class="tag-list" aria-label="Technologies"><li class="tag">SentinelOne</li><li class="tag">EDR</li><li class="tag">Mode sans échec</li></ul>
-                                    <span class="link-more">Lire la fiche →</span>
+                            <a class="work" href="projets/projet12.html">
+                                <div class="work-media"><img src="../assets/preuves-v2/B1/liste-tickets-mini.webp" width="720" height="348" decoding="async" alt="Ma file GLPI : 343 tickets qui me sont attribués."></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">En continu</span> <span>2025 – 2027 · Support</span> </p>
+                                    <h3>Support au quotidien</h3>
+                                    <p>343 tickets GLPI : une sélection de cas, du symptôme à la solution.</p>
+                                    <ul class="tag-list" aria-label="Technologies"><li>GLPI</li><li>Diagnostic</li><li>MeshCentral</li></ul>
+                                    <span class="link-more">Lire la fiche <span class="fleche" aria-hidden="true"></span></span>
                                 </div>
                             </a>
                         </li>
                         <li>
-                            <a class="work-card" href="projets/projet4.html">
-                                <div class="work-card-media">
-                                    <span class="work-card-badge">Entreprise</span>
-                                    <span class="work-card-placeholder" aria-hidden="true"><i class="fas fa-id-card"></i></span>
-                                </div>
-                                <div class="work-card-body">
-                                    <p class="work-card-meta">1re et 2e année · Accès client</p>
-                                    <h3>Accès sécurisé au portail d&#x27;un client via Citrix, et script de mise à jour du kit</h3>
-                                    <p>L&#x27;accès au portail d&#x27;un client grand compte avec un badge à puce, puis un script PowerShell qui met à jour son kit de connexion sur chaque poste.</p>
-                                    <ul class="tag-list" aria-label="Technologies"><li class="tag">Citrix</li><li class="tag">PKI</li><li class="tag">PowerShell</li></ul>
-                                    <span class="link-more">Lire la fiche →</span>
+                            <a class="work" href="projets/projet11.html">
+                                <div class="work-media"><img src="../assets/preuves-v2/B2/apres-2022-mini.webp" width="720" height="340" loading="lazy" decoding="async" alt="Après : le même compte dans la nouvelle forêt, sous Windows Server 2022."></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">En cours</span> <span>1re et 2e année · Annuaire</span> </p>
+                                    <h3>Migration de domaine Active Directory</h3>
+                                    <p>Postes, comptes et données passés vers une nouvelle forêt, sous Windows 11, puis anciens comptes désactivés.</p>
+                                    <ul class="tag-list" aria-label="Technologies"><li>Active Directory</li><li>Windows 11</li></ul>
+                                    <span class="link-more">Lire la fiche <span class="fleche" aria-hidden="true"></span></span>
                                 </div>
                             </a>
                         </li>
                         <li>
-                            <a class="work-card" href="projets/projet5.html">
-                                <div class="work-card-media">
-                                    <span class="work-card-badge">Entreprise</span>
-                                    <span class="work-card-placeholder" aria-hidden="true"><i class="fas fa-tablet-screen-button"></i></span>
-                                </div>
-                                <div class="work-card-body">
-                                    <p class="work-card-meta">1re et 2e année · Libre-service</p>
-                                    <h3>Bornes de pose de congés en libre-service, et leur supervision</h3>
-                                    <p>Une borne en mode kiosque impossible à détourner, puis une supervision qui la remet en service seule quand le lecteur de badge se fige.</p>
-                                    <ul class="tag-list" aria-label="Technologies"><li class="tag">Mode kiosque</li><li class="tag">GPO</li><li class="tag">Supervision</li></ul>
-                                    <span class="link-more">Lire la fiche →</span>
+                            <a class="work" href="projets/projet15.html">
+                                <div class="work-media"><img src="../assets/preuves-v2/B3/jonction-domaine-mini.webp" width="720" height="540" loading="lazy" decoding="async" alt="Préparation Windows 11 : renommage du poste et jonction au domaine."></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">En continu</span> <span>2025 – 2027 · Parc</span></p>
+                                    <h3>Installation et enrôlement de postes</h3>
+                                    <p>Installation, passage en français, jonction au domaine et rangement dans l&#x27;OU du site.</p>
                                 </div>
                             </a>
+                        </li>
+                        <li>
+                            <a class="work" href="projets/projet2.html">
+                                <div class="work-media"><img src="../assets/preuves-v2/B4/poste-sans-protection-mini.webp" width="670" height="400" loading="lazy" decoding="async" alt="Constat : un poste sans protection (ancien antivirus périmé, pas d&#x27;agent EDR)."></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">En cours</span> <span>1re et 2e année · Sécurité du parc</span> </p>
+                                    <h3>Rattacher les agents EDR SentinelOne au bon site</h3>
+                                    <p>57 machines suivies une par une, alors que l&#x27;anti-altération de l&#x27;agent bloquait la procédure habituelle.</p>
+                                    <ul class="tag-list" aria-label="Technologies"><li>SentinelOne</li><li>EDR</li><li>Mode sans échec</li></ul>
+                                    <span class="link-more">Lire la fiche <span class="fleche" aria-hidden="true"></span></span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="work" href="projets/projet9.html">
+                                <div class="work-media work-media--vide"><span>Captures internes, non publiées</span></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">En production</span> <span>1re année · Sécurité du parc</span> </p>
+                                    <h3>Désinstallation des logiciels interdits par GPO</h3>
+                                    <p>Un script de démarrage, piloté par une simple liste, retire les logiciels interdits sans fenêtre.</p>
+                                    <ul class="tag-list" aria-label="Technologies"><li>PowerShell</li><li>GPO</li><li>Windows Installer</li></ul>
+                                    <span class="link-more">Lire la fiche <span class="fleche" aria-hidden="true"></span></span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="work" href="projets/projet16.html">
+                                <div class="work-media"><img src="../assets/preuves-v2/B6/brassage-mini.webp" width="720" height="625" loading="lazy" decoding="async" alt="Brassage d&#x27;une vingtaine de prises sur un nouvel îlot."></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">En continu</span> <span>2025 – 2027 · Réseau</span></p>
+                                    <h3>Matériel réseau : switchs, imprimantes et Wi-Fi</h3>
+                                    <p>Brassage d&#x27;un îlot, serveur d&#x27;impression, imprimantes d&#x27;étiquettes sécurisées, Wi-Fi et DHCP.</p>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="work" href="projets/projet17.html">
+                                <div class="work-media"><img src="../assets/preuves-v2/B7/bitlocker-mini.webp" width="720" height="273" loading="lazy" decoding="async" alt=""></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">En continu</span> <span>2025 – 2027 · Microsoft 365</span></p>
+                                    <h3>Administration Microsoft 365</h3>
+                                    <p>Licences par groupe, listes de distribution, boîtes partagées et clés BitLocker.</p>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="work" href="projets/projet4.html">
+                                <div class="work-media"><img src="../assets/preuves-v2/C1/analyse-poste-mini.webp" width="720" height="579" loading="lazy" decoding="async" alt=""></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">En cours</span> <span>2e année · Accès client</span> </p>
+                                    <h3>Accès Citrix et script d&#x27;installation du kit</h3>
+                                    <p>Un script relançable met à jour le kit de connexion d&#x27;un client et vérifie l&#x27;état réel du poste, en 4 minutes.</p>
+                                    <ul class="tag-list" aria-label="Technologies"><li>Citrix</li><li>Certificats</li><li>PowerShell</li></ul>
+                                    <span class="link-more">Lire la fiche <span class="fleche" aria-hidden="true"></span></span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                        <a class="work" href="projets/projet5.html">
+                            <div class="work-media"><img src="../assets/preuves-v2/C2/page-lecteur-mini.webp" width="720" height="405" decoding="async" alt="Page affichée pendant la récupération du lecteur de badge, avec compte à rebours."></div>
+                            <div class="work-body">
+                                <p class="work-meta"><span class="work-state">En cours</span> <span>1re et 2e année · Libre-service</span> </p>
+                                <h3>Bornes de congés en libre-service et leur supervision</h3>
+                                <p>Le lecteur de badge se figeait : la borne se remet maintenant en service seule, en 3 minutes environ, sans rien acheter.</p>
+                                <ul class="tag-list" aria-label="Technologies"><li>Mode kiosque</li><li>PowerShell</li><li>Supervision</li></ul>
+                                <span class="link-more">Lire la fiche <span class="fleche" aria-hidden="true"></span></span>
+                            </div>
+                        </a>
+                        </li>
+                        <li>
+                            <a class="work" href="projets/projet18.html">
+                                <div class="work-media work-media--vide"><span>Captures internes, non publiées</span></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">Rapport remis</span> <span>2e année · Diagnostic</span></p>
+                                    <h3>Lenteurs de téléchargement en production</h3>
+                                    <p>Ni la ligne ni le pare-feu : le DNS envoyait vers un serveur lent. Redirection ciblée proposée.</p>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="work" href="projets/projet19.html">
+                                <div class="work-media work-media--vide"><span>Captures internes, non publiées</span></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">En continu</span> <span>2025 – 2027 · Supervision</span></p>
+                                    <h3>Supervision Zabbix et inventaire NetBox</h3>
+                                    <p>375 hôtes supervisés ; la coupure d&#x27;un switch principal corrigée en moins de 5 minutes.</p>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="work" href="projets/projet10.html">
+                                <div class="work-media work-media--vide"><span>Captures internes, non publiées</span></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">Fait, tests à finir</span> <span>2e année · Réseau</span> </p>
+                                    <h3>Nouveau VLAN imprimantes</h3>
+                                    <p>Du switch de tête jusqu&#x27;aux prises, sur des switchs Aruba et D-Link en production, sans coupure.</p>
+                                    <ul class="tag-list" aria-label="Technologies"><li>VLAN</li><li>Aruba</li><li>D-Link</li></ul>
+                                    <span class="link-more">Lire la fiche <span class="fleche" aria-hidden="true"></span></span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="work" href="projets/projet20.html">
+                                <div class="work-media"><img src="../assets/preuves-v2/C6/sharepoint-admin-mini.webp" width="720" height="342" loading="lazy" decoding="async" alt="Centre d&#x27;administration SharePoint."></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">Prévu</span> <span>Janv. – févr. 2027 · Microsoft 365</span></p>
+                                    <h3>Migration vers SharePoint Online</h3>
+                                    <p>Les dossiers d&#x27;un serveur de fichiers passent dans SharePoint, avec des droits par groupes.</p>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="work" href="projets/projet8.html">
+                                <div class="work-media"><img src="../assets/preuves-v2/C7/actif-mini.webp" width="720" height="401" loading="lazy" decoding="async" alt="Une seule fenêtre UAC, puis « Point d&#x27;accès ACTIF »."></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">En test</span> <span>2e année · Sécurité réseau</span> </p>
+                                    <h3>Point d&#x27;accès Wi-Fi sécurisé pour un poste de diagnostic</h3>
+                                    <p>Un Wi-Fi caché, en WPA3 et filtré, émis par Debian dans WSL2, conforme à 3 des 7 exigences du RSSI.</p>
+                                    <ul class="tag-list" aria-label="Technologies"><li>WSL2</li><li>hostapd</li><li>nftables</li></ul>
+                                    <span class="link-more">Lire la fiche <span class="fleche" aria-hidden="true"></span></span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <div class="work work--paused">
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">En pause</span> <span>Sécurité du parc · En pause</span></p>
+                                    <h3>Moindre privilège sur les postes</h3>
+                                    <p>Étude pour retirer les droits administrateur local sans bloquer les outils métier : projet cadré en cinq phases, script de collecte des administrateurs locaux déployé par GPO. En pause à l&#x27;étude des solutions.</p>
+                                    <ul class="tag-list" aria-label="Technologies"><li>GPO</li><li>PowerShell</li></ul>
+                                </div>
+                            </div>
                         </li>
                     </ul>
                 </section>
-
-                <section class="work-group work-group--lab" aria-labelledby="groupe-lab">
-                    <div class="work-group-head">
+                <section class="work-group sig-2" aria-labelledby="groupe-lab">
+                    <div class="group-head">
                         <h2 id="groupe-lab">En formation</h2>
-                        <span class="work-group-count">4 réalisations</span>
+                        <span>4 réalisations</span>
                     </div>
-                    <ul class="work-grid">
+                    <ul class="vitrine-piste" data-reveal="cascade">
                         <li>
-                            <a class="work-card" href="projets/projet6.html">
-                                <div class="work-card-media">
-                                    <span class="work-card-badge">Lab</span>
-                                    <img src="../assets/preuves/A3/zabbix-hotes.webp" width="1592" height="546" loading="lazy" decoding="async" alt="Zabbix : les deux serveurs du mini-SI supervisés">
-                                </div>
-                                <div class="work-card-body">
-                                    <p class="work-card-meta">2e année · Mini-SI</p>
-                                    <h3>Déploiement d&#x27;un mini-SI d&#x27;entreprise conteneurisé</h3>
-                                    <p>3 VM et 11 conteneurs : AD, proxy imposé par GPO, GLPI en LDAPS, supervision, logs centralisés et restauration testée.</p>
-                                    <ul class="tag-list" aria-label="Technologies"><li class="tag">Docker</li><li class="tag">GLPI</li><li class="tag">Zabbix</li><li class="tag">restic</li></ul>
-                                    <span class="link-more">Lire la fiche →</span>
-                                </div>
-                            </a>
+                        <a class="work" href="projets/projet6.html">
+                            <div class="work-media"><img src="../assets/preuves/A3/zabbix-hotes-mini.webp" width="720" height="247" decoding="async" alt="Zabbix : les deux serveurs du mini-SI supervisés"></div>
+                            <div class="work-body">
+                                <p class="work-meta"><span class="work-state">Lab</span> <span>2e année · Mini-SI</span></p>
+                                <h3>Déploiement d&#x27;un mini-SI d&#x27;entreprise conteneurisé</h3>
+                                <p>3 VM et 11 conteneurs : AD, proxy imposé par GPO, GLPI en LDAPS, supervision, logs centralisés et restauration testée.</p>
+                                <ul class="tag-list" aria-label="Technologies"><li>Docker</li><li>GLPI</li><li>Zabbix</li><li>restic</li></ul>
+                                <span class="link-more">Lire la fiche <span class="fleche" aria-hidden="true"></span></span>
+                            </div>
+                        </a>
                         </li>
                         <li>
-                            <a class="work-card" href="projets/projet7.html">
-                                <div class="work-card-media">
-                                    <span class="work-card-badge">Lab</span>
-                                    <img src="../assets/projets/projet7/regle-openvpn.webp" width="1326" height="650" loading="lazy" decoding="async" alt="Règle de pare-feu pfSense pour le tunnel OpenVPN">
-                                </div>
-                                <div class="work-card-body">
-                                    <p class="work-card-meta">2e année · Accès distant</p>
+                            <a class="work" href="projets/projet7.html">
+                                <div class="work-media"><img src="../assets/projets/projet7/regle-openvpn-mini.webp" width="720" height="353" loading="lazy" decoding="async" alt="Règle de pare-feu pfSense pour le tunnel OpenVPN"></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">Lab</span> <span>2e année · Accès distant</span></p>
                                     <h3>Accès VPN nomade avec OpenVPN et authentification AD</h3>
                                     <p>Un tunnel OpenVPN sur pfSense, réservé à un groupe AD, validé depuis un PC distant et depuis un téléphone.</p>
-                                    <ul class="tag-list" aria-label="Technologies"><li class="tag">pfSense</li><li class="tag">OpenVPN</li><li class="tag">LDAP</li></ul>
-                                    <span class="link-more">Lire la fiche →</span>
+                                    <ul class="tag-list" aria-label="Technologies"><li>pfSense</li><li>OpenVPN</li><li>LDAP</li></ul>
+                                    <span class="link-more">Lire la fiche <span class="fleche" aria-hidden="true"></span></span>
                                 </div>
                             </a>
                         </li>
                         <li>
-                            <a class="work-card" href="projets/projet1.html">
-                                <div class="work-card-media">
-                                    <span class="work-card-badge">Lab</span>
-                                    <img src="../assets/projets/projet1/ticket-sla.webp" width="1600" height="849" loading="lazy" decoding="async" alt="Ticket GLPI avec ses échéances de SLA">
+                            <a class="work" href="projets/projet13.html">
+                                <div class="work-media"><img src="../assets/preuves/A5/vlan-fortigate-mini.webp" width="720" height="1051" loading="lazy" decoding="async" alt="Interfaces du pare-feu FortiGate : un VLAN par service."></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">En cours</span> <span>2e année · En équipe</span></p>
+                                    <h3>Infrastructure réseau d&#x27;une PME (MicroTech)</h3>
+                                    <p>Chef de projet d&#x27;une équipe de quatre : un VLAN par service, filtrage par le pare-feu, administration en SSH.</p>
                                 </div>
-                                <div class="work-card-body">
-                                    <p class="work-card-meta">1re année · Helpdesk</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="work" href="projets/projet1.html">
+                                <div class="work-media"><img src="../assets/projets/projet1/ticket-sla-mini.webp" width="720" height="382" loading="lazy" decoding="async" alt="Ticket GLPI avec ses échéances de SLA"></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">Lab</span> <span>1re année · Helpdesk</span></p>
                                     <h3>Déploiement de GLPI intégré à un domaine Active Directory</h3>
                                     <p>Un petit SI monté de zéro : domaine AD, GLPI sous Debian relié à l&#x27;annuaire en LDAPS, inventaire automatique et GPO.</p>
-                                    <ul class="tag-list" aria-label="Technologies"><li class="tag">GLPI</li><li class="tag">AD DS</li><li class="tag">LDAPS</li><li class="tag">GPO</li></ul>
-                                    <span class="link-more">Lire la fiche →</span>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="work-card" href="projets/projet3.html">
-                                <div class="work-card-media">
-                                    <span class="work-card-badge">Lab</span>
-                                    <img src="../assets/projets/projet3/ping-inter-reseaux.webp" width="1400" height="616" loading="lazy" decoding="async" alt="Ping réussi entre les deux réseaux">
-                                </div>
-                                <div class="work-card-body">
-                                    <p class="work-card-meta">1re année · Réseau</p>
-                                    <h3>Interconnexion de deux réseaux avec pfSense</h3>
-                                    <p>Une VM pfSense qui route, filtre et donne l&#x27;accès à Internet à deux sous-réseaux isolés, Windows d&#x27;un côté, Debian de l&#x27;autre.</p>
-                                    <ul class="tag-list" aria-label="Technologies"><li class="tag">pfSense</li><li class="tag">Routage</li><li class="tag">NAT</li></ul>
-                                    <span class="link-more">Lire la fiche →</span>
+                                    <ul class="tag-list" aria-label="Technologies"><li>GLPI</li><li>AD DS</li><li>LDAPS</li><li>GPO</li></ul>
+                                    <span class="link-more">Lire la fiche <span class="fleche" aria-hidden="true"></span></span>
                                 </div>
                             </a>
                         </li>
                     </ul>
                 </section>
-
-                <section class="work-group work-group--perso" aria-labelledby="groupe-perso">
-                    <div class="work-group-head">
+                <section class="work-group sig-3" aria-labelledby="groupe-perso">
+                    <div class="group-head">
                         <h2 id="groupe-perso">Projets personnels</h2>
-                        <span class="work-group-count">2 projets</span>
+                        <span>2 projets</span>
                     </div>
-                    <ul class="work-grid">
+                    <ul class="vitrine-piste" data-reveal="cascade">
                         <li>
-                            <article class="work-card">
-                                <div class="work-card-media">
-                                    <span class="work-card-badge">Projet perso</span>
-                                    <img src="../assets/projets/perso/enigma.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Écran d&#x27;accueil d&#x27;Enigma : boîte à outils et messagerie chiffrée">
-                                </div>
-                                <div class="work-card-body">
-                                    <p class="work-card-meta">Depuis octobre 2026 · Rust, Tauri</p>
+                            <article class="work">
+                                <div class="work-media"><img src="../assets/projets/perso/enigma-mini.webp" width="720" height="480" decoding="async" alt="Écran d&#x27;accueil d&#x27;Enigma : boîte à outils et messagerie chiffrée"></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">Projet perso</span> <span>Depuis octobre 2026 · Rust, Tauri</span></p>
                                     <h3>Enigma : suite de confidentialité</h3>
                                     <p>Une boîte à outils de chiffrement (codes classiques, AES, hachage) et une messagerie pair à pair chiffrée, sans serveur ni compte, qui passe entièrement par Tor.</p>
-                                    <ul class="tag-list" aria-label="Technologies"><li class="tag">Rust</li><li class="tag">Tauri</li><li class="tag">Tor</li><li class="tag">Chiffrement</li></ul>
-                                    <p class="work-card-state">En cours de développement</p>
+                                    <ul class="tag-list" aria-label="Technologies"><li>Rust</li><li>Tauri</li><li>Tor</li><li>Chiffrement</li></ul>
+                                    <p class="work-note">En cours de développement</p>
                                 </div>
                             </article>
                         </li>
                         <li>
-                            <article class="work-card">
-                                <div class="work-card-media">
-                                    <span class="work-card-badge">Projet perso</span>
-                                    <img src="../assets/projets/perso/oghma.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Prototype de l&#x27;interface d&#x27;Oghma">
-                                </div>
-                                <div class="work-card-body">
-                                    <p class="work-card-meta">Depuis octobre 2026 · Vibecoding</p>
+                            <a class="work" href="projets/projet14.html">
+                                <div class="work-media"><img src="../assets/projets/perso/oghma-mini.webp" width="720" height="450" loading="lazy" decoding="async" alt="Prototype de l&#x27;interface d&#x27;Oghma"></div>
+                                <div class="work-body">
+                                    <p class="work-meta"><span class="work-state">Projet perso</span> <span>Depuis octobre 2026 · Vibecoding</span></p>
                                     <h3>Oghma : espace de travail local-first</h3>
                                     <p>Un outil qui remplace Notion : projets, cours et notes en fichiers Markdown, avec Claude Code intégré. Cahier des charges, registre des décisions et journal tenus à chaque séance.</p>
-                                    <ul class="tag-list" aria-label="Technologies"><li class="tag">Markdown</li><li class="tag">Gestion de projet</li><li class="tag">IA</li></ul>
-                                    <p class="work-card-state">Prototype d&#x27;interface</p>
+                                    <ul class="tag-list" aria-label="Technologies"><li>Markdown</li><li>Gestion de projet</li><li>IA</li></ul>
+                                    <p class="work-note">Prototype d&#x27;interface</p>
                                 </div>
-                            </article>
+                            </a>
                         </li>
                     </ul>
                 </section>
@@ -199,7 +308,5 @@
     </main>
 
     <site-footer></site-footer>
-
-    <script src="../js/script.js"></script>
 </body>
 </html>

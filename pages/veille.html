@@ -10,19 +10,29 @@
     <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
     <meta property="og:title" content="Veille · Corentin QUINIO">
     <meta property="og:description" content="Veille technologique de Corentin QUINIO : les failles de sécurité majeures de 2025 à 2027, et ce qu&#x27;elles changent pour un technicien.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/veille.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/veille.html">
     <link rel="icon" href="../assets/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/composants.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/pages/veille.css">
     <script src="../js/layout.js"></script>
+    <script src="../js/lignes.js" defer></script>
+    <script src="../js/apparition.js" defer></script>
+    <script src="../js/frise.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../css/v6.css">
+    <script src="../js/v6.js" defer></script>
 </head>
-<body class="page-secondary">
+<body>
     <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
     <site-header></site-header>
 
-    <main>
+    <main id="contenu">
         <section aria-labelledby="page-title">
             <div class="container">
                 <div class="page-hero">
@@ -33,124 +43,145 @@
 
                 <!-- Les 4 mots à connaître pour lire la frise -->
                 <section class="veille-block" aria-labelledby="mots-title">
-                    <h2 id="mots-title" class="section-title section-title--left section-title--sm">Les mots à connaître</h2>
-                    <dl class="grid grid--4 grid--tight glossary">
-                        <div class="tile"><dt>Faille (CVE)</dt><dd>Une erreur dans un logiciel qui permet de l'attaquer. Chacune reçoit un identifiant public, la CVE.</dd></div>
-                        <div class="tile"><dt>Gravité (CVSS)</dt><dd>Une note sur 10. Au-dessus de 9, la faille est critique.</dd></div>
-                        <div class="tile"><dt>Zero-day</dt><dd>Une faille exploitée avant que l'éditeur ait publié un correctif.</dd></div>
-                        <div class="tile"><dt>Catalogue KEV</dt><dd>La liste tenue par l'agence américaine CISA des failles réellement exploitées.</dd></div>
+                    <h2 id="mots-title" class="section-title section-title--sm">Les mots à connaître</h2>
+                    <dl class="grid grid--4 grid--ruled glossary">
+                        <div><dt>Faille (CVE)</dt><dd>Une erreur dans un logiciel qui permet de l'attaquer. Chacune reçoit un identifiant public, la CVE.</dd></div>
+                        <div><dt>Gravité (CVSS)</dt><dd>Une note sur 10. Au-dessus de 9, la faille est critique.</dd></div>
+                        <div><dt>Zero-day</dt><dd>Une faille exploitée avant que l'éditeur ait publié un correctif.</dd></div>
+                        <div><dt>Catalogue KEV</dt><dd>La liste tenue par l'agence américaine CISA des failles réellement exploitées.</dd></div>
                     </dl>
                 </section>
 
-                <!-- Frise : le composant du parcours de l'accueil (§7), mais verticale et unique.
-                     Repères d'année dans la liste ; la ligne va du premier au dernier point (setupVulnTimeline).
+                <!-- Frise verticale (composants.css, js/frise.js), avec des repères d'année dans la liste.
                      Libellé : nom, logiciel, date, CVE et gravité, exploitation. Détail au survol ou au clic, avec la source. -->
                 <section class="veille-block" aria-labelledby="frise-title">
-                    <h2 id="frise-title" class="section-title section-title--left section-title--sm">Ce qui s'est passé</h2>
-                    <div class="panel timeline-row timeline-row--vuln">
-                        <p class="vuln-hint">Survolez ou cliquez un point pour lire ce qui s'est passé et la source.</p>
-                        <div class="timeline-track timeline-track--vuln">
+                    <h2 id="frise-title" class="section-title section-title--sm">Ce qui s'est passé</h2>
+                    <div class="timeline-row">
+                        <p class="vuln-hint">Cliquez sur une ligne pour lire ce qui s'est passé et la source.</p>
+                        <div class="timeline-track">
                             <ol class="timeline-points">
                             <li class="vuln-year-mark"><h3>2025</h3></li>
                             <li class="timeline-node">
                                 <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail : CitrixBleed 2"></button>
-                                <div class="timeline-label"><h4>CitrixBleed 2</h4><p class="timeline-role">Citrix NetScaler</p><span class="eyebrow">Juin 2025</span><p class="vuln-label-ids">CVE-2025-5777 · CVSS 9,3</p><span class="vuln-exploit">Exploitée</span></div>
-                                <div class="timeline-detail vuln-detail">
+                                <div class="timeline-label"><h4>CitrixBleed 2</h4><p class="timeline-role">Citrix NetScaler</p><span class="label">Juin 2025</span><p class="vuln-label-ids">CVE-2025-5777 · CVSS 9,3</p><span class="vuln-exploit">Exploitée</span></div>
+                                <div class="timeline-detail"><div>
+                                    <div class="vuln-detail">
                                     <div><h5>Ce qui se passe</h5><p>Sur les passerelles d&#x27;accès à distance Citrix, un attaquant sans compte lit la mémoire de l&#x27;équipement et y vole les jetons de session. Il reprend ainsi la session d&#x27;un utilisateur déjà connecté, sans passer par la double authentification.</p></div>
                                     <div><h5>Pour moi</h5><p>Les utilisateurs que j&#x27;équipe pour un client passent par ce type de passerelle. Mettre à jour ne suffit pas : il faut aussi fermer les sessions ouvertes, qui ont pu être volées.</p></div>
                                     <p class="vuln-source-line"><a href="https://www.theregister.com/2025/07/10/cisa_citrixbleed_kev/" target="_blank" rel="noopener">Source : The Register, ajout au catalogue KEV</a></p>
-                                </div>
+                                    </div>
+                                </div></div>
                             </li>
                             <li class="timeline-node">
                                 <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail : ToolShell"></button>
-                                <div class="timeline-label"><h4>ToolShell</h4><p class="timeline-role">SharePoint (serveurs internes)</p><span class="eyebrow">Juillet 2025</span><p class="vuln-label-ids">CVE-2025-53770</p><span class="vuln-exploit">Zero-day</span></div>
-                                <div class="timeline-detail vuln-detail">
+                                <div class="timeline-label"><h4>ToolShell</h4><p class="timeline-role">SharePoint (serveurs internes)</p><span class="label">Juillet 2025</span><p class="vuln-label-ids">CVE-2025-53770</p><span class="vuln-exploit">Zero-day</span></div>
+                                <div class="timeline-detail"><div>
+                                    <div class="vuln-detail">
                                     <div><h5>Ce qui se passe</h5><p>Une suite de failles permet de prendre le contrôle d&#x27;un serveur SharePoint sans compte. Elle contourne un correctif publié peu avant. Des administrations et des entreprises du monde entier ont été attaquées.</p></div>
                                     <div><h5>Pour moi</h5><p>Seul SharePoint installé sur ses propres serveurs était touché, pas SharePoint Online de Microsoft 365. Premier réflexe : vérifier si on est concerné avant d&#x27;agir.</p></div>
                                     <p class="vuln-source-line"><a href="https://www.securityweek.com/microsoft-patches-toolshell-zero-days-exploited-to-hack-sharepoint-servers/" target="_blank" rel="noopener">Source : SecurityWeek</a></p>
-                                </div>
+                                    </div>
+                                </div></div>
                             </li>
                             <li class="timeline-node">
                                 <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail : Pare-feu Cisco ASA"></button>
-                                <div class="timeline-label"><h4>Pare-feu Cisco ASA</h4><p class="timeline-role">Cisco ASA et Firepower</p><span class="eyebrow">Septembre 2025</span><p class="vuln-label-ids">CVE-2025-20333 · CVSS 9,9</p><span class="vuln-exploit">Zero-day</span></div>
-                                <div class="timeline-detail vuln-detail">
+                                <div class="timeline-label"><h4>Pare-feu Cisco ASA</h4><p class="timeline-role">Cisco ASA et Firepower</p><span class="label">Septembre 2025</span><p class="vuln-label-ids">CVE-2025-20333 · CVSS 9,9</p><span class="vuln-exploit">Zero-day</span></div>
+                                <div class="timeline-detail"><div>
+                                    <div class="vuln-detail">
                                     <div><h5>Ce qui se passe</h5><p>Deux failles enchaînées permettent de contourner l&#x27;authentification du VPN de ces pare-feu, puis d&#x27;y exécuter du code avec tous les droits. L&#x27;agence américaine CISA a ordonné aux administrations de corriger en urgence.</p></div>
                                     <div><h5>Pour moi</h5><p>Un pare-feu ou un VPN exposé sur Internet est la première cible : appliquer le correctif dès sa sortie, puis vérifier que l&#x27;équipement n&#x27;a pas déjà été compromis.</p></div>
                                     <p class="vuln-source-line"><a href="https://www.bleepingcomputer.com/news/security/cisa-orders-agencies-to-patch-cisco-flaws-exploited-in-zero-day-attacks/" target="_blank" rel="noopener">Source : BleepingComputer</a></p>
-                                </div>
+                                    </div>
+                                </div></div>
                             </li>
                             <li class="timeline-node">
                                 <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail : WSUS"></button>
-                                <div class="timeline-label"><h4>WSUS</h4><p class="timeline-role">Windows Server</p><span class="eyebrow">Octobre 2025</span><p class="vuln-label-ids">CVE-2025-59287 · CVSS 9,8</p><span class="vuln-exploit">Exploitée</span></div>
-                                <div class="timeline-detail vuln-detail">
+                                <div class="timeline-label"><h4>WSUS</h4><p class="timeline-role">Windows Server</p><span class="label">Octobre 2025</span><p class="vuln-label-ids">CVE-2025-59287 · CVSS 9,8</p><span class="vuln-exploit">Exploitée</span></div>
+                                <div class="timeline-detail"><div>
+                                    <div class="vuln-detail">
                                     <div><h5>Ce qui se passe</h5><p>Le service de Windows Server qui distribue les mises à jour (WSUS) pouvait être pris en main à distance, sans compte. Le premier correctif était incomplet : Microsoft en a publié un en urgence le 23 octobre, et les attaques ont commencé le lendemain.</p></div>
                                     <div><h5>Pour moi</h5><p>WSUS met à jour tout le parc : s&#x27;il est compromis, tous les postes le sont. Il ne doit jamais être joignable depuis Internet, et ce correctif s&#x27;applique sans attendre le calendrier habituel.</p></div>
                                     <p class="vuln-source-line"><a href="https://www.infosecurity-magazine.com/news/actively-exploited-wsus-bug-cisa/" target="_blank" rel="noopener">Source : Infosecurity Magazine</a></p>
-                                </div>
+                                    </div>
+                                </div></div>
                             </li>
                             <li class="timeline-node">
                                 <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail : React2Shell"></button>
-                                <div class="timeline-label"><h4>React2Shell</h4><p class="timeline-role">React et Next.js (sites web)</p><span class="eyebrow">Décembre 2025</span><p class="vuln-label-ids">CVE-2025-55182 · CVSS 10</p><span class="vuln-exploit">Exploitée en quelques heures</span></div>
-                                <div class="timeline-detail vuln-detail">
+                                <div class="timeline-label"><h4>React2Shell</h4><p class="timeline-role">React et Next.js (sites web)</p><span class="label">Décembre 2025</span><p class="vuln-label-ids">CVE-2025-55182 · CVSS 10</p><span class="vuln-exploit">Exploitée en quelques heures</span></div>
+                                <div class="timeline-detail"><div>
+                                    <div class="vuln-detail">
                                     <div><h5>Ce qui se passe</h5><p>Une seule requête suffit pour exécuter du code sur un serveur qui utilise les composants serveur de React, comme beaucoup de sites Next.js. Des groupes d&#x27;attaquants l&#x27;ont exploitée quelques heures après sa publication, notamment pour installer des mineurs de cryptomonnaie.</p></div>
                                     <div><h5>Pour moi</h5><p>Un site web hébergé par l&#x27;entreprise est aussi une porte d&#x27;entrée : il faut savoir quelles applications web tournent, et sur quelles briques, pour savoir vite si on est concerné.</p></div>
                                     <p class="vuln-source-line"><a href="https://securelist.com/cve-2025-55182-exploitation/118331/" target="_blank" rel="noopener">Source : Kaspersky Securelist</a></p>
-                                </div>
+                                    </div>
+                                </div></div>
                             </li>
                             <li class="vuln-year-mark"><h3>2026</h3></li>
                             <li class="timeline-node">
                                 <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail : Copy Fail"></button>
-                                <div class="timeline-label"><h4>Copy Fail</h4><p class="timeline-role">Noyau Linux</p><span class="eyebrow">Avril 2026</span><p class="vuln-label-ids">CVE-2026-31431</p><span class="vuln-exploit">Exploitée dès le lendemain</span></div>
-                                <div class="timeline-detail vuln-detail">
+                                <div class="timeline-label"><h4>Copy Fail</h4><p class="timeline-role">Noyau Linux</p><span class="label">Avril 2026</span><p class="vuln-label-ids">CVE-2026-31431</p><span class="vuln-exploit">Exploitée dès le lendemain</span></div>
+                                <div class="timeline-detail"><div>
+                                    <div class="vuln-detail">
                                     <div><h5>Ce qui se passe</h5><p>Un utilisateur sans droits devient administrateur (root) sur presque toutes les versions récentes de Linux. L&#x27;attaque est fiable, et elle a été utilisée le lendemain de la publication de la faille.</p></div>
                                     <div><h5>Pour moi</h5><p>Mettre à jour le noyau des serveurs Debian et Ubuntu, puis les redémarrer. En attendant, on peut désactiver le module concerné (algif_aead).</p></div>
                                     <p class="vuln-source-line"><a href="https://threatprotect.qualys.com/2026/05/04/linux-kernel-vulnerability-exploited-in-the-wild-copy-fail-cve-2026-31431/" target="_blank" rel="noopener">Source : Qualys</a></p>
-                                </div>
+                                    </div>
+                                </div></div>
                             </li>
                             <li class="timeline-node">
                                 <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail : Citrix NetScaler, encore"></button>
-                                <div class="timeline-label"><h4>Citrix NetScaler, encore</h4><p class="timeline-role">Citrix NetScaler</p><span class="eyebrow">Septembre 2026</span><p class="vuln-label-ids">CVE-2026-88771 · 88772</p><span class="vuln-exploit">Zero-day</span></div>
-                                <div class="timeline-detail vuln-detail">
+                                <div class="timeline-label"><h4>Citrix NetScaler, encore</h4><p class="timeline-role">Citrix NetScaler</p><span class="label">Septembre 2026</span><p class="vuln-label-ids">CVE-2026-88771 · 88772</p><span class="vuln-exploit">Zero-day</span></div>
+                                <div class="timeline-detail"><div>
+                                    <div class="vuln-detail">
                                     <div><h5>Ce qui se passe</h5><p>Deux failles permettent d&#x27;exécuter du code à distance sur les mêmes passerelles Citrix. Elles étaient exploitées avant le correctif publié le 27 septembre.</p></div>
                                     <div><h5>Pour moi</h5><p>Le même équipement, deux années de suite. Ce qui est exposé sur Internet (VPN, passerelles d&#x27;accès) est la première cible : c&#x27;est ce qu&#x27;il faut corriger en premier.</p></div>
                                     <p class="vuln-source-line"><a href="https://www.it-connect.fr/citrix-netscaler-cve-2026-88771-cve-2026-88772-zero-day-exploitees/" target="_blank" rel="noopener">Source : IT-Connect</a></p>
-                                </div>
+                                    </div>
+                                </div></div>
                             </li>
                             <li class="timeline-node">
                                 <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail : Ivanti Connect Secure"></button>
-                                <div class="timeline-label"><h4>Ivanti Connect Secure</h4><p class="timeline-role">Boîtiers VPN Ivanti</p><span class="eyebrow">Octobre 2026</span><p class="vuln-label-ids">CVE-2026-104935 · 111357 · 118527</p><span class="vuln-exploit">Exploitées</span></div>
-                                <div class="timeline-detail vuln-detail">
+                                <div class="timeline-label"><h4>Ivanti Connect Secure</h4><p class="timeline-role">Boîtiers VPN Ivanti</p><span class="label">Octobre 2026</span><p class="vuln-label-ids">CVE-2026-104935 · 111357 · 118527</p><span class="vuln-exploit">Exploitées</span></div>
+                                <div class="timeline-detail"><div>
+                                    <div class="vuln-detail">
                                     <div><h5>Ce qui se passe</h5><p>Trois failles sur ces boîtiers VPN permettent d&#x27;exécuter du code à distance et d&#x27;obtenir plus de droits. Le CERT-FR demande d&#x27;isoler le boîtier, de chercher une compromission, et de considérer comme volés tous les secrets qu&#x27;il contient.</p></div>
                                     <div><h5>Pour moi</h5><p>Ces boîtiers sont reliés à l&#x27;Active Directory : s&#x27;ils sont compromis, il faut aussi changer les mots de passe des comptes de service qu&#x27;ils utilisent, pas seulement les mettre à jour.</p></div>
                                     <p class="vuln-source-line"><a href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-013/" target="_blank" rel="noopener">Source : CERT-FR, alerte CERTFR-2026-ALE-013</a></p>
-                                </div>
+                                    </div>
+                                </div></div>
                             </li>
                             <li class="timeline-node">
                                 <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail : PHP2Shell"></button>
-                                <div class="timeline-label"><h4>PHP2Shell</h4><p class="timeline-role">PHP</p><span class="eyebrow">Octobre 2026</span><p class="vuln-label-ids">CVE-2026-109618 · 109619</p><span class="vuln-exploit">Exploitation constatée</span></div>
-                                <div class="timeline-detail vuln-detail">
+                                <div class="timeline-label"><h4>PHP2Shell</h4><p class="timeline-role">PHP</p><span class="label">Octobre 2026</span><p class="vuln-label-ids">CVE-2026-109618 · 109619</p><span class="vuln-exploit">Exploitation constatée</span></div>
+                                <div class="timeline-detail"><div>
+                                    <div class="vuln-detail">
                                     <div><h5>Ce qui se passe</h5><p>Deux failles de PHP permettent d&#x27;exécuter du code à distance sans compte, sur toutes les versions non mises à jour. Des détails ont fuité avant le correctif du 21 octobre, et le CERT-FR a constaté des tentatives d&#x27;attaque.</p></div>
                                     <div><h5>Pour moi</h5><p>GLPI, l&#x27;outil de tickets que j&#x27;utilise, est écrit en PHP. Je vérifie la version de PHP de chaque serveur web : seule la mise à jour protège vraiment.</p></div>
                                     <p class="vuln-source-line"><a href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/" target="_blank" rel="noopener">Source : CERT-FR, alerte CERTFR-2026-ALE-014</a></p>
-                                </div>
+                                    </div>
+                                </div></div>
                             </li>
                             <li class="timeline-node">
                                 <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail : Frigos des supermarchés"></button>
-                                <div class="timeline-label"><h4>Frigos des supermarchés</h4><p class="timeline-role">Équipements connectés</p><span class="eyebrow">Oct. – nov. 2026</span><p class="vuln-label-ids">Faille non publiée</p><span class="vuln-exploit">Attaque</span></div>
-                                <div class="timeline-detail vuln-detail">
+                                <div class="timeline-label"><h4>Frigos des supermarchés</h4><p class="timeline-role">Équipements connectés</p><span class="label">Oct. – nov. 2026</span><p class="vuln-label-ids">Faille non publiée</p><span class="vuln-exploit">Attaque</span></div>
+                                <div class="timeline-detail"><div>
+                                    <div class="vuln-detail">
                                     <div><h5>Ce qui se passe</h5><p>Les systèmes qui règlent à distance la température des frigos de grandes enseignes ont été attaqués, le 12 octobre en France puis début novembre en Belgique, au Luxembourg et en Suède. Des denrées ont été jetées.</p></div>
                                     <div><h5>Pour moi</h5><p>Un équipement industriel connecté est aussi une porte d&#x27;entrée. Il faut le placer dans son propre réseau (VLAN) et contrôler les accès à distance des prestataires.</p></div>
                                     <p class="vuln-source-line"><a href="https://www.france24.com/fr/europe/20261102-europe-des-chaines-de-supermarches-victimes-incidents-informatiques-sur-refrigerateurs" target="_blank" rel="noopener">Source : France 24</a></p>
-                                </div>
+                                    </div>
+                                </div></div>
                             </li>
                             <li class="vuln-year-mark"><h3>2027</h3></li>
                             <li class="timeline-node">
                                 <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail : Suivi en cours"></button>
-                                <div class="timeline-label"><h4>Suivi en cours</h4><p class="timeline-role">Jusqu&#x27;à l&#x27;examen</p><span class="eyebrow">2027</span></div>
-                                <div class="timeline-detail vuln-detail">
+                                <div class="timeline-label"><h4>Suivi en cours</h4><p class="timeline-role">Jusqu&#x27;à l&#x27;examen</p><span class="label">2027</span></div>
+                                <div class="timeline-detail"><div>
+                                    <div class="vuln-detail">
                                     <div><h5>Ce qui se passe</h5><p>Les nouvelles failles majeures de 2027 seront ajoutées ici au fil de l&#x27;année.</p></div>
                                     <div><h5>Pour moi</h5><p>Même méthode : vérifier si on est concerné, puis corriger dans le bon ordre.</p></div>
-                                </div>
+                                    </div>
+                                </div></div>
                             </li>
                             </ol>
                         </div>
@@ -158,9 +189,9 @@
                 </section>
 
                 <!-- Méthode : sources suivies et réflexes -->
-                <section class="veille-block split" aria-labelledby="methode-title">
+                <section class="veille-block split" aria-labelledby="methode-title" data-reveal>
                     <div class="prose">
-                        <h2 id="methode-title" class="section-title section-title--left section-title--sm">Ma méthode</h2>
+                        <h2 id="methode-title" class="section-title section-title--sm">Ma méthode</h2>
                         <ol class="steps">
                             <li><strong>Vérifier si on est concerné</strong> : quel produit, quelle version, est-il exposé sur Internet ?</li>
                             <li><strong>Corriger d'abord ce qui est exploité</strong>, même si une autre faille a une note plus haute.</li>
@@ -168,9 +199,8 @@
                             <li><strong>Chercher des traces</strong> d'intrusion après coup : sessions ouvertes, journaux.</li>
                         </ol>
                     </div>
-                    <div class="tile sources">
-                        <h3 class="eyebrow">Mes sources de référence</h3>
-                        <!-- TODO : ajouter mes outils de veille (flux, alertes, abonnements) quand Corentin les aura précisés -->
+                    <div class="sources">
+                        <h3 class="label">Mes sources de référence</h3>
                         <ul class="bullet-list">
                             <li><a href="https://cert.cyber.gouv.fr/" target="_blank" rel="noopener">CERT-FR</a> : les alertes officielles françaises (ANSSI).</li>
                             <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">Catalogue KEV de la CISA</a> : les failles réellement exploitées. En 2025, il en a ajouté 245 (<a href="https://cyble.com/blog/cisa-kev-2025-exploited-vulnerabilities-growth/" target="_blank" rel="noopener">bilan Cyble</a>).</li>
@@ -178,13 +208,11 @@
                     </div>
                 </section>
 
-                <p class="tile takeaway"><strong>Ce que j'en retiens :</strong> les attaquants visent d'abord ce qui est exposé sur Internet, et ils exploitent les failles de plus en plus vite, parfois le lendemain. Mon rôle de technicien : savoir vite si nous sommes concernés, et corriger dans le bon ordre.</p>
+                <p class="takeaway" data-reveal><strong>Ce que j'en retiens :</strong> les attaquants visent d'abord ce qui est exposé sur Internet, et ils exploitent les failles de plus en plus vite, parfois le lendemain. Mon rôle de technicien : savoir vite si nous sommes concernés, et corriger dans le bon ordre.</p>
             </div>
         </section>
     </main>
 
     <site-footer></site-footer>
-
-    <script src="../js/script.js"></script>
 </body>
 </html>

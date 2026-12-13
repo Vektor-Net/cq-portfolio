@@ -10,217 +10,156 @@
     <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
     <meta property="og:title" content="Corentin QUINIO · Portfolio BTS SIO SISR">
     <meta property="og:description" content="Portfolio de Corentin QUINIO, étudiant en BTS SIO option SISR à l'AFTEC Rennes, en alternance au service informatique de Cordon Group.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/index.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/index.html">
     <link rel="icon" href="assets/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/composants.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/pages/accueil.css">
     <script src="js/layout.js"></script>
+    <script src="js/lignes.js" defer></script>
+    <script src="js/apparition.js" defer></script>
+    <script src="js/pluie.js" defer></script>
+    <script src="js/frappe.js" defer></script>
+    <script src="js/carte.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="css/v6.css">
+    <script src="js/v6.js" defer></script>
 </head>
 <body>
-    <!-- Écran d'arrivée : joué en CSS (partie 16) une fois par session ; js/layout.js le
-         masque d'avance si le visiteur l'a déjà vu, un clic le passe (script.js). -->
+    <!-- Écran d'arrivée : un trait se trace, puis l'écran se lève. Joué en CSS, une fois par session
+         (classe intro-vue posée par js/layout.js). -->
     <div class="intro" aria-hidden="true">
-        <p class="intro-logo"><span class="intro-cq">CQ</span><span class="intro-dot"></span><span class="intro-word">Portfolio</span></p>
-        <span class="intro-line"></span>
+        <p>Corentin QUINIO <span>portfolio</span></p>
+        <span class="intro-trait"></span>
     </div>
 
-    <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
+    <!-- Barre de navigation et pied de page : écrits une seule fois dans js/layout.js -->
     <site-header></site-header>
 
-    <main>
-        <!-- ========== Bandeau de présentation ========== -->
-        <!-- Le canvas reçoit la pluie de caractères animée (js/script.js, partie 7) -->
-        <section class="hero" aria-labelledby="hero-title">
-            <canvas id="hero-matrix" class="hero-matrix" aria-hidden="true"></canvas>
-            <div class="panel hero-card">
-                <div class="hero-text">
-                    <h1 id="hero-title">Corentin QUINIO</h1>
-                    <p class="typing-line" aria-hidden="true"><span class="typing-text text-gradient" data-text="Technicien systèmes &amp; réseaux en alternance"></span></p>
-                    <!-- Version fixe du sous-titre, lue par les lecteurs d'écran -->
-                    <p class="visually-hidden">Technicien systèmes &amp; réseaux en alternance</p>
-                    <p class="hero-lead">
-                        Alternant en <strong>BTS SIO option SISR</strong> au service informatique de <strong>Cordon Group</strong>,
-                        major de promo en 1re année. Je cherche une entreprise pour poursuivre en
-                        <strong>Bachelor administrateur systèmes et cybersécurité</strong> en alternance, dès la rentrée 2027.
+    <main id="contenu">
+        <!-- ========== Bandeau : qui je suis, en un écran ========== -->
+        <section class="bandeau" aria-labelledby="bandeau-titre">
+            <!-- Pluie de caractères (js/pluie.js), à droite, estompée vers le texte -->
+            <canvas class="bandeau-pluie" data-pluie aria-hidden="true"></canvas>
+            <div class="container bandeau-texte">
+                <p class="kicker">Portfolio BTS SIO SISR</p>
+                <h1 id="bandeau-titre">Corentin <span>QUINIO</span></h1>
+                <p class="bandeau-role" data-frappe>Technicien systèmes &amp; réseaux en alternance</p>
+                <p class="bandeau-accroche">
+                    Alternant en <strong>BTS SIO option SISR</strong> au service informatique de <strong>Cordon Group</strong>,
+                    major de promo en 1re année. Je cherche une entreprise pour poursuivre en
+                    <strong>Bachelor administrateur systèmes et cybersécurité</strong> en alternance, dès la rentrée 2027.
+                </p>
+                <div class="btn-row">
+                    <a href="pages/projects.html" class="btn btn--cadre">Mes réalisations</a>
+                    <!-- Le CV n'est pas publié (il contient mes coordonnées) : il est envoyé sur demande -->
+                    <a href="pages/contact.html?objet=cv" class="btn btn--secondary">Demander mon CV</a>
+                </div>
+            </div>
+            <a class="bandeau-suite" href="#a-propos">Défiler</a>
+        </section>
+
+        <!-- ========== À propos ========== -->
+        <section id="a-propos" class="ecran" aria-labelledby="a-propos-titre">
+            <div class="container a-propos">
+                <div class="prose" data-reveal="cascade">
+                    <h2 id="a-propos-titre" class="section-title">À propos</h2>
+                    <p class="a-propos-accroche">Ma reconversion : de passionné à professionnel de l'infrastructure réseau.</p>
+                    <p>
+                        Après <strong>huit ans en magasin</strong>, jusqu'au poste de responsable, puis un passage
+                        par la qualité chez Cordon Group, j'ai repris mes études à 28 ans.
                     </p>
-                    <div class="btn-row">
-                        <a href="pages/projects.html" class="btn">Mes réalisations</a>
-                        <!-- Le CV n'est pas publié (il contient mes coordonnées) : il est envoyé sur demande -->
-                        <a href="pages/contact.html?objet=cv" class="btn btn--secondary">
-                            Demander mon CV
-                        </a>
-                    </div>
+                    <p>
+                        Depuis juin 2025, je suis alternant en <strong>BTS SIO option SISR</strong> au service
+                        informatique du siège : support, Active Directory, réseau et sécurité du parc.
+                        <strong>Major de promo</strong> en 1re année.
+                    </p>
+                    <p>
+                        Je recherche une entreprise pour poursuivre en bachelor systèmes et cybersécurité, dès la
+                        rentrée 2027.
+                    </p>
                 </div>
-                <div class="hero-image">
-                    <!-- Remplacer le monogramme par la photo quand elle sera prête :
-                         <img src="assets/images/photo-corentin.jpg" alt="Corentin QUINIO"> -->
-                    <div class="photo-frame">
-                        <div class="monogram" aria-hidden="true"><span class="text-gradient">CQ</span></div>
-                    </div>
-                </div>
+
+                <!-- Portrait : une carte qui se retourne toute seule (js/carte.js) : devant, l'illustration (faite
+                     par IA à partir d'une photo) ; derrière, les faits clés. Un clic la retourne aussi.
+                     Le cadre est tracé par le câble (data-cable, js/lignes.js). -->
+                <button class="carte" type="button" aria-pressed="false" aria-label="Retourner la carte : portrait ou informations" data-carte data-cable>
+                    <span class="carte-face">
+                        <img src="assets/portrait.webp" width="720" height="900" loading="lazy" decoding="async" alt="Portrait illustré de Corentin QUINIO.">
+                    </span>
+                    <span class="carte-face carte-dos">
+                        <span><small>Formation</small><b>BTS SIO option SISR</b>AFTEC Rennes · 2025 – 2027</span>
+                        <span><small>Alternance</small><b>Technicien systèmes &amp; réseaux</b>Cordon Group · Quévert (22)</span>
+                        <span><small>Objectif</small><b>Bachelor systèmes &amp; cybersécurité</b>En alternance, rentrée 2027</span>
+                        <span><small>Basé à</small><b>Dinan (22)</b>Permis B · anglais B2</span>
+                    </span>
+                </button>
             </div>
         </section>
 
-        <!-- ========== À propos : texte de présentation et faits clés ========== -->
-        <section id="about" aria-labelledby="about-title">
-            <div class="container split split--wide">
-                <div class="prose">
-                    <h2 id="about-title" class="section-title section-title--left">À propos</h2>
-                    <p class="about-lead">Ma reconversion : de passionné à professionnel de l'infrastructure réseau.</p>
-                    <p>
-                        Après un bac L, j'ai passé <strong>huit ans en magasin</strong>, au Relais des Pains à Dinan :
-                        vendeur, assistant manager, puis <strong>responsable de magasin</strong>. J'ai managé une équipe
-                        de 10 personnes et piloté seul le magasin, de la production aux fournisseurs. J'y ai aussi mis en
-                        place la nouvelle infrastructure informatique du magasin.
-                    </p>
-                    <p>
-                        En 2024, j'ai rejoint Cordon Group comme animateur qualité : analyse des données de production,
-                        suivi des indicateurs du client, tableaux de bord sous Excel et Power BI. À 28 ans, j'ai repris
-                        mes études : depuis juin 2025, je suis alternant en <strong>BTS SIO option SISR</strong> au service
-                        informatique du siège, et j'ai fini <strong>major de promo</strong> en 1re année.
-                    </p>
-                    <p>
-                        Au quotidien, je fais du support N1/N2, j'administre l'Active Directory, Microsoft 365 et Intune,
-                        et je participe à la sécurité du parc. En dehors du travail, je fais de la veille (IA, failles
-                        de sécurité, Linux), et mon PC personnel tourne sous Linux.
-                    </p>
-                </div>
-
-                <ul class="grid grid--tight">
-                    <li class="card media">
-                        <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-                        <div>
-                            <span class="eyebrow">Formation</span>
-                            <span class="media-value">BTS SIO option SISR</span>
-                            <span class="media-detail">AFTEC Rennes · 2025 – 2027 · major de promo en 1re année</span>
-                        </div>
-                    </li>
-                    <li class="card media">
-                        <i class="fas fa-building" aria-hidden="true"></i>
-                        <div>
-                            <span class="eyebrow">Alternance</span>
-                            <span class="media-value">Technicien systèmes &amp; réseaux</span>
-                            <span class="media-detail">Cordon Group · siège de Quévert (22) · depuis juin 2025</span>
-                        </div>
-                    </li>
-                    <li class="card media">
-                        <i class="fas fa-bullseye" aria-hidden="true"></i>
-                        <div>
-                            <span class="eyebrow">Objectif</span>
-                            <span class="media-value">Bachelor admin. systèmes &amp; cybersécurité</span>
-                            <span class="media-detail">En alternance, dès la rentrée 2027</span>
-                        </div>
-                    </li>
-                    <li class="card media">
-                        <i class="fas fa-location-dot" aria-hidden="true"></i>
-                        <div>
-                            <span class="eyebrow">Basé à</span>
-                            <span class="media-value">Dinan (22)</span>
-                            <span class="media-detail">Permis B · anglais B2</span>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- ========== Parcours : frises des expériences et des formations ==========
-             Chaque étape : un point, un libellé (lieu, poste, dates) et un détail affiché au survol
-             du point ou au clic dessus (setupTimeline dans script.js). -->
-        <section id="parcours" aria-labelledby="parcours-title">
+        <!-- ========== Parcours : deux lignes, un nœud par étape ==========
+             --etapes : nombre de tronçons déjà parcourus (la ligne s'allume jusque-là).
+             .a-venir : étape future, son nœud reste creux et sa ligne en pointillés. -->
+        <section id="parcours" class="ecran" aria-labelledby="parcours-titre">
             <div class="container">
-                <h2 id="parcours-title" class="section-title">Parcours</h2>
-                <div class="panel">
-                    <div class="timeline-row">
-                        <h3>Expériences</h3>
-                        <div class="timeline-track">
-                            <ol class="timeline-points">
-                                <li class="timeline-node">
-                                    <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail"></button>
-                                    <div class="timeline-label">
-                                        <h4>Le Relais des Pains · Dinan</h4>
-                                        <p class="timeline-role">Vendeur, assistant manager puis responsable de magasin</p>
-                                        <span class="eyebrow">2016 – 2023</span>
-                                    </div>
-                                    <div class="timeline-detail">
-                                        <p>Management de 10 personnes (recrutement, formation), gestion de la production et des fournisseurs, pilotage du chiffre d'affaires ; mise en place de la nouvelle infrastructure informatique du magasin.</p>
-                                    </div>
-                                </li>
-                                <li class="timeline-node">
-                                    <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail"></button>
-                                    <div class="timeline-label">
-                                        <h4>Cordon Group · Quévert</h4>
-                                        <p class="timeline-role">Animateur qualité</p>
-                                        <span class="eyebrow">Janv. 2024 – avr. 2025</span>
-                                    </div>
-                                    <div class="timeline-detail">
-                                        <p>Analyse des données de production et actions correctives, suivi des indicateurs du client, tableaux de bord Excel et Power BI, rédaction d'une base de connaissances.</p>
-                                    </div>
-                                </li>
-                                <li class="timeline-node">
-                                    <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail"></button>
-                                    <div class="timeline-label">
-                                        <h4>Cordon Group · Quévert</h4>
-                                        <p class="timeline-role">Alternant technicien systèmes &amp; réseaux</p>
-                                        <span class="eyebrow">Depuis juin 2025</span>
-                                    </div>
-                                    <div class="timeline-detail">
-                                        <p>Support N1/N2 via GLPI, Active Directory et GPO, Microsoft 365 et Intune, migration de 64 postes vers une nouvelle console SentinelOne, accès VPN, switchs et imprimantes, procédures techniques.</p>
-                                    </div>
-                                </li>
-                            </ol>
-                        </div>
-                    </div>
+                <h2 id="parcours-titre" class="section-title">Parcours</h2>
 
-                    <div class="timeline-row">
-                        <h3>Formations</h3>
-                        <div class="timeline-track">
-                            <ol class="timeline-points">
-                                <li class="timeline-node">
-                                    <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail"></button>
-                                    <div class="timeline-label">
-                                        <h4>Lycée La Fontaine des Eaux · Dinan</h4>
-                                        <p class="timeline-role">Baccalauréat L</p>
-                                        <span class="eyebrow">2016</span>
-                                    </div>
-                                    <div class="timeline-detail">
-                                        <p>Baccalauréat général, série littéraire.</p>
-                                    </div>
-                                </li>
-                                <li class="timeline-node">
-                                    <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail"></button>
-                                    <div class="timeline-label">
-                                        <h4>AFTEC · Rennes</h4>
-                                        <p class="timeline-role">BTS SIO option SISR</p>
-                                        <span class="eyebrow">2025 – 2027</span>
-                                    </div>
-                                    <div class="timeline-detail">
-                                        <p>Services informatiques aux organisations, option systèmes et réseaux, en alternance. Major de promo en 1re année.</p>
-                                    </div>
-                                </li>
-                                <li class="timeline-node">
-                                    <button class="timeline-dot" type="button" aria-expanded="false" aria-label="Afficher le détail"></button>
-                                    <div class="timeline-label">
-                                        <h4>Bachelor</h4>
-                                        <p class="timeline-role">Administrateur systèmes et cybersécurité</p>
-                                        <span class="eyebrow">Dès la rentrée 2027</span>
-                                    </div>
-                                    <div class="timeline-detail">
-                                        <p>Poursuite d'études en alternance après le BTS : je recherche une entreprise d'accueil.</p>
-                                    </div>
-                                </li>
-                            </ol>
-                        </div>
-                    </div>
+                <div class="parcours" data-reveal>
+                    <h3>Expériences</h3>
+                    <ol style="--etapes: 2">
+                        <li>
+                            <p class="parcours-date">2016 – 2023</p>
+                            <h4>Le Relais des Pains · Dinan</h4>
+                            <p class="parcours-role">Vendeur, assistant manager puis responsable de magasin</p>
+                            <p>Management de 10 personnes (recrutement, formation), gestion de la production et des fournisseurs, pilotage du chiffre d'affaires ; mise en place de la nouvelle infrastructure informatique du magasin.</p>
+                        </li>
+                        <li>
+                            <p class="parcours-date">Janv. 2024 – avr. 2025</p>
+                            <h4>Cordon Group · Quévert</h4>
+                            <p class="parcours-role">Animateur qualité</p>
+                            <p>Analyse des données de production et actions correctives, suivi des indicateurs du client, tableaux de bord Excel et Power BI, rédaction d'une base de connaissances.</p>
+                        </li>
+                        <li>
+                            <p class="parcours-date">Depuis juin 2025</p>
+                            <h4>Cordon Group · Quévert</h4>
+                            <p class="parcours-role">Alternant technicien systèmes &amp; réseaux</p>
+                            <p>Support N1/N2 via GLPI, Active Directory et GPO, Microsoft 365 et Intune, rattachement des agents SentinelOne au bon site de la console, accès VPN, switchs et imprimantes, procédures techniques.</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="parcours" data-reveal>
+                    <h3>Formations</h3>
+                    <ol style="--etapes: 1">
+                        <li>
+                            <p class="parcours-date">2016</p>
+                            <h4>Lycée La Fontaine des Eaux · Dinan</h4>
+                            <p class="parcours-role">Baccalauréat L</p>
+                            <p>Baccalauréat général, série littéraire.</p>
+                        </li>
+                        <li>
+                            <p class="parcours-date">2025 – 2027</p>
+                            <h4>AFTEC · Rennes</h4>
+                            <p class="parcours-role">BTS SIO option SISR</p>
+                            <p>Services informatiques aux organisations, option systèmes et réseaux, en alternance. Major de promo en 1re année.</p>
+                        </li>
+                        <li class="a-venir">
+                            <p class="parcours-date">Dès la rentrée 2027</p>
+                            <h4>Bachelor</h4>
+                            <p class="parcours-role">Administrateur systèmes et cybersécurité</p>
+                            <p>Poursuite d'études en alternance après le BTS : je recherche une entreprise d'accueil.</p>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </section>
-
     </main>
 
     <site-footer></site-footer>
-
-    <script src="js/script.js"></script>
 </body>
 </html>

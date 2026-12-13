@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroTech : réseau d&#x27;une PME · Corentin QUINIO</title>
+    <meta name="description" content="Infrastructure réseau d&#x27;une PME fictive, en équipe de quatre : VLAN par service, pare-feu FortiGate, gestion de projet, par Corentin QUINIO, BTS SIO SISR.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
+    <meta property="og:title" content="MicroTech : réseau d&#x27;une PME · Corentin QUINIO">
+    <meta property="og:description" content="Infrastructure réseau d&#x27;une PME fictive, en équipe de quatre : VLAN par service, pare-feu FortiGate, gestion de projet, par Corentin QUINIO, BTS SIO SISR.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/projets/projet13.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/projets/projet13.html">
+    <link rel="icon" href="../../assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/composants.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/visionneuse.css">
+    <link rel="stylesheet" href="../../css/pages/fiche.css">
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/lignes.js" defer></script>
+    <script src="../../js/apparition.js" defer></script>
+    <script src="../../js/visionneuse.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../../css/v6.css">
+    <script src="../../js/v6.js" defer></script>
+</head>
+<body>
+    <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
+    <site-header></site-header>
+
+    <main id="contenu">
+        <section aria-labelledby="project-title">
+            <div class="container">
+                <a href="../projects.html" class="back-link underline-draw">Toutes les réalisations</a>
+
+                <!-- En-tête de la fiche : présentation, puis faits clés (ligne A5 du tableau E5) -->
+                <div class="fiche-tete">
+                    <header class="page-hero">
+                        <p class="kicker">Réalisation scolaire · en équipe</p>
+                        <h1 id="project-title">Infrastructure réseau d'une PME, en équipe de quatre</h1>
+                        <p>Concevoir puis mettre en œuvre le réseau et les systèmes de MicroTech, une PME fictive de 50 salariés qui répare et reconditionne du matériel électronique. Je suis chef de projet.</p>
+                    </header>
+                    <dl class="grid grid--3 grid--ruled project-facts">
+                        <div><dt class="label">Cadre</dt><dd>BTS SIO 2ᵉ année · projet en équipe</dd></div>
+                        <div><dt class="label">Rôle</dt><dd>Chef de projet, équipe de 4</dd></div>
+                        <div><dt class="label">Période</dt><dd>Depuis le 15/10/2026</dd></div>
+                    </dl>
+                </div>
+
+                <!-- Technologies utilisées -->
+                <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Packet Tracer</li><li>FortiGate</li><li>VLAN</li><li>DHCP</li><li>SSH</li><li>Wi-Fi</li><li>GitHub</li><li>Gantt</li></ul>
+
+                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
+                <div class="doc">
+                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
+                    <section class="doc-captures" aria-label="Captures">
+                        <div class="shots shots--large">
+                                <figure class="shot">
+                                    <a href="../../assets/preuves/A5/vlan-fortigate.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves/A5/vlan-fortigate.webp" width="1096" height="1600" loading="lazy" decoding="async" alt="Interfaces du pare-feu FortiGate : un VLAN par service (administration, commercial, invités, DMZ…)"></a>
+                                    <figcaption>Interfaces du pare-feu FortiGate : un VLAN par service (administration, commercial, invités, DMZ…)</figcaption>
+                                </figure>
+                        </div>
+                    </section>
+                    <div class="doc-corps">
+                        <div class="rows" data-reveal="cascade">
+                            <article>
+                                <h2>Contexte &amp; problématique</h2>
+                                <p>MicroTech a besoin d'un réseau séparé par service, d'un accès Internet filtré et d'une administration sécurisée. Le projet se mène à quatre, sur plusieurs séances.</p><p>Mon rôle de chef de projet : planifier, répartir les tâches, préparer les consignes de chaque séance et garder la trace des décisions.</p>
+                            </article>
+                            <article>
+                                <h2>Démarche</h2>
+                                <ol class="steps"><li><strong>Organisation</strong> : diagramme de Gantt, répartition des tâches, consignes de séance rédigées pour chacun.</li><li><strong>Plan réseau</strong> : réseau cible conçu et testé sous Packet Tracer.</li><li><strong>Switch</strong> : réinitialisé et sécurisé, un VLAN par service, DHCP par VLAN.</li><li><strong>Pare-feu</strong> : WAN en IP fixe avec route par défaut, politiques de filtrage entre les VLAN.</li><li><strong>Administration</strong> : SSH sur un port dédié, seulement depuis le VLAN d'administration ; configurations sauvegardées sans aucun secret.</li><li><strong>Suivi</strong> : décisions tracées avec leur raison, tableau de couverture des exigences de l'épreuve, documentation technique compilée en PDF.</li></ol>
+                            </article>
+                            <article class="row--key">
+                                <h2>Résultat</h2>
+                                <p>Le socle réseau est en place : un VLAN par service, le filtrage entre VLAN et une administration réservée au VLAN IT.</p><p>Livrables : compte rendu de la première session (25 pages), présentation, plan réseau et fiche des ports du switch. La suite (Active Directory, GLPI, Zabbix, sauvegarde) est en cours.</p>
+                            </article>
+                            <article class="row--pairs">
+                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li><strong>Plus d'Internet après le passage du WAN en IP fixe</strong> → la passerelle venait du DHCP : route par défaut ajoutée</li><li><strong>Borne Wi-Fi injoignable</strong> → diagnostic depuis le VLAN d'administration, puis sur le switch (tables MAC et ARP)</li><li><strong>Port du switch coupé</strong> → repéré et réactivé</li></ul>
+                            </article>
+                        </div>
+                        <aside class="doc-repere" aria-label="Repères">
+                            <div>
+                                <h2>Environnement</h2>
+                                <ul class="bullet-list"><li>Pare-feu FortiGate entre les VLAN et Internet</li><li>Switch avec un VLAN par service et DHCP</li><li>Borne Wi-Fi, avec un réseau invités séparé</li><li>Maquette du réseau cible sous Packet Tracer</li><li>Dépôt GitHub commun, un dossier par personne</li></ul>
+                            </div>
+                            <div>
+                                <h2>Compétences mobilisées</h2>
+                                <ul class="bullet-list"><li>Gérer le patrimoine informatique</li><li>Travailler en mode projet</li><li>Mettre à disposition un service informatique</li></ul>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+
+                <nav class="project-nav divided" aria-label="Autres réalisations">
+                <a href="projet6.html"><span class="label"><span class="fleche fleche--gauche" aria-hidden="true"></span> Précédente</span>Mini-SI d&#x27;entreprise</a>
+                <a class="next" href="projet7.html"><span class="label">Suivante <span class="fleche" aria-hidden="true"></span></span>VPN OpenVPN + AD</a>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <site-footer></site-footer>
+</body>
+</html>

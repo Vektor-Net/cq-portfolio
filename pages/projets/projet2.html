@@ -3,99 +3,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Migration SentinelOne · Corentin QUINIO</title>
-    <meta name="description" content="Après une migration de la console SentinelOne, rattacher 64 postes et serveurs à leur nouveau site, alors que la protection anti-altération de l&#x27;agent bloquait la procédure habituelle.">
+    <title>SentinelOne · Corentin QUINIO</title>
+    <meta name="description" content="Des postes remontaient sur un mauvais site de la console EDR, ou n&#x27;avaient pas d&#x27;agent. L&#x27;anti-altération bloquait le changement : j&#x27;ai mis au point une méthode en deux cas et suivi le parc machine par machine.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
-    <meta property="og:title" content="Migration SentinelOne · Corentin QUINIO">
-    <meta property="og:description" content="Après une migration de la console SentinelOne, rattacher 64 postes et serveurs à leur nouveau site, alors que la protection anti-altération de l&#x27;agent bloquait la procédure habituelle.">
+    <meta property="og:title" content="SentinelOne · Corentin QUINIO">
+    <meta property="og:description" content="Des postes remontaient sur un mauvais site de la console EDR, ou n&#x27;avaient pas d&#x27;agent. L&#x27;anti-altération bloquait le changement : j&#x27;ai mis au point une méthode en deux cas et suivi le parc machine par machine.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/projets/projet2.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/projets/projet2.html">
     <link rel="icon" href="../../assets/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/composants.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/visionneuse.css">
+    <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/lignes.js" defer></script>
+    <script src="../../js/apparition.js" defer></script>
+    <script src="../../js/visionneuse.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../../css/v6.css">
+    <script src="../../js/v6.js" defer></script>
 </head>
-<body class="page-secondary">
-    <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
+<body>
     <site-header></site-header>
 
-    <main>
+    <main id="contenu">
         <section aria-labelledby="project-title">
             <div class="container">
-                <a href="../projects.html" class="tag back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i>Toutes les réalisations</a>
+                <a href="../projects.html" class="back-link underline-draw">Toutes les réalisations</a>
 
-                <!-- En-tête de la fiche : présentation à gauche, faits clés à droite -->
-                <div class="split project-header">
-                    <div class="panel">
-                        <p class="kicker">Réalisation professionnelle</p>
-                        <i class="fas fa-shield-halved icon-lg" aria-hidden="true"></i>
-                        <h1 id="project-title">Migration de postes vers un nouveau site SentinelOne</h1>
-                        <p class="project-lead">Après une migration de la console SentinelOne, rattacher 64 postes et serveurs à leur nouveau site, alors que la protection anti-altération de l'agent bloquait la procédure habituelle.</p>
-                    </div>
-                    <dl class="panel project-facts">
-                        <div class="tile"><dt class="eyebrow">Cadre</dt><dd>Alternance · Cordon Group</dd></div>
-                        <div class="tile"><dt class="eyebrow">Périmètre</dt><dd>64 postes et serveurs</dd></div>
-                        <div class="tile"><dt class="eyebrow">Parc concerné</dt><dd>~1 500 postes</dd></div>
+                <div class="fiche-tete">
+                    <header class="page-hero">
+                        <p class="kicker">Entreprise · En cours</p>
+                        <h1 id="project-title">Rattacher les agents EDR SentinelOne au bon site de la console</h1>
+                        <p>Des postes remontaient sur un mauvais site de la console EDR, ou n&#x27;avaient pas d&#x27;agent. L&#x27;anti-altération bloquait le changement : j&#x27;ai mis au point une méthode en deux cas et suivi le parc machine par machine.</p>
+                    </header>
+                    <dl class="grid grid--3 grid--ruled project-facts">
+                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, déc. 2025 – en cours</dd></div>
+                        <div><dt class="label">Suivi</dt><dd>57 machines, une ligne par poste</dd></div>
+                        <div><dt class="label">Livrable</dt><dd>Méthode + instruction de travail</dd></div>
                     </dl>
                 </div>
 
-                <!-- Technologies utilisées -->
-                <ul class="tag-list project-tags" aria-label="Technologies utilisées"><li class="tag">SentinelOne</li><li class="tag">EDR</li><li class="tag">Anti-tampering</li><li class="tag">Windows</li><li class="tag">Mode sans échec</li><li class="tag">Planification</li></ul>
+                <ul class="chips project-tags" aria-label="Technologies utilisées"><li>SentinelOne</li><li>EDR</li><li>sentinelctl</li><li>Mode sans échec</li><li>bcdedit</li><li>WMI</li></ul>
 
-                <!-- Corps de la fiche : contexte, environnement, démarche, résultat, compétences -->
-                <div class="grid grid--2">
-                    <article class="card">
-                        <h2>Contexte &amp; problématique</h2>
-                        <p>Chaque agent SentinelOne est rattaché à un site de la console grâce à un <em>Site Token</em>, une sorte de carte d'identité. Après la migration de la console, une partie du parc devait changer de site.</p>
-                        <p>Normalement, un utilitaire fourni avec l'agent permet de changer le token à la volée, mais il demande une <em>passphrase</em> qui n'était plus disponible. Et l'anti-tampering, qui empêche justement de désinstaller ou modifier l'EDR, bloquait toute autre manipulation.</p>
-                    </article>
-                    <article class="card">
-                        <h2>Environnement</h2>
-                        <ul class="bullet-list"><li>Parc d'environ 1 500 postes</li><li>EDR SentinelOne</li><li>Restrictions par GPO et élévation de droits contrôlée</li><li>64 machines : postes de production, PC de robots, portables de direction, serveur Debian</li></ul>
-                    </article>
-                    <article class="card span-full">
-                        <h2>Démarche</h2>
-                        <ol class="steps">
-                            <li>Identifier les machines à migrer et prioriser selon leur usage.</li>
-                            <li>Récupérer le nouveau Site Token dans la console.</li>
-                            <li>Chercher une solution avec le service SSI et l'IT Group : redémarrer en mode sans échec, forcer la désinstallation de l'agent avec l'ancien token, puis le réinstaller avec le nouveau.</li>
-                            <li>Localiser chaque machine : bâtiment déduit de l'adresse IP, ou recherche de l'adresse MAC sur les switchs.</li>
-                            <li>Planifier les interventions machine par machine.</li>
-                            <li>Valider dans la console la remontée de chaque agent (statut, connectivité) et tracer les actions.</li>
-                        </ol>
-                    </article>
-                    <article class="card card--highlight">
-                        <h2>Résultat</h2>
-                        <p>Les 64 machines remontent dans le bon site de la console. La procédure de contournement, validée avec le SSI, est documentée et réutilisable pour les prochains cas bloqués.</p>
-                    </article>
-                    <article class="card">
-                        <h2>Compétences mobilisées</h2>
-                        <ul class="bullet-list"><li>Sécurité des postes (EDR)</li><li>Diagnostic et recherche de solution</li><li>Travail avec le SSI et l'IT Group</li><li>Planification d'interventions</li><li>Traçabilité et documentation</li></ul>
-                    </article>
-                    <!-- Schéma de la démarche : pas de capture pour une réalisation en entreprise (documents internes non publiables) -->
-                    <article class="card span-full">
-                        <h2>En schéma</h2>
-                        <figure class="figure figure--flow">
-                            <ol class="flow"><li><span class="flow-step-num">01</span>Agent rattaché à l'<strong>ancien site</strong>, anti-altération active</li><li><span class="flow-step-num">02</span>Redémarrage en <strong>mode sans échec</strong></li><li><span class="flow-step-num">03</span><strong>Désinstallation forcée</strong> avec l'ancien token</li><li><span class="flow-step-num">04</span><strong>Réinstallation</strong> avec le nouveau Site Token</li><li><span class="flow-step-num">05</span>Agent visible dans le <strong>nouveau site</strong> de la console</li></ol>
-                            <figcaption>Procédure de contournement validée avec le service SSI, appliquée aux 64 machines.</figcaption>
-                        </figure>
-                    </article>
+                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
+                <div class="doc">
+                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
+                    <section class="doc-captures" aria-label="Captures">
+                        <div class="shots shots--large">
+                                <figure class="shot">
+                                    <a href="../../assets/preuves-v2/B4/poste-sans-protection.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B4/poste-sans-protection.webp" width="670" height="400" loading="lazy" decoding="async" alt="Constat : un poste sans protection (ancien antivirus périmé, pas d&#x27;agent EDR)."></a>
+                                    <figcaption>Constat : un poste sans protection (ancien antivirus périmé, pas d&#x27;agent EDR).</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves-v2/B4/agent-1.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B4/agent-1.webp" width="731" height="510" loading="lazy" decoding="async" alt="Un agent SentinelOne vu sur le poste : site, état, version."></a>
+                                    <figcaption>Un agent SentinelOne vu sur le poste : site, état, version.</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves-v2/B4/suivi.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B4/suivi.webp" width="1150" height="560" loading="lazy" decoding="async" alt="Suivi poste par poste (lignes réelles, noms remplacés, totaux réels)."></a>
+                                    <figcaption>Suivi poste par poste (lignes réelles, noms remplacés, totaux réels).</figcaption>
+                                </figure>
+                                <figure class="shot">
+                                    <a href="../../assets/preuves-v2/B4/ticket-a.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B4/ticket-a.webp" width="866" height="752" loading="lazy" decoding="async" alt="Cas réel : agent absent de la console, diagnostic dans le ticket."></a>
+                                    <figcaption>Cas réel : agent absent de la console, diagnostic dans le ticket.</figcaption>
+                                </figure>
+                        </div>
+                        <details class="more">
+                            <summary>Voir 1 autre image</summary>
+                            <div class="shots shots--large">
+                                    <figure class="shot">
+                                        <a href="../../assets/preuves-v2/B4/ticket-c.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B4/ticket-c.webp" width="905" height="503" loading="lazy" decoding="async" alt="Réinstallation, mise à jour automatique vérifiée, solution approuvée par l&#x27;utilisateur."></a>
+                                        <figcaption>Réinstallation, mise à jour automatique vérifiée, solution approuvée par l&#x27;utilisateur.</figcaption>
+                                    </figure>
+                            </div>
+                        </details>
+                    </section>
+                    <div class="doc-corps">
+                        <div class="rows" data-reveal="cascade">
+                            <article>
+                                <h2>Contexte &amp; problématique</h2>
+                                <p>L'ancien EDR a été remplacé par SentinelOne. Chaque agent est rattaché à un site de la console par un jeton de site. En croisant la console avec l'inventaire de l'outil de prise en main à distance, des écarts apparaissent : postes sur le mauvais site, ou sans agent du tout.</p><p>Changer de site demande la passphrase de l'agent, et l'anti-altération refuse toute manipulation sans elle.</p>
+                            </article>
+                            <article>
+                                <h2>Démarche</h2>
+                                <ol class="steps"><li><strong>Constat</strong> : export de la console et rapprochement avec l'inventaire (décembre 2025).</li><li><strong>Passphrase connue</strong> : <code>sentinelctl bind</code>, puis <code>unload</code> / <code>load</code>, dans une invite administrateur sur le poste (la console de MeshCentral ne transmet pas ces commandes).</li><li><strong>Passphrase inconnue</strong> : redémarrage en mode sans échec avec réseau, où l'anti-altération est inactive, réinstallation avec le nouveau jeton, retour au démarrage normal.</li><li><strong>Cas annexes</strong> : désinstaller l'ancien EDR, réparer WMI quand il bloque l'installation, retrouver un poste introuvable par son adresse MAC sur les switchs.</li><li><strong>Suivi</strong> : un fichier poste par poste (57 machines), puis une 2e liste de machines sans agent.</li><li><strong>Documentation</strong> : note de méthode, puis instruction de travail (5 procédures), sans aucun secret écrit.</li></ol>
+                            </article>
+                            <article class="row--key">
+                                <h2>Résultat</h2>
+                                <p>Sur les 57 machines du premier lot, 27 remontent sur le bon site ; les autres sont désactivées (11), introuvables (8), hors service (4) ou en attente (7), et restent suivies.</p><p>La méthode est documentée et réutilisable par l'équipe. Le second lot est en cours.</p>
+                            </article>
+                            <article class="row--pairs">
+                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li><strong>Passphrase inconnue, anti-altération active</strong> → mode sans échec avec réseau et réinstallation</li><li><strong>Commande refusée depuis l'outil distant</strong> → invite administrateur sur le poste</li><li><strong>Poste introuvable dans les bâtiments</strong> → adresse MAC cherchée sur les switchs</li><li><strong>Secrets dans les notes de travail</strong> → isolés, remplacés par &lt;token&gt; et &lt;passphrase&gt;</li></ul>
+                            </article>
+                        </div>
+                        <aside class="doc-repere" aria-label="Repères">
+                            <div>
+                                <h2>Environnement</h2>
+                                <ul class="bullet-list"><li>Parc Windows d'environ 2 000 postes, en passage à Windows 11</li><li>Console SentinelOne gérée par un prestataire</li><li>MeshCentral pour la prise en main</li><li>Deux forêts Active Directory pendant la migration</li></ul>
+                            </div>
+                            <div>
+                                <h2>Compétences mobilisées</h2>
+                                <ul class="bullet-list"><li>Gérer le patrimoine (inventaire croisé, suivi)</li><li>Répondre aux incidents</li><li>Travailler en mode projet (lots, suivi)</li><li>Documentation</li></ul>
+                            </div>
+                        </aside>
+                    </div>
                 </div>
 
-                <!-- Liens vers la réalisation précédente et la suivante -->
                 <nav class="project-nav divided" aria-label="Autres réalisations">
-                <a href="projet1.html"><span class="eyebrow">← Précédente</span>GLPI + Active Directory</a>
-                <a class="next" href="projet3.html"><span class="eyebrow">Suivante →</span>Interconnexion pfSense</a>
+                <a href="projet15.html"><span class="label"><span class="fleche fleche--gauche" aria-hidden="true"></span> Précédente</span>Installation de postes</a>
+                <a class="next" href="projet9.html"><span class="label">Suivante <span class="fleche" aria-hidden="true"></span></span>GPO de désinstallation</a>
                 </nav>
             </div>
         </section>
     </main>
 
     <site-footer></site-footer>
-
-    <script src="../../js/script.js"></script>
 </body>
 </html>

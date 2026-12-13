@@ -1,0 +1,219 @@
+/* realisations.css — propre à pages/projects.html : une vitrine par groupe.
+ *
+ * Sommaire :
+ *  1. Groupes (entreprise, formation, personnel : .sig-1/2/3 donnent la couleur)
+ *  2. Vitrine : piste de cartes qui défile dans la largeur de la page, flèches, compteur
+ *  3. Carte d'une réalisation (.work)
+ */
+
+/* ---------- 1. Groupes ---------- */
+/* Au-dessus de chaque groupe : un filet, que js/lignes.js remplace par une dérivation du câble.
+   Pas de barre de couleur au-dessus du titre : la couleur est dans le titre et les points d'état. */
+.work-group {
+    padding-top: var(--e8);
+    border-top: 1px solid var(--filet);
+}
+
+.work-group + .work-group {
+    margin-top: var(--e8);
+}
+
+/* Essai : le titre du groupe à la couleur de sa catégorie */
+.work-group .group-head h2 {
+    color: rgb(var(--cat));
+}
+
+.work-group .group-head {
+    align-items: center;
+    padding-top: 0;
+    border-top: none;
+    font-size: var(--fs-titre);
+}
+
+/* ---------- 2. Vitrine ---------- */
+/* Trois cartes visibles (deux en tablette, une et le bord de la suivante au téléphone). La piste reste
+   dans la colonne de la page ; elle défile à la molette, au doigt ou avec les flèches (js/vitrine.js). */
+.vitrine-piste {
+    --visibles: 3;
+    --ecart: var(--e5);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--visibles) - 1) * var(--ecart)) / var(--visibles));
+    gap: var(--ecart);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.vitrine-piste::-webkit-scrollbar {
+    display: none;
+}
+
+.vitrine-piste > li {
+    display: grid;
+    scroll-snap-align: start;
+}
+
+/* Flèches et compteur, à droite du titre du groupe */
+.vitrine-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--e2);
+    margin-left: auto;
+}
+
+.vitrine-nav output {
+    margin-right: var(--e2);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    white-space: nowrap;
+    color: var(--texte-discret);
+}
+
+.vitrine-nav[hidden] {
+    display: none;
+}
+
+/* Sur le fond uni de la page, le verre flouté des boutons ne se voit pas : on s'en passe */
+.vitrine-nav .rond {
+    background: none;
+    backdrop-filter: none;
+}
+
+/* ---------- 3. Carte ---------- */
+/* L'aperçu, puis l'état en chasse fixe (un point à la couleur du groupe), le titre et deux lignes.
+   Au survol : le liseré prend la couleur du groupe, l'image s'éclaire. Ni zoom ni rebond. */
+.work {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--e4);
+    color: inherit;
+}
+
+.work-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    background: rgb(var(--rgb-nuit-haut));
+    transition: border-color var(--vite) var(--courbe);
+}
+
+/* Réalisation sans capture publiable : le cadre reste, avec la raison */
+.work-media--vide {
+    display: grid;
+    place-items: center;
+    padding: var(--e4);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    text-align: center;
+    color: var(--texte-discret);
+}
+
+.work-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    opacity: 0.86;                      /* un peu éteinte au repos ; pas de filtre, trop coûteux à peindre */
+    transition: opacity var(--vite) var(--courbe);
+}
+
+.work-body {
+    display: grid;
+    align-content: start;
+    gap: var(--e2);
+}
+
+.work-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--e3);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    color: var(--texte-discret);
+}
+
+.work-state {
+    white-space: nowrap;
+    color: var(--texte-fort);
+}
+
+.work-state::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: var(--e2);
+    border: 1px solid rgb(var(--cat));
+    border-radius: var(--rayon-rond);
+    background: rgb(var(--cat));
+}
+
+.work--paused .work-state::before {
+    background: none;
+}
+
+.work h3 {
+    font-size: var(--fs-lg);
+    line-height: 1.35;
+    transition: color var(--vite) var(--courbe);
+}
+
+.work-body > p:not([class]) {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--texte-discret);
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* La carte entière est le lien : étiquettes, « Lire la fiche » et repères de relecture sont inutiles ici */
+.work :is(.tag-list, .link-more, .badge, .work-note) {
+    display: none;
+}
+
+a.work:is(:hover, :focus-visible) .work-media {
+    border-color: rgb(var(--cat));
+}
+
+a.work:is(:hover, :focus-visible) img {
+    filter: none;
+}
+
+a.work:is(:hover, :focus-visible) h3 {
+    color: rgb(var(--cat));
+}
+
+/* En pause : pas d'aperçu, un cadre en pointillés à sa place */
+.work--paused {
+    grid-template-rows: auto;
+    align-content: start;
+}
+
+.work--paused::before {
+    content: 'En pause';
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    border: 1px dashed var(--filet-fort);
+    border-radius: var(--rayon);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    color: var(--texte-discret);
+}
+
+@media (max-width: 1024px) {
+    .vitrine-piste { --visibles: 2; }
+}
+
+@media (max-width: 640px) {
+    .vitrine-piste { --visibles: 1.15; }
+
+    .work-group .group-head h2 {
+        flex-basis: 100%;
+    }
+}

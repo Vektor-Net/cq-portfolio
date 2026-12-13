@@ -1,0 +1,258 @@
+/* v6.css — la mise en mouvement du site : une couche posée sur les feuilles de base, active avec
+ * html[data-version="6"] (posé par js/layout.js). Même site, même câble ; ce fichier ajoute le mouvement.
+ *
+ * Sommaire :
+ *  1. Entrées en scène : titres derrière un masque, grands titres décodés, images en volet
+ *  2. Le câble se trace à l'arrivée
+ *  3. Lumière qui suit le pointeur sur le bord des surfaces de verre
+ *  4. Données : parcours nœud après nœud, cycle de vie qui se dessine, coches du tableau
+ *  5. Vitrines et passage carte → fiche
+ *  6. Fiches : étapes et résultat à la ligne de lecture
+ *
+ * .v6-pret (js/layout.js) n'existe que si le mouvement est permis : sans elle, rien n'est masqué.
+ * Les états d'attente reprennent les listes VOLETS et LECTURE de js/v6.js : les changer ensemble.
+ * Seuls transform (translate, scale), opacity, clip-path et couleurs sont animés.
+ */
+
+/* Angle du tracé du cycle de vie (§4) : déclaré pour pouvoir l'animer */
+@property --v6-tour {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 360deg;
+}
+
+/* ---------- 1. Entrées en scène ---------- */
+/* Titre de partie : son texte monte dans sa ligne (js/v6.js l'enveloppe dans .v6-masque) */
+html[data-version="6"].v6-pret main h2:not(:has(> .v6-masque)) {
+    opacity: 0;
+}
+
+html[data-version="6"] .v6-masque {
+    display: block;
+    margin-bottom: -0.14em;         /* place pour les jambages, sans changer la hauteur du titre */
+    padding-bottom: 0.14em;
+    overflow: hidden;
+}
+
+html[data-version="6"] .v6-masque > span {
+    display: block;
+    translate: 0 115%;
+    transition: translate var(--lent) var(--courbe);
+}
+
+html[data-version="6"] .v6-vu > .v6-masque > span {
+    translate: 0;
+}
+
+/* Grand titre : masqué jusqu'à ce que js/v6.js lance le décodage ; chaque lettre garde sa largeur */
+html[data-version="6"].v6-pret main h1:not(.v6-decode) {
+    opacity: 0;
+}
+
+html[data-version="6"] .v6-mot,
+html[data-version="6"] .v6-mot > span {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+html[data-version="6"] .v6-mot > span {
+    text-align: center;
+}
+
+/* Les lettres gardent la couleur de leur titre (certaines règles de la V5 visent « h1 span ») */
+html[data-version="6"] .v6-mot,
+html[data-version="6"] .v6-mot > span {
+    color: inherit;
+}
+
+/* Images et bandes : dévoilées de gauche à droite par un volet, en léger décalé dans un groupe.
+   La première capture d'une fiche n'attend pas : c'est elle qui arrive depuis la carte (§5). */
+html[data-version="6"] main :is(.work-media, .shot > a, .figure, .world-map, .project-facts) {
+    transition: clip-path var(--lent) var(--courbe) calc(var(--v6-rang, 0) * 90ms), border-color var(--vite) var(--courbe);
+}
+
+html[data-version="6"].v6-pret main :is(.work-media, .shot > a, .figure, .world-map, .project-facts):not(.v6-vu, .doc-captures > .shots > .shot:first-child > a, .doc-captures > .figure) {
+    clip-path: inset(0 100% 0 0);
+}
+
+html[data-version="6"] main :is(.work-media, .shot > a, .figure, .world-map, .project-facts).v6-vu {
+    clip-path: inset(0);
+}
+
+/* Volet fini : plus de découpe (elle rognerait le contour du focus) */
+html[data-version="6"] main :is(.work-media, .shot > a, .figure, .world-map, .project-facts).v6-vu.v6-libre {
+    clip-path: none;
+}
+
+/* ---------- 2. Le câble se trace à l'arrivée ---------- */
+/* Tout le rail (câble, coudes, dérivations) se découvre de haut en bas, après l'écran d'arrivée */
+html[data-version="6"].v6-pret :is(.rail, .cable-allume) {
+    animation: v6-cable 1.6s var(--courbe) calc(var(--depart, 0s) + 0.15s) backwards;
+}
+
+@keyframes v6-cable {
+    from { clip-path: inset(0 -200px 100% -200px); }
+    to { clip-path: inset(0 -200px 0 -200px); }
+}
+
+/* ---------- 3. Lumière qui suit le pointeur ---------- */
+/* Un calque sur le bord seulement (1 px) : un rond de lumière centré sur le pointeur, découpé pour
+   ne garder que le liseré. --v6-x / --v6-y sont posés par js/v6.js. Ni halo large, ni lueur. */
+html[data-version="6"] .v6-verre--pose {
+    position: relative;
+}
+
+html[data-version="6"] .v6-verre::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: 1;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(13rem circle at var(--v6-x, -99rem) var(--v6-y, -99rem), rgb(var(--rgb-blanc)), transparent 65%);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--vite) var(--courbe);
+}
+
+/* Surface qui rogne son contenu : le calque se pose sur son bord intérieur */
+html[data-version="6"] .v6-verre--dedans::after {
+    inset: 0;
+}
+
+html[data-version="6"] .v6-verre:hover::after {
+    opacity: 1;
+}
+
+/* ---------- 4. Données ---------- */
+/* Parcours : après le tracé de la ligne (V5), les nœuds se posent l'un après l'autre et le texte
+   de chaque étape arrive avec son nœud */
+html[data-version="6"] .parcours li:nth-child(2) { --v6-i: 1; }
+html[data-version="6"] .parcours li:nth-child(3) { --v6-i: 2; }
+
+html[data-version="6"] .parcours li::before {
+    transition: scale 0.5s var(--courbe) calc(0.25s + var(--v6-i, 0) * 0.45s);
+}
+
+html[data-version="6"] .parcours li > * {
+    transition: opacity 0.6s var(--courbe) calc(0.35s + var(--v6-i, 0) * 0.45s), translate 0.6s var(--courbe) calc(0.35s + var(--v6-i, 0) * 0.45s);
+}
+
+html[data-version="6"].v6-pret .parcours:not(.est-visible) li::before {
+    scale: 0;
+}
+
+html[data-version="6"].v6-pret .parcours:not(.est-visible) li > * {
+    opacity: 0;
+    translate: 0 10px;
+}
+
+/* Cycle de vie : l'anneau se dessine (le bord devient un tracé conique qui s'ouvre), puis les cinq
+   étapes s'allument dans l'ordre du cycle */
+html[data-version="6"].v6-pret .cycle {
+    border-color: transparent;
+    background:
+        linear-gradient(var(--fond), var(--fond)) padding-box,
+        conic-gradient(rgba(var(--rgb-accent), 0.45) var(--v6-tour, 360deg), transparent 0) border-box;
+    transition: --v6-tour 1.3s var(--courbe);
+}
+
+html[data-version="6"].v6-pret .cycle:not(.v6-vu) {
+    --v6-tour: 0deg;
+}
+
+html[data-version="6"] .cycle li:nth-child(2) { --v6-i: 1; }
+html[data-version="6"] .cycle li:nth-child(3) { --v6-i: 2; }
+html[data-version="6"] .cycle li:nth-child(4) { --v6-i: 3; }
+html[data-version="6"] .cycle li:nth-child(5) { --v6-i: 4; }
+
+html[data-version="6"] .cycle li {
+    transition: opacity 0.5s var(--courbe) calc(0.3s + var(--v6-i, 0) * 0.22s);
+}
+
+html[data-version="6"].v6-pret .cycle:not(.v6-vu) li {
+    opacity: 0;
+}
+
+/* Tableau E5 : une coche reste en retrait tant que le câble n'a pas allumé sa ligne (.est-allume,
+   js/lignes.js), puis elle se dessine. Jamais masquée : le tableau se lit en entier à tout moment. */
+html[data-version="6"] .e5-check::before {
+    transition: opacity 0.5s var(--courbe);
+}
+
+html[data-version="6"].v6-pret tr.cable-bloc:not(.est-allume) .e5-check::before {
+    opacity: 0.3;
+}
+
+html[data-version="6"].v6-pret tr.est-allume .e5-check::before {
+    animation: v6-coche 0.55s var(--courbe) 0.1s backwards;
+}
+
+@keyframes v6-coche {
+    from { clip-path: inset(-2px 100% -2px -2px); }
+    to { clip-path: inset(-2px); }
+}
+
+/* ---------- 5. Vitrines et passage carte → fiche ---------- */
+/* Au survol, un trait à la couleur du groupe se trace sous le titre de la carte */
+html[data-version="6"] .work h3 {
+    width: fit-content;
+}
+
+html[data-version="6"] .work h3::after {
+    content: '';
+    display: block;
+    height: 1.5px;
+    margin-top: 3px;
+    background: rgb(var(--cat));
+    transform-origin: left;
+    scale: 0 1;
+    transition: scale var(--vite) var(--courbe);
+}
+
+html[data-version="6"] a.work:is(:hover, :focus-visible) h3::after {
+    scale: 1 1;
+}
+
+/* L'aperçu de la carte cliquée devient la première capture de la fiche (nom posé au clic côté carte) */
+html[data-version="6"] .doc-captures > .shots > .shot:first-child img,
+html[data-version="6"] .doc-captures > .figure img {
+    view-transition-name: apercu;
+}
+
+html[data-version="6"]::view-transition-group(apercu) {
+    animation-duration: 0.55s;
+    animation-timing-function: var(--courbe);
+}
+
+/* ---------- 6. Fiches ---------- */
+/* Démarche : une étape reste en retrait tant que la ligne de lecture ne l'a pas atteinte */
+html[data-version="6"] .rows .steps li {
+    transition: opacity 0.6s var(--courbe);
+}
+
+html[data-version="6"] .rows .steps li::before {
+    transition: color 0.6s var(--courbe);
+}
+
+html[data-version="6"].v6-pret .rows .steps li:not(.v6-lu) {
+    opacity: 0.38;
+}
+
+html[data-version="6"].v6-pret .rows .steps li:not(.v6-lu)::before {
+    color: var(--texte-discret);
+}
+
+/* Résultat : l'encadré se déroule depuis son bord haut, comme un tiroir */
+html[data-version="6"] .rows > .row--key {
+    transition: clip-path var(--lent) var(--courbe);
+}
+
+html[data-version="6"].v6-pret .rows > .row--key:not(.v6-lu) {
+    clip-path: inset(0 0 100% 0);
+}
+
+html[data-version="6"] .rows > .row--key.v6-lu {
+    clip-path: inset(-2px);
+}
