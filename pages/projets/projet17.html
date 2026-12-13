@@ -19,12 +19,12 @@
     <link rel="stylesheet" href="../../css/base.css">
     <link rel="stylesheet" href="../../css/composants.css">
     <link rel="stylesheet" href="../../css/layout.css">
-    <link rel="stylesheet" href="../../css/visionneuse.css">
     <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
     <script src="../../js/lignes.js" defer></script>
     <script src="../../js/apparition.js" defer></script>
-    <script src="../../js/visionneuse.js" defer></script>
     <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
     <link rel="stylesheet" href="../../css/v6.css">
     <script src="../../js/v6.js" defer></script>
@@ -41,56 +41,47 @@
                 <!-- En-tête de la fiche : présentation, puis faits clés (ligne B7 du tableau E5) -->
                 <div class="fiche-tete">
                     <header class="page-hero">
-                        <p class="kicker">Entreprise · en continu</p>
+                        <p class="kicker">Entreprise · En continu</p>
                         <h1 id="project-title">Administration Microsoft 365</h1>
                         <p>La gestion courante du tenant : licences attribuées par groupe, listes de distribution, boîtes partagées, comptes des nouveaux arrivants et clés de récupération BitLocker.</p>
                     </header>
-                    <dl class="grid grid--3 grid--ruled project-facts">
-                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, 2025 – 2027</dd></div>
-                        <div><dt class="label">Licences</dt><dd>739 sur 740 attribuées</dd></div>
-                        <div><dt class="label">Méthode</dt><dd>Licences par groupe</dd></div>
-                    </dl>
+                    <p class="fiche-faits"><span><b>Cadre</b> Alternance · Cordon Group, 2025 – 2027</span><span><b>Licences</b> 739 sur 740 attribuées</span><span><b>Méthode</b> Licences par groupe</span></p>
                 </div>
 
-                <!-- Technologies utilisées -->
                 <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Microsoft 365</li><li>Exchange</li><li>Intune</li><li>Entra ID</li><li>BitLocker</li></ul>
 
-                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
-                <div class="doc">
-                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
-                    <section class="doc-captures" aria-label="Captures">
-                        <div class="shots shots--large">
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/B7/bitlocker.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B7/bitlocker.webp" width="892" height="338" loading="lazy" decoding="async" alt="Recherche d&#x27;une clé de récupération BitLocker dans le portail Azure."></a>
-                                    <figcaption>Recherche d&#x27;une clé de récupération BitLocker dans le portail Azure.</figcaption>
-                                </figure>
-                        </div>
-                    </section>
-                    <div class="doc-corps">
-                        <div class="rows" data-reveal="cascade">
-                            <article>
-                                <h2>Contexte &amp; problématique</h2>
-                                <p>Une partie des postes est « full cloud » : des portables nominatifs gérés par Intune. Les comptes, les licences et les boîtes aux lettres se gèrent dans Microsoft 365, au fil des arrivées, des départs et des demandes.</p>
-                            </article>
-                            <article>
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, la documentation et le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/preuves-v2/B7/licences.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/preuves-v2/B7/licences.webp" width="1493" height="892" decoding="async" alt="Licences Microsoft 365 E3 : 739 sur 740 attribuées, gérées par groupe."></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Licences Microsoft 365 E3 : 739 sur 740 attribuées, gérées par groupe.</span></figcaption>
+                        </figure>
+                        <ol class="galerie-vignettes" aria-label="Toutes les images">
+                            <li><a href="../../assets/preuves-v2/B7/licences.webp" data-largeur="1493" data-hauteur="892"><img src="../../assets/preuves-v2/B7/licences-mini.webp" width="720" height="430" loading="lazy" decoding="async" alt="Licences Microsoft 365 E3 : 739 sur 740 attribuées, gérées par groupe."></a></li>
+                            <li><a href="../../assets/preuves-v2/B7/groupe-licence.webp" data-largeur="1600" data-hauteur="862"><img src="../../assets/preuves-v2/B7/groupe-licence-mini.webp" width="720" height="388" loading="lazy" decoding="async" alt="Ajout d&#x27;un membre au groupe qui donne la licence."></a></li>
+                            <li><a href="../../assets/preuves-v2/B7/bitlocker.webp" data-largeur="892" data-hauteur="338"><img src="../../assets/preuves-v2/B7/bitlocker-mini.webp" width="720" height="273" loading="lazy" decoding="async" alt="Recherche d&#x27;une clé de récupération BitLocker dans le portail Azure."></a></li>
+                        </ol>
+                    </div>
+                    <div class="fiche-texte">
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Une partie des postes est gérée entièrement dans le cloud, par Intune. Comptes, licences et boîtes aux lettres se gèrent dans Microsoft 365, au fil des arrivées, des départs et des demandes.</dd></div>
+                                    <div><dt>Solution</dt><dd>Les licences passent par des groupes : on ajoute la personne au groupe qui donne la licence. Je crée les comptes des nouveaux arrivants, les listes de distribution et les boîtes partagées.</dd></div>
+                                    <div><dt>Environnement</dt><dd>Microsoft 365 E3, Exchange Online. Intune pour les postes. Portail Azure (Entra ID) pour les appareils et les clés BitLocker.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
                                 <h2>Démarche</h2>
                                 <ol class="steps"><li><strong>Licences</strong> : on n'attribue pas une licence à une personne, on l'ajoute au groupe qui la donne.</li><li><strong>Messagerie</strong> : listes de distribution et boîtes partagées, selon les demandes.</li><li><strong>Nouveaux arrivants</strong> : création des comptes et préparation des accès.</li><li><strong>BitLocker</strong> : recherche d'une clé de récupération dans le portail Azure quand un poste la demande.</li></ol>
-                            </article>
-                            <article class="row--key">
+                            </section>
+                            <section class="onglet">
                                 <h2>Résultat</h2>
-                                <p>Des demandes traitées sans erreur de licence : l'attribution par groupe garde le parc cohérent (739 licences E3 sur 740 utilisées).</p>
-                            </article>
+                                <ul class="bullet-list"><li>Des demandes traitées sans erreur de licence.</li><li>L&#x27;attribution par groupe garde le parc cohérent.</li></ul>
+                            </section>
                         </div>
-                        <aside class="doc-repere" aria-label="Repères">
-                            <div>
-                                <h2>Environnement</h2>
-                                <ul class="bullet-list"><li>Microsoft 365 E3, Exchange Online</li><li>Intune pour les postes</li><li>Portail Azure (Entra ID) pour les appareils</li></ul>
-                            </div>
-                            <div>
-                                <h2>Compétences mobilisées</h2>
-<p>À préciser : aucune compétence n'est encore cochée pour cette ligne du tableau.</p>
-                            </div>
-                        </aside>
                     </div>
                 </div>
 

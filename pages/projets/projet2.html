@@ -19,12 +19,12 @@
     <link rel="stylesheet" href="../../css/base.css">
     <link rel="stylesheet" href="../../css/composants.css">
     <link rel="stylesheet" href="../../css/layout.css">
-    <link rel="stylesheet" href="../../css/visionneuse.css">
     <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
     <script src="../../js/lignes.js" defer></script>
     <script src="../../js/apparition.js" defer></script>
-    <script src="../../js/visionneuse.js" defer></script>
     <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
     <link rel="stylesheet" href="../../css/v6.css">
     <script src="../../js/v6.js" defer></script>
@@ -39,80 +39,59 @@
 
                 <div class="fiche-tete">
                     <header class="page-hero">
-                        <p class="kicker">Entreprise · En cours</p>
+                        <p class="kicker">Entreprise · Terminé</p>
                         <h1 id="project-title">Rattacher les agents EDR SentinelOne au bon site de la console</h1>
                         <p>Des postes remontaient sur un mauvais site de la console EDR, ou n&#x27;avaient pas d&#x27;agent. L&#x27;anti-altération bloquait le changement : j&#x27;ai mis au point une méthode en deux cas et suivi le parc machine par machine.</p>
                     </header>
-                    <dl class="grid grid--3 grid--ruled project-facts">
-                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, déc. 2025 – en cours</dd></div>
-                        <div><dt class="label">Suivi</dt><dd>57 machines, une ligne par poste</dd></div>
-                        <div><dt class="label">Livrable</dt><dd>Méthode + instruction de travail</dd></div>
-                    </dl>
+                    <p class="fiche-faits"><span><b>Cadre</b> Alternance · Cordon Group, déc. 2025 – en cours</span><span><b>Suivi</b> 57 machines, une ligne par poste</span><span><b>Livrable</b> Méthode + instruction de travail</span></p>
                 </div>
 
                 <ul class="chips project-tags" aria-label="Technologies utilisées"><li>SentinelOne</li><li>EDR</li><li>sentinelctl</li><li>Mode sans échec</li><li>bcdedit</li><li>WMI</li></ul>
 
-                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
-                <div class="doc">
-                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
-                    <section class="doc-captures" aria-label="Captures">
-                        <div class="shots shots--large">
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/B4/poste-sans-protection.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B4/poste-sans-protection.webp" width="670" height="400" loading="lazy" decoding="async" alt="Constat : un poste sans protection (ancien antivirus périmé, pas d&#x27;agent EDR)."></a>
-                                    <figcaption>Constat : un poste sans protection (ancien antivirus périmé, pas d&#x27;agent EDR).</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/B4/agent-1.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B4/agent-1.webp" width="731" height="510" loading="lazy" decoding="async" alt="Un agent SentinelOne vu sur le poste : site, état, version."></a>
-                                    <figcaption>Un agent SentinelOne vu sur le poste : site, état, version.</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/B4/suivi.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B4/suivi.webp" width="1150" height="560" loading="lazy" decoding="async" alt="Suivi poste par poste (lignes réelles, noms remplacés, totaux réels)."></a>
-                                    <figcaption>Suivi poste par poste (lignes réelles, noms remplacés, totaux réels).</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/B4/ticket-a.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B4/ticket-a.webp" width="866" height="752" loading="lazy" decoding="async" alt="Cas réel : agent absent de la console, diagnostic dans le ticket."></a>
-                                    <figcaption>Cas réel : agent absent de la console, diagnostic dans le ticket.</figcaption>
-                                </figure>
-                        </div>
-                        <details class="more">
-                            <summary>Voir 1 autre image</summary>
-                            <div class="shots shots--large">
-                                    <figure class="shot">
-                                        <a href="../../assets/preuves-v2/B4/ticket-c.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B4/ticket-c.webp" width="905" height="503" loading="lazy" decoding="async" alt="Réinstallation, mise à jour automatique vérifiée, solution approuvée par l&#x27;utilisateur."></a>
-                                        <figcaption>Réinstallation, mise à jour automatique vérifiée, solution approuvée par l&#x27;utilisateur.</figcaption>
-                                    </figure>
-                            </div>
-                        </details>
-                    </section>
-                    <div class="doc-corps">
-                        <div class="rows" data-reveal="cascade">
-                            <article>
-                                <h2>Contexte &amp; problématique</h2>
-                                <p>L'ancien EDR a été remplacé par SentinelOne. Chaque agent est rattaché à un site de la console par un jeton de site. En croisant la console avec l'inventaire de l'outil de prise en main à distance, des écarts apparaissent : postes sur le mauvais site, ou sans agent du tout.</p><p>Changer de site demande la passphrase de l'agent, et l'anti-altération refuse toute manipulation sans elle.</p>
-                            </article>
-                            <article>
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, la documentation et le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/preuves-v2/B4/poste-sans-protection.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/preuves-v2/B4/poste-sans-protection.webp" width="670" height="400" decoding="async" alt="Constat : un poste sans protection (ancien antivirus périmé, pas d&#x27;agent EDR)."></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Constat : un poste sans protection (ancien antivirus périmé, pas d&#x27;agent EDR).</span></figcaption>
+                        </figure>
+                        <ol class="galerie-vignettes" aria-label="Toutes les images">
+                            <li><a href="../../assets/preuves-v2/B4/poste-sans-protection.webp" data-largeur="670" data-hauteur="400"><img src="../../assets/preuves-v2/B4/poste-sans-protection-mini.webp" width="670" height="400" loading="lazy" decoding="async" alt="Constat : un poste sans protection (ancien antivirus périmé, pas d&#x27;agent EDR)."></a></li>
+                            <li><a href="../../assets/preuves-v2/B4/agent-1.webp" data-largeur="731" data-hauteur="510"><img src="../../assets/preuves-v2/B4/agent-1-mini.webp" width="720" height="502" loading="lazy" decoding="async" alt="Un agent SentinelOne vu sur le poste : site, état, version."></a></li>
+                            <li><a href="../../assets/preuves-v2/B4/suivi.webp" data-largeur="1150" data-hauteur="560"><img src="../../assets/preuves-v2/B4/suivi-mini.webp" width="720" height="351" loading="lazy" decoding="async" alt="Suivi poste par poste (lignes réelles, noms remplacés, totaux réels)."></a></li>
+                            <li><a href="../../assets/preuves-v2/B4/ticket-a.webp" data-largeur="866" data-hauteur="752"><img src="../../assets/preuves-v2/B4/ticket-a-mini.webp" width="720" height="625" loading="lazy" decoding="async" alt="Cas réel : agent absent de la console, diagnostic dans le ticket."></a></li>
+                            <li><a href="../../assets/preuves-v2/B4/ticket-c.webp" data-largeur="905" data-hauteur="503"><img src="../../assets/preuves-v2/B4/ticket-c-mini.webp" width="720" height="400" loading="lazy" decoding="async" alt="Réinstallation, mise à jour automatique vérifiée, solution approuvée par l&#x27;utilisateur."></a></li>
+                            <li><a href="../../assets/preuves-v2/B4/console.webp" data-largeur="1600" data-hauteur="762"><img src="../../assets/preuves-v2/B4/console-mini.webp" width="720" height="343" loading="lazy" decoding="async" alt="Console EDR : tableau de bord des alertes."></a></li>
+                        </ol>
+                    </div>
+                    <div class="fiche-texte">
+                        <p class="fiche-doc"><a class="btn btn--cadre" href="../../documents/edr-changement-de-site.pdf" target="_blank" rel="noopener">Lire la documentation (PDF, 5 pages) <span class="fleche" aria-hidden="true"></span></a></p>
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>L&#x27;ancien EDR est remplacé par SentinelOne. En croisant la console et l&#x27;inventaire, je trouve des écarts : des postes sur le mauvais site, d&#x27;autres sans agent. Il fallait les remettre sur le bon site.</dd></div>
+                                    <div><dt>Solution</dt><dd>Une méthode en deux cas. Passphrase connue : l&#x27;agent est rattaché en ligne de commande. Passphrase inconnue : réinstallation en mode sans échec, où l&#x27;anti-altération est inactive. Le parc est suivi machine par machine.</dd></div>
+                                    <div><dt>Environnement</dt><dd>Parc Windows d&#x27;environ 2 000 postes. Console SentinelOne gérée par un prestataire. MeshCentral pour la prise en main.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
                                 <h2>Démarche</h2>
                                 <ol class="steps"><li><strong>Constat</strong> : export de la console et rapprochement avec l'inventaire (décembre 2025).</li><li><strong>Passphrase connue</strong> : <code>sentinelctl bind</code>, puis <code>unload</code> / <code>load</code>, dans une invite administrateur sur le poste (la console de MeshCentral ne transmet pas ces commandes).</li><li><strong>Passphrase inconnue</strong> : redémarrage en mode sans échec avec réseau, où l'anti-altération est inactive, réinstallation avec le nouveau jeton, retour au démarrage normal.</li><li><strong>Cas annexes</strong> : désinstaller l'ancien EDR, réparer WMI quand il bloque l'installation, retrouver un poste introuvable par son adresse MAC sur les switchs.</li><li><strong>Suivi</strong> : un fichier poste par poste (57 machines), puis une 2e liste de machines sans agent.</li><li><strong>Documentation</strong> : note de méthode, puis instruction de travail (5 procédures), sans aucun secret écrit.</li></ol>
-                            </article>
-                            <article class="row--key">
+                            </section>
+                            <section class="onglet">
                                 <h2>Résultat</h2>
-                                <p>Sur les 57 machines du premier lot, 27 remontent sur le bon site ; les autres sont désactivées (11), introuvables (8), hors service (4) ou en attente (7), et restent suivies.</p><p>La méthode est documentée et réutilisable par l'équipe. Le second lot est en cours.</p>
-                            </article>
-                            <article class="row--pairs">
-                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li>Premier lot : 27 machines sur 57 remontent sur le bon site.</li><li>Les autres sont désactivées (11), introuvables (8), hors service (4) ou en attente (7), et restent suivies.</li><li>La méthode est documentée et sert à toute l&#x27;équipe.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Problèmes</h2>
                                 <ul class="bullet-list"><li><strong>Passphrase inconnue, anti-altération active</strong> → mode sans échec avec réseau et réinstallation</li><li><strong>Commande refusée depuis l'outil distant</strong> → invite administrateur sur le poste</li><li><strong>Poste introuvable dans les bâtiments</strong> → adresse MAC cherchée sur les switchs</li><li><strong>Secrets dans les notes de travail</strong> → isolés, remplacés par &lt;token&gt; et &lt;passphrase&gt;</li></ul>
-                            </article>
-                        </div>
-                        <aside class="doc-repere" aria-label="Repères">
-                            <div>
-                                <h2>Environnement</h2>
-                                <ul class="bullet-list"><li>Parc Windows d'environ 2 000 postes, en passage à Windows 11</li><li>Console SentinelOne gérée par un prestataire</li><li>MeshCentral pour la prise en main</li><li>Deux forêts Active Directory pendant la migration</li></ul>
-                            </div>
-                            <div>
-                                <h2>Compétences mobilisées</h2>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
                                 <ul class="bullet-list"><li>Gérer le patrimoine (inventaire croisé, suivi)</li><li>Répondre aux incidents</li><li>Travailler en mode projet (lots, suivi)</li><li>Documentation</li></ul>
-                            </div>
-                        </aside>
+                            </section>
+                        </div>
                     </div>
                 </div>
 

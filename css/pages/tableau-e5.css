@@ -88,14 +88,11 @@
 }
 
 /* ---------- 3. Tableau ---------- */
-/* Un panneau de verre ; s'il manque de place, le tableau défile dans son panneau, pas la page */
+/* Le tableau est posé à même la page, sans cadre ni fond (pas de « carte ») : seuls ses filets le
+   dessinent. S'il manque de place, il défile dans sa zone, pas la page. */
 .table-scroll {
     position: relative;                 /* garde les textes .visually-hidden dans la zone qui défile */
     overflow-x: auto;
-    border: 1px solid var(--lisere);
-    border-radius: var(--rayon-l);
-    background: var(--verre);
-    backdrop-filter: var(--flou);
 }
 
 .e5-table {
@@ -129,7 +126,7 @@
 }
 
 .e5-table :is(th, td):first-child {
-    padding-left: var(--e5);
+    padding-left: 0;                    /* aligné sur le bord de la colonne de la page */
     text-align: left;
 }
 
@@ -139,7 +136,7 @@
 
 /* Catégorie : un filet à sa couleur ; les numéros et les coches la rappellent */
 .e5-table .e5-cat th {
-    padding: var(--e5) var(--e5) var(--e3);
+    padding: var(--e5) 0 var(--e3);
     border-top: 1.5px solid rgb(var(--cat));
     font-size: var(--fs-xs);
     font-weight: 700;
@@ -439,4 +436,15 @@
     .e5-note-body {
         padding-left: 0;
     }
+}
+
+/* Lien vers la documentation (PDF) d'une ligne, sous ses captures */
+.e5-docs-lien {
+    margin-top: var(--e3);
+    font-size: var(--fs-sm);
+    color: var(--texte-discret);
+}
+
+.e5-docs-lien a {
+    color: var(--accent);
 }

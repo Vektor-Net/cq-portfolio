@@ -19,12 +19,12 @@
     <link rel="stylesheet" href="../../css/base.css">
     <link rel="stylesheet" href="../../css/composants.css">
     <link rel="stylesheet" href="../../css/layout.css">
-    <link rel="stylesheet" href="../../css/visionneuse.css">
     <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
     <script src="../../js/lignes.js" defer></script>
     <script src="../../js/apparition.js" defer></script>
-    <script src="../../js/visionneuse.js" defer></script>
     <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
     <link rel="stylesheet" href="../../css/v6.css">
     <script src="../../js/v6.js" defer></script>
@@ -39,92 +39,62 @@
 
                 <div class="fiche-tete">
                     <header class="page-hero">
-                        <p class="kicker">Entreprise · En cours</p>
+                        <p class="kicker">Entreprise · En service</p>
                         <h1 id="project-title">Bornes de pose de congés en libre-service, et leur supervision</h1>
                         <p>Le lecteur de badge se figeait et la borne restait bloquée jusqu&#x27;à 6 jours. J&#x27;ai trouvé la cause, puis conçu une supervision qui remet la borne en service seule, sans rien acheter.</p>
                     </header>
-                    <dl class="grid grid--3 grid--ruled project-facts">
-                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, févr. – nov. 2026</dd></div>
-                        <div><dt class="label">Avant</dt><dd>Bloquée jusqu&#x27;à 6 jours</dd></div>
-                        <div><dt class="label">Après</dt><dd>Retour seul en 2 min 30 à 3 min 30</dd></div>
-                    </dl>
+                    <p class="fiche-faits"><span><b>Cadre</b> Alternance · Cordon Group, févr. – nov. 2026</span><span><b>Avant</b> Bloquée jusqu&#x27;à 6 jours</span><span><b>Après</b> Retour seul en 2 min 30 à 3 min 30</span></p>
                 </div>
 
                 <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Windows 11</li><li>Mode kiosque</li><li>GPO</li><li>PowerShell</li><li>WMI</li><li>BIOS</li><li>Supervision</li></ul>
 
-                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
-                <div class="doc">
-                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
-                    <section class="doc-captures" aria-label="Captures">
-                        <div class="shots shots--large">
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/C2/photo-borne.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../../assets/preuves-v2/C2/photo-borne.webp" width="1080" height="930" loading="lazy" decoding="async" alt="La borne en place, au mur."></a>
-                                    <figcaption>La borne en place, au mur.</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/C2/page-lecteur.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C2/page-lecteur.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Page affichée pendant la récupération du lecteur de badge, avec compte à rebours."></a>
-                                    <figcaption>Page affichée pendant la récupération du lecteur de badge, avec compte à rebours.</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/C2/page-serveur.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C2/page-serveur.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Page « Application de congés indisponible » pendant la coupure du serveur."></a>
-                                    <figcaption>Page « Application de congés indisponible » pendant la coupure du serveur.</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/C2/page-horsservice.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C2/page-horsservice.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Garde-fou : page « Lecteur de badge hors service », nouvel essai automatique."></a>
-                                    <figcaption>Garde-fou : page « Lecteur de badge hors service », nouvel essai automatique.</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/C2/evenements.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C2/evenements.webp" width="950" height="611" loading="lazy" decoding="async" alt="Diagnostic : événements 619 puis 610, le lecteur ne répond plus."></a>
-                                    <figcaption>Diagnostic : événements 619 puis 610, le lecteur ne répond plus.</figcaption>
-                                </figure>
-                        </div>
-                        <details class="more">
-                            <summary>Voir les 3 autres images</summary>
-                            <div class="shots shots--large">
-                                    <figure class="shot">
-                                        <a href="../../assets/preuves-v2/C2/avant.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C2/avant.webp" width="1428" height="801" loading="lazy" decoding="async" alt="Avant la supervision : la borne restait sur une page d&#x27;erreur."></a>
-                                        <figcaption>Avant la supervision : la borne restait sur une page d&#x27;erreur.</figcaption>
-                                    </figure>
-                                    <figure class="shot">
-                                        <a href="../../assets/preuves-v2/C2/photo-reseau-indisponible.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../../assets/preuves-v2/C2/photo-reseau-indisponible.webp" width="1200" height="830" loading="lazy" decoding="async" alt="Sur la borne : page « Réseau indisponible », retour automatique dès que le réseau revient."></a>
-                                        <figcaption>Sur la borne : page « Réseau indisponible », retour automatique dès que le réseau revient.</figcaption>
-                                    </figure>
-                                    <figure class="shot">
-                                        <a href="../../assets/preuves-v2/C2/photo-blocage-lecteur.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../../assets/preuves-v2/C2/photo-blocage-lecteur.webp" width="1200" height="1250" loading="lazy" decoding="async" alt="Sur la borne : page « Blocage du lecteur de badge », redémarrage automatique avec compte à rebours."></a>
-                                        <figcaption>Sur la borne : page « Blocage du lecteur de badge », redémarrage automatique avec compte à rebours.</figcaption>
-                                    </figure>
-                            </div>
-                        </details>
-                    </section>
-                    <div class="doc-corps">
-                        <div class="rows" data-reveal="cascade">
-                            <article>
-                                <h2>Contexte &amp; problématique</h2>
-                                <p>Deux bornes tactiles, sans clavier ni souris, permettent aux salariés de poser leurs congés avec leur badge. Le paquet de l'éditeur reposait sur Internet Explorer, absent de Windows 11.</p><p>En service, le lecteur de badge se figeait : 19 fois en un peu plus de 3 mois. La borne restait bloquée jusqu'au passage d'un technicien ou au redémarrage du dimanche.</p>
-                            </article>
-                            <article>
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, la documentation et le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/preuves-v2/C2/photo-borne.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/preuves-v2/C2/photo-borne.webp" width="1080" height="930" decoding="async" alt="La borne en place, au mur."></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">La borne en place, au mur.</span></figcaption>
+                        </figure>
+                        <ol class="galerie-vignettes" aria-label="Toutes les images">
+                            <li><a href="../../assets/preuves-v2/C2/photo-borne.webp" data-largeur="1080" data-hauteur="930"><img src="../../assets/preuves-v2/C2/photo-borne-mini.webp" width="720" height="620" loading="lazy" decoding="async" alt="La borne en place, au mur."></a></li>
+                            <li><a href="../../assets/preuves-v2/C2/page-lecteur.webp" data-largeur="1600" data-hauteur="900"><img src="../../assets/preuves-v2/C2/page-lecteur-mini.webp" width="720" height="405" loading="lazy" decoding="async" alt="Page affichée pendant la récupération du lecteur de badge, avec compte à rebours."></a></li>
+                            <li><a href="../../assets/preuves-v2/C2/page-serveur.webp" data-largeur="1600" data-hauteur="900"><img src="../../assets/preuves-v2/C2/page-serveur-mini.webp" width="720" height="405" loading="lazy" decoding="async" alt="Page « Application de congés indisponible » pendant la coupure du serveur."></a></li>
+                            <li><a href="../../assets/preuves-v2/C2/page-horsservice.webp" data-largeur="1600" data-hauteur="900"><img src="../../assets/preuves-v2/C2/page-horsservice-mini.webp" width="720" height="405" loading="lazy" decoding="async" alt="Garde-fou : page « Lecteur de badge hors service », nouvel essai automatique."></a></li>
+                            <li><a href="../../assets/preuves-v2/C2/evenements.webp" data-largeur="950" data-hauteur="611"><img src="../../assets/preuves-v2/C2/evenements-mini.webp" width="720" height="463" loading="lazy" decoding="async" alt="Diagnostic : événements 619 puis 610, le lecteur ne répond plus."></a></li>
+                            <li><a href="../../assets/preuves-v2/C2/avant.webp" data-largeur="1428" data-hauteur="801"><img src="../../assets/preuves-v2/C2/avant-mini.webp" width="720" height="404" loading="lazy" decoding="async" alt="Avant la supervision : la borne restait sur une page d&#x27;erreur."></a></li>
+                            <li><a href="../../assets/preuves-v2/C2/architecture.webp" data-largeur="1600" data-hauteur="820"><img src="../../assets/preuves-v2/C2/architecture-mini.webp" width="720" height="369" loading="lazy" decoding="async" alt="Schéma d&#x27;architecture de la borne (instruction de travail)."></a></li>
+                            <li><a href="../../assets/preuves-v2/C2/photo-reseau-indisponible.webp" data-largeur="1200" data-hauteur="830"><img src="../../assets/preuves-v2/C2/photo-reseau-indisponible-mini.webp" width="720" height="498" loading="lazy" decoding="async" alt="Sur la borne : page « Réseau indisponible », retour automatique dès que le réseau revient."></a></li>
+                            <li><a href="../../assets/preuves-v2/C2/photo-blocage-lecteur.webp" data-largeur="1200" data-hauteur="1250"><img src="../../assets/preuves-v2/C2/photo-blocage-lecteur-mini.webp" width="720" height="750" loading="lazy" decoding="async" alt="Sur la borne : page « Blocage du lecteur de badge », redémarrage automatique avec compte à rebours."></a></li>
+                        </ol>
+                    </div>
+                    <div class="fiche-texte">
+                        <p class="fiche-doc"><a class="btn btn--cadre" href="../../documents/bornes-conges.pdf" target="_blank" rel="noopener">Lire la documentation (PDF, 9 pages) <span class="fleche" aria-hidden="true"></span></a></p>
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Deux bornes tactiles, sans clavier ni souris, servent aux salariés à poser leurs congés avec leur badge. Le lecteur de badge se figeait : 19 fois en un peu plus de 3 mois. La borne restait alors bloquée, parfois six jours.</dd></div>
+                                    <div><dt>Solution</dt><dd>Une supervision entièrement logicielle, sans rien acheter. Elle détecte le lecteur figé, met la borne en veille prolongée pour couper l&#x27;USB, et le BIOS la rallume. Des pages claires s&#x27;affichent si le réseau ou le serveur manque.</dd></div>
+                                    <div><dt>Environnement</dt><dd>PC Dell sous Windows 11, écran tactile. Lecteur de badge USB et contrôleur de l&#x27;éditeur. Edge en kiosque, GPO, tâches planifiées en SYSTEM.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
                                 <h2>Démarche</h2>
                                 <ol class="steps"><li><strong>1re année</strong> : mise en service sous Windows 11, Edge en kiosque lancé par script, session automatique, veille USB coupée.</li><li><strong>Diagnostic</strong> : journaux Windows (événements 619 et 610) et du contrôleur, comparaison des deux bornes. Le 21/10/2026, panne reproduite à volonté : seule une vraie coupure d'alimentation débloque le lecteur.</li><li><strong>Sans achat</strong> (hub USB pilotable refusé) : la borne se met en veille prolongée, ce qui coupe l'USB, et le BIOS la rallume.</li><li><strong>Supervision</strong> : lecteur figé détecté en 10 s, 2e forme de panne relancée en 5 s, pages claires pour le réseau ou le serveur, garde-fou au-delà de 5 récupérations en 2 h ou 10 en 24 h.</li><li><strong>Un seul installeur</strong> : contrôle, sauvegarde, installation, audit sans modification, retour arrière automatique, empreintes SHA-256.</li><li>Borne pilote d'abord, une seule à la fois, recettes successives.</li></ol>
-                            </article>
-                            <article class="row--key">
+                            </section>
+                            <section class="onglet">
                                 <h2>Résultat</h2>
-                                <p>Récupération passée de 7 min 30 (première version) à 2 min 30 – 3 min 30. Du 28/10 au 02/11, la coupure nocturne du serveur a été gérée chaque nuit sans intervention.</p><p>Paquet 1.0 installé sur la borne pilote le 28/10/2026. La seconde borne reste à migrer.</p><p>Les scripts sont écrits avec l'aide d'un assistant IA ; le besoin, les tests, les corrections et les décisions sont les miens.</p>
-                            </article>
-                            <article class="row--pairs">
-                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li>La borne revient seule en 2 min 30 à 3 min 30, contre jusqu&#x27;à six jours avant.</li><li>Du 28/10 au 02/11, la coupure nocturne du serveur a été gérée chaque nuit sans intervention.</li><li>Paquet 1.0 installé sur la borne pilote le 28/10/2026 ; la seconde borne reste à migrer.</li><li>Les scripts sont écrits avec l&#x27;aide d&#x27;un assistant IA ; le besoin, les tests et les décisions sont les miens.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Problèmes</h2>
                                 <ul class="bullet-list"><li><strong>Ni redémarrage ni débranchement ne débloquent le lecteur</strong> → veille prolongée qui coupe l'USB, réveil par le BIOS</li><li><strong>Écran resté éteint après le réveil</strong> → réveil par le BIOS plutôt que par Windows</li><li><strong>Lecteur encore en erreur après un réveil trop court</strong> → réveil fixé à 90 s minimum</li><li><strong>Droits NTFS vides après une commande récursive</strong> → trouvé sur la borne pilote seule, corrigé avant la seconde</li></ul>
-                            </article>
-                        </div>
-                        <aside class="doc-repere" aria-label="Repères">
-                            <div>
-                                <h2>Environnement</h2>
-                                <ul class="bullet-list"><li>PC Dell sous Windows 11, écran tactile</li><li>Lecteur de badge USB et contrôleur de l'éditeur</li><li>Session automatique, shell remplacé par un lanceur (GPO)</li><li>Tâches planifiées en SYSTEM</li></ul>
-                            </div>
-                            <div>
-                                <h2>Compétences mobilisées</h2>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
                                 <ul class="bullet-list"><li>Diagnostic par les journaux</li><li>Automatisation en PowerShell et WMI</li><li>Supervision</li><li>Mode projet (pilote, recettes, retour arrière)</li><li>Documentation</li></ul>
-                            </div>
-                        </aside>
+                            </section>
+                        </div>
                     </div>
                 </div>
 

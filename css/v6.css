@@ -216,8 +216,7 @@ html[data-version="6"] a.work:is(:hover, :focus-visible) h3::after {
 }
 
 /* L'aperçu de la carte cliquée devient la première capture de la fiche (nom posé au clic côté carte) */
-html[data-version="6"] .doc-captures > .shots > .shot:first-child img,
-html[data-version="6"] .doc-captures > .figure img {
+html[data-version="6"] .galerie-image img {
     view-transition-name: apercu;
 }
 

@@ -19,12 +19,12 @@
     <link rel="stylesheet" href="../../css/base.css">
     <link rel="stylesheet" href="../../css/composants.css">
     <link rel="stylesheet" href="../../css/layout.css">
-    <link rel="stylesheet" href="../../css/visionneuse.css">
     <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
     <script src="../../js/lignes.js" defer></script>
     <script src="../../js/apparition.js" defer></script>
-    <script src="../../js/visionneuse.js" defer></script>
     <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
     <link rel="stylesheet" href="../../css/v6.css">
     <script src="../../js/v6.js" defer></script>
@@ -39,51 +39,57 @@
 
                 <div class="fiche-tete">
                     <header class="page-hero">
-                        <p class="kicker">Entreprise · Fait, tests à finir</p>
+                        <p class="kicker">Entreprise · Terminé</p>
                         <h1 id="project-title">Nouveau VLAN imprimantes : du switch de tête jusqu&#x27;aux prises</h1>
                         <p>Le réseau des imprimantes n&#x27;avait plus d&#x27;adresses libres. J&#x27;ai propagé le nouveau VLAN sur des switchs Aruba et D-Link en production, en deux interventions, sans couper les autres réseaux.</p>
                     </header>
-                    <dl class="grid grid--3 grid--ruled project-facts">
-                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, 30/11 et 09/12/2026</dd></div>
-                        <div><dt class="label">Switchs</dt><dd>5, deux constructeurs</dd></div>
-                        <div><dt class="label">Coupure</dt><dd>Aucune</dd></div>
-                    </dl>
+                    <p class="fiche-faits"><span><b>Cadre</b> Alternance · Cordon Group, 30/11 et 09/12/2026</span><span><b>Switchs</b> 5, deux constructeurs</span><span><b>Coupure</b> Aucune</span></p>
                 </div>
 
                 <ul class="chips project-tags" aria-label="Technologies utilisées"><li>VLAN</li><li>Aruba AOS-CX</li><li>D-Link</li><li>LLDP</li><li>LACP</li><li>NetBox</li><li>Zabbix</li></ul>
 
-                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
-                <div class="doc">
-                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
-                    <div class="doc-corps">
-                        <div class="rows" data-reveal="cascade">
-                            <article>
-                                <h2>Contexte &amp; problématique</h2>
-                                <p>Le site est découpé en VLAN (postes, usine, Wi-Fi, imprimantes). L'ancien VLAN imprimantes est plein : un nouveau est déclaré dans NetBox ; le routage et le DHCP sur le pare-feu sont faits par un collègue.</p><p>Mon rôle : amener ce VLAN jusqu'aux prises, puis répondre à une demande de brassage pour les équipements d'un client.</p>
-                            </article>
-                            <article>
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, la documentation et le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/preuves-v2/C5/netbox.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/preuves-v2/C5/netbox.webp" width="1600" height="754" decoding="async" alt="Le nouveau VLAN imprimantes déclaré dans NetBox."></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Le nouveau VLAN imprimantes déclaré dans NetBox.</span></figcaption>
+                        </figure>
+                        <ol class="galerie-vignettes" aria-label="Toutes les images">
+                            <li><a href="../../assets/preuves-v2/C5/netbox.webp" data-largeur="1600" data-hauteur="754"><img src="../../assets/preuves-v2/C5/netbox-mini.webp" width="720" height="339" loading="lazy" decoding="async" alt="Le nouveau VLAN imprimantes déclaré dans NetBox."></a></li>
+                            <li><a href="../../assets/preuves-v2/C5/liste-trunk.webp" data-largeur="883" data-hauteur="616"><img src="../../assets/preuves-v2/C5/liste-trunk-mini.webp" width="720" height="502" loading="lazy" decoding="async" alt="Switch de distribution : agrégat en « allowed all » laissé intact, liste explicite sur la descente."></a></li>
+                            <li><a href="../../assets/preuves-v2/C5/uplink.webp" data-largeur="1600" data-hauteur="861"><img src="../../assets/preuves-v2/C5/uplink-mini.webp" width="720" height="387" loading="lazy" decoding="async" alt="Switch d&#x27;accès : VLAN créé, ajouté au lien montant, vérifié, sauvegardé."></a></li>
+                            <li><a href="../../assets/preuves-v2/C5/prises.webp" data-largeur="830" data-hauteur="693"><img src="../../assets/preuves-v2/C5/prises-mini.webp" width="720" height="601" loading="lazy" decoding="async" alt="Trois prises imprimantes basculées, puis write memory."></a></li>
+                            <li><a href="../../assets/preuves-v2/C5/ticket.webp" data-largeur="1600" data-hauteur="765"><img src="../../assets/preuves-v2/C5/ticket-mini.webp" width="720" height="344" loading="lazy" decoding="async" alt="Ticket résolu avec une réponse structurée (prise, port, action)."></a></li>
+                        </ol>
+                    </div>
+                    <div class="fiche-texte">
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Le VLAN des imprimantes n&#x27;avait plus d&#x27;adresses libres. Un nouveau VLAN est créé ; le routage et le DHCP sont faits par un collègue. On m&#x27;a demandé de l&#x27;amener jusqu&#x27;aux prises, puis de traiter une demande de brassage.</dd></div>
+                                    <div><dt>Solution</dt><dd>Propager le VLAN switch par switch, du switch de tête jusqu&#x27;aux prises. Vérifier avant chaque commande, sauvegarder après chaque étape, avec un retour arrière écrit pour chaque switch.</dd></div>
+                                    <div><dt>Environnement</dt><dd>Switchs Aruba (AOS-CX) et D-Link. NetBox pour les adresses, Zabbix pour les cartes. GLPI pour la demande.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
                                 <h2>Démarche</h2>
                                 <ol class="steps"><li><strong>Retrouver le chemin</strong> : sans LLDP, par les tables d'adresses MAC des switchs, recoupées avec la carte Zabbix ; avec LLDP le 09/12.</li><li><strong>Vérifier avant de taper</strong> : sur Aruba, ajouter un VLAN à un lien en « allowed all » remplacerait la liste et couperait les autres. Ces liens-là sont laissés intacts.</li><li><strong>Propager</strong> : création du VLAN, ajout sur les liens montants, vérification par <code>show vlan</code>, sauvegarde après chaque étape.</li><li><strong>Configurer les prises</strong> : table prise murale ↔ port, 3 prises imprimantes et 1 prise client basculées, état avant / après capturé.</li><li>Switch injoignable à distance : intervention en console série plutôt qu'un redémarrage qui aurait coupé la cascade.</li><li>Plan de retour arrière écrit pour chaque switch, ticket clôturé avec une réponse en tableau.</li></ol>
-                            </article>
-                            <article class="row--key">
+                            </section>
+                            <section class="onglet">
                                 <h2>Résultat</h2>
-                                <p>Nouveau VLAN disponible jusqu'aux prises sur trois switchs d'accès, sans coupure. Demande de brassage résolue le 09/12/2026.</p><p>4 anomalies de configuration relevées en chemin, remontées au responsable.</p>
-                            </article>
-                            <article class="row--pairs">
-                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li>Le nouveau VLAN arrive jusqu&#x27;aux prises sur trois switchs d&#x27;accès, sans coupure.</li><li>Demande de brassage résolue le 09/12/2026.</li><li>4 anomalies de configuration relevées en chemin et remontées au responsable.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Problèmes</h2>
                                 <ul class="bullet-list"><li><strong>Chemin réseau non documenté, pas de LLDP</strong> → traçage par les tables MAC</li><li><strong>Aruba remplace une liste « all », D-Link ajoute</strong> → état vérifié avant chaque commande</li><li><strong>Switch injoignable mais fonctionnel</strong> → console série</li><li><strong>Sauvegarde en échec sur les D-Link</strong> → point ouvert, signalé au responsable</li></ul>
-                            </article>
-                        </div>
-                        <aside class="doc-repere" aria-label="Repères">
-                            <div>
-                                <h2>Environnement</h2>
-                                <ul class="bullet-list"><li>Switch de tête et de distribution Aruba (AOS-CX)</li><li>Switchs d'accès D-Link et Aruba</li><li>NetBox (inventaire des adresses), Zabbix (cartes)</li><li>GLPI pour la demande</li></ul>
-                            </div>
-                            <div>
-                                <h2>Compétences mobilisées</h2>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
                                 <ul class="bullet-list"><li>Configuration de switchs (deux constructeurs)</li><li>Méthode en production (vérifier, sauvegarder, retour arrière)</li><li>Documentation réseau (NetBox, Zabbix)</li><li>Traitement d'une demande GLPI</li></ul>
-                            </div>
-                        </aside>
+                            </section>
+                        </div>
                     </div>
                 </div>
 

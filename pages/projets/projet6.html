@@ -22,6 +22,8 @@
     <link rel="stylesheet" href="../../css/visionneuse.css">
     <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
     <script src="../../js/lignes.js" defer></script>
     <script src="../../js/apparition.js" defer></script>
     <script src="../../js/visionneuse.js" defer></script>
@@ -41,37 +43,35 @@
                 <!-- En-tête de la fiche : présentation, puis faits clés -->
                 <div class="fiche-tete">
                     <header class="page-hero">
-                        <p class="kicker">Réalisation scolaire · lab</p>
+                        <p class="kicker">Formation · Terminé</p>
                         <h1 id="project-title">Déploiement d'un mini-SI d'entreprise conteneurisé</h1>
                         <p>Monter et exploiter le SI d'une PME fictive, VEKTOR : annuaire, proxy imposé par GPO, helpdesk, supervision, logs centralisés et sauvegardes testées, sur des machines aux ressources limitées.</p>
                     </header>
-                    <dl class="grid grid--3 grid--ruled project-facts">
-                        <div><dt class="label">Cadre</dt><dd>BTS SIO 2ᵉ année · TD transversal</dd></div>
-                        <div><dt class="label">Périmètre</dt><dd>3 VM, 11 conteneurs</dd></div>
-                        <div><dt class="label">Restauration testée</dt><dd>≈ 2 min</dd></div>
-                    </dl>
+                    <p class="fiche-faits"><span><b>Cadre</b> BTS SIO 2ᵉ année · TD transversal</span><span><b>Périmètre</b> 3 VM, 11 conteneurs</span><span><b>Restauration testée</b> ≈ 2 min</span></p>
                 </div>
 
-                <!-- Technologies utilisées -->
                 <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Windows Server 2025</li><li>AD DS</li><li>AD CS</li><li>GPO</li><li>Squid</li><li>Docker Compose</li><li>GLPI</li><li>LDAPS</li><li>Zabbix</li><li>Grafana / Loki</li><li>MinIO</li><li>restic</li></ul>
 
-                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
-                <div class="doc">
-                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
-                    <section class="doc-captures" aria-label="Captures">
-                        <figure class="figure">
-                            <img src="../../assets/projets/projet6/conteneurs.webp" width="1800" height="527" loading="lazy" decoding="async" alt="Résultat de docker ps sur le serveur Debian : les 11 conteneurs du mini-SI sont démarrés">
-                            <figcaption>Les 11 conteneurs du mini-SI en fonctionnement : MinIO, Promtail, Squid, Grafana, Loki, Zabbix, PostgreSQL, GLPI et MariaDB.</figcaption>
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, la documentation et le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/projets/projet6/conteneurs.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/projets/projet6/conteneurs.webp" width="1800" height="527" decoding="async" alt="Les 11 conteneurs du mini-SI en fonctionnement : MinIO, Promtail, Squid, Grafana, Loki, Zabbix, PostgreSQL, GLPI et MariaDB."></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Les 11 conteneurs du mini-SI en fonctionnement : MinIO, Promtail, Squid, Grafana, Loki, Zabbix, PostgreSQL, GLPI et MariaDB.</span></figcaption>
                         </figure>
-                    </section>
-                    <div class="doc-corps">
-                        <div class="rows" data-reveal="cascade">
-                            <article>
-                                <h2>Contexte &amp; problématique</h2>
-                                <p>VEKTOR veut une identité centralisée, une navigation web contrôlée, un helpdesk, une supervision, des logs centralisés et des sauvegardes testées.</p>
-                                <p>Les ressources sont limitées : tout le socle applicatif tourne en conteneurs Docker sur un seul serveur Linux.</p>
-                            </article>
-                            <article>
+                    </div>
+                    <div class="fiche-texte">
+                        <p class="fiche-doc"><a class="btn btn--cadre" href="../../documents/mini-si-vektor.pdf" target="_blank" rel="noopener">Lire la documentation (PDF, 8 pages) <span class="fleche" aria-hidden="true"></span></a></p>
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>La PME fictive VEKTOR veut une identité centralisée, une navigation web contrôlée, un helpdesk, une supervision, des journaux centralisés et des sauvegardes testées. Les ressources sont limitées.</dd></div>
+                                    <div><dt>Solution</dt><dd>Un contrôleur de domaine Windows, et tout le socle applicatif en conteneurs Docker sur un seul serveur Linux. Chaque brique est vérifiée avant la suivante.</dd></div>
+                                    <div><dt>Environnement</dt><dd>Windows Server 2025 : AD DS, DNS, autorité de certification. Debian 13 : Docker, une stack Compose par service. Squid, GLPI, Zabbix, Grafana et Loki, MinIO.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
                                 <h2>Démarche</h2>
                                 <p>L'ordre de construction suit les dépendances, et chaque brique est vérifiée avant de passer à la suivante.</p>
                                 <ol class="steps">
@@ -81,35 +81,24 @@
                                     <li><strong>Observabilité</strong> : Zabbix 7.0 LTS sur le contrôleur et l'hôte Docker, alerte testée en coupant un agent ; logs système, conteneurs et proxy centralisés dans Grafana / Loki.</li>
                                     <li><strong>Continuité</strong> : sauvegarde nocturne chiffrée vers MinIO avec restic (dumps des bases et fichiers GLPI), rétention 7 jours + 4 semaines, puis vrai test de restauration.</li>
                                 </ol>
-                            </article>
-                            <article class="row--key">
+                            </section>
+                            <section class="onglet">
                                 <h2>Résultat</h2>
-                                <p>La chaîne fonctionne de bout en bout : un salarié ouvre sa session Windows, navigue via le proxy imposé et se connecte au helpdesk avec son compte AD.</p>
-                                <p>Un ticket supprimé volontairement a été restauré en environ 2 minutes (RTO), pour une perte maximale de 24 h de données (RPO). Les mises en situation et le tableau de bord Grafana n'ont pas pu être faits dans le temps imparti.</p>
-                            </article>
-                            <article>
-                                <h2>Difficultés résolues</h2>
+                                <ul class="bullet-list"><li>La chaîne fonctionne de bout en bout : session Windows, proxy imposé, helpdesk avec le compte de l&#x27;annuaire.</li><li>Un ticket supprimé a été restauré en 2 minutes environ.</li><li>Perte maximale : 24 h de données.</li><li>Les mises en situation et le tableau de bord Grafana n&#x27;ont pas pu être faits dans le temps imparti.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Problèmes</h2>
                                 <ul class="bullet-list">
                                     <li><strong>Page GLPI blanche</strong> : partition /var saturée ; données de Docker et de containerd déplacées.</li>
                                     <li><strong>Liaison LDAP refusée</strong> : le contrôleur exige la signature LDAP ; passage en LDAPS plutôt que d'affaiblir l'AD.</li>
                                     <li><strong>Agent Zabbix « indisponible »</strong> : réponses de 5 s causées par la résolution d'un nom inconnu ; liste des serveurs autorisés corrigée.</li>
-                                </ul>
-                            </article>
-                            <article>
-                                <h2>Pistes d'amélioration</h2>
-                                <ul class="bullet-list"><li>Mots de passe sortis des fichiers Compose (secrets Docker, coffre)</li><li>Interfaces web derrière un reverse proxy HTTPS</li><li>Sauvegardes hors du serveur, règle 3-2-1</li></ul>
-                            </article>
-                        </div>
-                        <aside class="doc-repere" aria-label="Repères">
-                            <div>
-                                <h2>Environnement</h2>
-                                <ul class="bullet-list"><li>Windows Server 2025 : AD DS, DNS, autorité de certification</li><li>Debian 13 : hôte Docker, une stack Compose par service</li><li>Client Windows 11 joint au domaine</li><li>Squid, GLPI + MariaDB, Zabbix + PostgreSQL, Grafana / Loki / Promtail, MinIO</li></ul>
-                            </div>
-                            <div>
-                                <h2>Compétences mobilisées</h2>
+                                </ul><h3>Pistes d'amélioration</h3><ul class="bullet-list"><li>Mots de passe sortis des fichiers Compose (secrets Docker, coffre)</li><li>Interfaces web derrière un reverse proxy HTTPS</li><li>Sauvegardes hors du serveur, règle 3-2-1</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
                                 <ul class="bullet-list"><li>Active Directory, DNS et GPO</li><li>Conteneurisation avec Docker Compose</li><li>PKI et LDAPS</li><li>Supervision et centralisation des logs</li><li>Sauvegarde et PRA (RPO / RTO)</li><li>Documentation technique</li></ul>
-                            </div>
-                        </aside>
+                            </section>
+                        </div>
                     </div>
                 </div>
 

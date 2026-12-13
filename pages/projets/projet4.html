@@ -19,12 +19,12 @@
     <link rel="stylesheet" href="../../css/base.css">
     <link rel="stylesheet" href="../../css/composants.css">
     <link rel="stylesheet" href="../../css/layout.css">
-    <link rel="stylesheet" href="../../css/visionneuse.css">
     <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
     <script src="../../js/lignes.js" defer></script>
     <script src="../../js/apparition.js" defer></script>
-    <script src="../../js/visionneuse.js" defer></script>
     <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
     <link rel="stylesheet" href="../../css/v6.css">
     <script src="../../js/v6.js" defer></script>
@@ -39,63 +39,57 @@
 
                 <div class="fiche-tete">
                     <header class="page-hero">
-                        <p class="kicker">Entreprise · En cours</p>
+                        <p class="kicker">Entreprise · Terminé</p>
                         <h1 id="project-title">Accès Citrix sécurisé pour un client, et script d&#x27;installation du kit</h1>
                         <p>Un client grand compte impose un kit de connexion (Citrix, pilotes de badge, certificats). J&#x27;ai remplacé une mise à jour manuelle, longue et risquée, par un script relançable qui corrige seulement les écarts et vérifie l&#x27;état réel du poste.</p>
                     </header>
-                    <dl class="grid grid--3 grid--ruled project-facts">
-                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, oct. – déc. 2026</dd></div>
-                        <div><dt class="label">Script</dt><dd>Version 1.9, 10 versions, ~980 lignes</dd></div>
-                        <div><dt class="label">Mise à jour</dt><dd>4 minutes, code 0 « TOUT EST OK »</dd></div>
-                    </dl>
+                    <p class="fiche-faits"><span><b>Cadre</b> Alternance · Cordon Group, oct. – déc. 2026</span><span><b>Script</b> Version 1.9, 10 versions, ~980 lignes</span><span><b>Mise à jour</b> 4 minutes, code 0 « TOUT EST OK »</span></p>
                 </div>
 
                 <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Citrix Workspace</li><li>PowerShell</li><li>Certificats</li><li>Badge à puce</li><li>MeshCentral</li></ul>
 
-                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
-                <div class="doc">
-                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
-                    <section class="doc-captures" aria-label="Captures">
-                        <div class="shots shots--large">
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/C1/analyse-poste.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C1/analyse-poste.webp" width="767" height="617" loading="lazy" decoding="async" alt="Côté utilisateur : le module d&#x27;analyse du poste demandé par le portail."></a>
-                                    <figcaption>Côté utilisateur : le module d&#x27;analyse du poste demandé par le portail.</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/C1/portail.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C1/portail.webp" width="840" height="307" loading="lazy" decoding="async" alt="Ouverture de session sur le portail du client."></a>
-                                    <figcaption>Ouverture de session sur le portail du client.</figcaption>
-                                </figure>
-                        </div>
-                    </section>
-                    <div class="doc-corps">
-                        <div class="rows" data-reveal="cascade">
-                            <article>
-                                <h2>Contexte &amp; problématique</h2>
-                                <p>Des utilisateurs de Cordon Group travaillent pour un client grand compte, qu'ils joignent par Citrix avec un badge à puce. En octobre 2026, le client publie une nouvelle version de son kit et fixe une échéance au 05/12/2026.</p><p>À la main, la mise à jour est longue et facile à rater : sur le poste de test, deux composants n'étaient pas à la bonne version, et deux versions du module d'analyse côte à côte bloquent l'accès au portail.</p>
-                            </article>
-                            <article>
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, la documentation et le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/preuves-v2/C1/tout-est-ok.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/preuves-v2/C1/tout-est-ok.webp" width="1600" height="734" decoding="async" alt="Fin du journal du script : 23 étapes OK, 6 contrôles finaux OK, « TOUT EST OK », code 0."></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Fin du journal du script : 23 étapes OK, 6 contrôles finaux OK, « TOUT EST OK », code 0.</span></figcaption>
+                        </figure>
+                        <ol class="galerie-vignettes" aria-label="Toutes les images">
+                            <li><a href="../../assets/preuves-v2/C1/tout-est-ok.webp" data-largeur="1600" data-hauteur="734"><img src="../../assets/preuves-v2/C1/tout-est-ok-mini.webp" width="720" height="330" loading="lazy" decoding="async" alt="Fin du journal du script : 23 étapes OK, 6 contrôles finaux OK, « TOUT EST OK », code 0."></a></li>
+                            <li><a href="../../assets/preuves-v2/C1/verif-distance.webp" data-largeur="1600" data-hauteur="642"><img src="../../assets/preuves-v2/C1/verif-distance-mini.webp" width="720" height="289" loading="lazy" decoding="async" alt="Vérification à distance d&#x27;un poste, en lecture seule, par MeshCentral."></a></li>
+                            <li><a href="../../assets/preuves-v2/C1/analyse-poste.webp" data-largeur="767" data-hauteur="617"><img src="../../assets/preuves-v2/C1/analyse-poste-mini.webp" width="720" height="579" loading="lazy" decoding="async" alt="Côté utilisateur : le module d&#x27;analyse du poste demandé par le portail."></a></li>
+                            <li><a href="../../assets/preuves-v2/C1/portail.webp" data-largeur="840" data-hauteur="307"><img src="../../assets/preuves-v2/C1/portail-mini.webp" width="720" height="263" loading="lazy" decoding="async" alt="Ouverture de session sur le portail du client."></a></li>
+                        </ol>
+                    </div>
+                    <div class="fiche-texte">
+                        <p class="fiche-doc"><a class="btn btn--cadre" href="../../documents/kit-acces-citrix.pdf" target="_blank" rel="noopener">Lire la documentation (PDF, 7 pages) <span class="fleche" aria-hidden="true"></span></a></p>
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Des utilisateurs travaillent pour un client grand compte, qu&#x27;ils joignent par Citrix avec un badge à puce. En octobre 2026, le client publie une nouvelle version de son kit de connexion. Tous les postes doivent être à jour pour le 05/12/2026.</dd></div>
+                                    <div><dt>Solution</dt><dd>Un script PowerShell relançable. Il compare le poste à la version attendue, ne corrige que les écarts, puis vérifie l&#x27;état réel. La procédure manuelle reste la référence de secours.</dd></div>
+                                    <div><dt>Environnement</dt><dd>Postes Windows en production. Citrix Workspace, module d&#x27;analyse du poste, 2 pilotes de badge, 10 certificats. MeshCentral pour agir à distance.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
                                 <h2>Démarche</h2>
                                 <ol class="steps"><li>Tester chaque commande à la main sur un poste de test : c'est là que sont apparues des erreurs dans la documentation du fournisseur.</li><li>Écrire le script (versions 1.0 à 1.8 en une journée) : copie locale du kit, contrôles préalables, désinstallation des anciens modules en 3 niveaux, installation, certificats comparés par empreinte, pilotes comparés par version.</li><li>Décider sur l'état réel du poste (6 contrôles), pas sur les codes retour ; ne rien toucher si le poste est déjà à jour.</li><li>Banc de test de 14 scénarios simulés, puis poste pilote, puis postes réels sur place (clé USB) et à distance (MeshCentral).</li><li>Bloc de contrôle à distance en lecture seule (11 contrôles) et instruction de travail (version A).</li></ol>
-                            </article>
-                            <article class="row--key">
+                            </section>
+                            <section class="onglet">
                                 <h2>Résultat</h2>
-                                <p>Mise à jour complète d'un poste en une exécution : 4 minutes, « TOUT EST OK » (24/11/2026). Un poste déjà à jour garde ses sessions ouvertes.</p><p>Deux postes difficiles résolus en corrigeant le script. Le 02/12, un poste signalé non conforme par le client a été vérifié à distance sans le toucher : il était conforme.</p><p>Les scripts sont écrits avec l'aide d'un assistant IA ; le besoin, les tests, les corrections et les décisions sont les miens.</p>
-                            </article>
-                            <article class="row--pairs">
-                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li>Un poste est mis à jour en une exécution de 4 minutes.</li><li>Un poste déjà à jour garde ses sessions ouvertes.</li><li>Deux postes difficiles ont été résolus en corrigeant le script.</li><li>Les scripts sont écrits avec l&#x27;aide d&#x27;un assistant IA ; le besoin, les tests et les décisions sont les miens.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Problèmes</h2>
                                 <ul class="bullet-list"><li><strong>Commandes de la documentation fournisseur en erreur</strong> → corrigées dans le script et signalées dans l'instruction</li><li><strong>Ancien module toujours présent après une désinstallation « réussie »</strong> → recherche sur tous les utilisateurs du poste et nettoyage en 3 niveaux</li><li><strong>Nouveau module emporté par la désinstallation de l'ancien</strong> → réinstallation puis second passage de nettoyage</li><li><strong>Bloc de contrôle cassé dans MeshCentral</strong> → une instruction par ligne</li></ul>
-                            </article>
-                        </div>
-                        <aside class="doc-repere" aria-label="Repères">
-                            <div>
-                                <h2>Environnement</h2>
-                                <ul class="bullet-list"><li>Postes Windows en production</li><li>Citrix Workspace, module d'analyse du poste, 2 pilotes de badge, 10 certificats</li><li>MeshCentral pour l'intervention à distance</li><li>Windows PowerShell 5.1</li></ul>
-                            </div>
-                            <div>
-                                <h2>Compétences mobilisées</h2>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
                                 <ul class="bullet-list"><li>Automatisation en PowerShell</li><li>Gestion des certificats et des pilotes</li><li>Diagnostic sur postes en production</li><li>Mode projet avec échéance client</li><li>Documentation</li></ul>
-                            </div>
-                        </aside>
+                            </section>
+                        </div>
                     </div>
                 </div>
 

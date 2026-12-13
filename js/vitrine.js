@@ -10,10 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const cartes = [...piste.children];
         const titre = piste.closest('.work-group').querySelector('.group-head');
         titre.insertAdjacentHTML('beforeend', `
-            <div class="vitrine-nav">
+            <div class="vitrine-nav nav-fleches">
+                <button type="button" aria-label="Réalisations précédentes"><span class="fleche fleche--gauche" aria-hidden="true"></span></button>
                 <output aria-live="polite"></output>
-                <button class="rond" type="button" aria-label="Réalisations précédentes"><span class="fleche fleche--gauche" aria-hidden="true"></span></button>
-                <button class="rond" type="button" aria-label="Réalisations suivantes"><span class="fleche" aria-hidden="true"></span></button>
+                <button type="button" aria-label="Réalisations suivantes"><span class="fleche" aria-hidden="true"></span></button>
             </div>`);
         const nav = titre.lastElementChild;
         const compteur = nav.querySelector('output');

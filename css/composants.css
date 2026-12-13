@@ -6,7 +6,7 @@
  *  3. Grilles : .grid (+ --2/3/4, --ruled), .span-full, .split
  *  4. Texte : .prose, .bullet-list, .steps, .rows, .chips, .tag-list, .note, .takeaway
  *  5. Images : .figure, .shots, .shot, details.more
- *  6. Bouton rond : .rond
+ *  6. Flèches discrètes : .rond (bouton seul), .nav-fleches (précédent, compteur, suivant)
  *  7. Apparition au défilement ([data-reveal], js/apparition.js)
  *
  * Pas de carte générique : la hiérarchie vient de la typographie, de l'air et de filets de 1 px.
@@ -437,20 +437,56 @@ a:is(:hover, :focus-visible) .fleche--gauche {
     display: grid;
     place-items: center;
     flex: none;
-    width: 2.5rem;
-    height: 2.5rem;
-    border: 1px solid var(--filet-fort);
-    border-radius: var(--rayon-rond);
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    border-radius: var(--rayon);
     font-size: var(--fs-md);
-    color: var(--texte-fort);
-    background: var(--verre);
-    backdrop-filter: var(--flou);
+    color: var(--texte-discret);
+    background: none;
     cursor: pointer;
-    transition: border-color var(--vite) var(--courbe), color var(--vite) var(--courbe), opacity var(--vite) var(--courbe);
+    transition: color var(--vite) var(--courbe), opacity var(--vite) var(--courbe);
+}
+
+/* Navigation discrète : précédent, compteur, suivant. Deux chevrons fins et un compteur en chasse fixe,
+   sans cadre ni fond ; ils ne prennent l'accent qu'au survol. (Galerie des fiches, vitrines.) */
+.nav-fleches {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    gap: var(--e1);
+}
+
+.nav-fleches button {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: none;
+    font-size: var(--fs-md);
+    color: var(--texte-discret);
+    background: none;
+    cursor: pointer;
+    transition: color var(--vite) var(--courbe), opacity var(--vite) var(--courbe);
+}
+
+.nav-fleches button:hover:not(:disabled) {
+    color: var(--accent);
+}
+
+.nav-fleches button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.nav-fleches output {
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    white-space: nowrap;
+    color: var(--texte-discret);
 }
 
 .rond:hover:not(:disabled) {
-    border-color: var(--accent);
     color: var(--accent);
 }
 

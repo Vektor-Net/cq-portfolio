@@ -19,12 +19,12 @@
     <link rel="stylesheet" href="../../css/base.css">
     <link rel="stylesheet" href="../../css/composants.css">
     <link rel="stylesheet" href="../../css/layout.css">
-    <link rel="stylesheet" href="../../css/visionneuse.css">
     <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
     <script src="../../js/lignes.js" defer></script>
     <script src="../../js/apparition.js" defer></script>
-    <script src="../../js/visionneuse.js" defer></script>
     <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
     <link rel="stylesheet" href="../../css/v6.css">
     <script src="../../js/v6.js" defer></script>
@@ -41,52 +41,55 @@
                 <!-- En-tête de la fiche : présentation, puis faits clés (ligne C3 du tableau E5) -->
                 <div class="fiche-tete">
                     <header class="page-hero">
-                        <p class="kicker">Entreprise · rapport remis</p>
+                        <p class="kicker">Entreprise · Terminé</p>
                         <h1 id="project-title">Diagnostic de lenteurs de téléchargement sur une ligne de production</h1>
                         <p>Les téléchargements d'un fabricant étaient très lents dans deux ateliers. Mes tests ont montré que le DNS envoyait vers un serveur lent, et non la connexion ou le pare-feu. J'ai proposé une redirection DNS ciblée, sans rien changer sur les appareils.</p>
                     </header>
-                    <dl class="grid grid--3 grid--ruled project-facts">
-                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, 03/11/2026</dd></div>
-                        <div><dt class="label">Cause</dt><dd>Le DNS choisit un serveur lent</dd></div>
-                        <div><dt class="label">État</dt><dd>Rapport remis, solution proposée</dd></div>
-                    </dl>
+                    <p class="fiche-faits"><span><b>Cadre</b> Alternance · Cordon Group, 03/11/2026</span><span><b>Cause</b> Le DNS choisit un serveur lent</span><span><b>État</b> Rapport remis, solution proposée</span></p>
                 </div>
 
-                <!-- Technologies utilisées -->
                 <ul class="chips project-tags" aria-label="Technologies utilisées"><li>DNS</li><li>CDN</li><li>Pare-feu</li><li>Redirecteur conditionnel</li><li>Diagnostic</li></ul>
 
-                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
-                <div class="doc">
-                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
-                    <div class="doc-corps">
-                        <div class="rows" data-reveal="cascade">
-                            <article>
-                                <h2>Contexte &amp; problématique</h2>
-                                <p>Dans deux ateliers, les appareils téléchargeaient très lentement les fichiers du fabricant (mises à jour, logiciels) : des heures pour un seul fichier.</p>
-                            </article>
-                            <article>
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, la documentation et le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/preuves-v2/C3/symptomes.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/preuves-v2/C3/symptomes.webp" width="906" height="766" decoding="async" alt="Symptômes et contexte des deux ateliers, dans le ticket."></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Symptômes et contexte des deux ateliers, dans le ticket.</span></figcaption>
+                        </figure>
+                        <ol class="galerie-vignettes" aria-label="Toutes les images">
+                            <li><a href="../../assets/preuves-v2/C3/symptomes.webp" data-largeur="906" data-hauteur="766"><img src="../../assets/preuves-v2/C3/symptomes-mini.webp" width="720" height="609" loading="lazy" decoding="async" alt="Symptômes et contexte des deux ateliers, dans le ticket."></a></li>
+                            <li><a href="../../assets/preuves-v2/C3/diagnostic.webp" data-largeur="861" data-hauteur="646"><img src="../../assets/preuves-v2/C3/diagnostic-mini.webp" width="720" height="540" loading="lazy" decoding="async" alt="Mesures par sortie Internet (100 ko/s contre 50 à 80 Mo/s), cause et règle de pare-feu."></a></li>
+                        </ol>
+                    </div>
+                    <div class="fiche-texte">
+                        <p class="fiche-doc"><a class="btn btn--cadre" href="../../documents/lenteurs-telechargement.pdf" target="_blank" rel="noopener">Lire la documentation (PDF, 4 pages) <span class="fleche" aria-hidden="true"></span></a></p>
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Dans deux ateliers, les appareils téléchargeaient très lentement les fichiers du fabricant : des heures pour un seul fichier. On m&#x27;a demandé de trouver la cause.</dd></div>
+                                    <div><dt>Solution</dt><dd>Un test comparé sur le même poste, puis un rapport. La cause est le serveur choisi par le DNS. Je propose un redirecteur conditionnel DNS, limité aux domaines du fabricant.</dd></div>
+                                    <div><dt>Environnement</dt><dd>Serveur DNS Windows interne, qui transmet à celui de l&#x27;opérateur. Pare-feu en sortie d&#x27;Internet. Fichiers distribués par un CDN.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
                                 <h2>Démarche</h2>
                                 <ol class="steps"><li><strong>Hypothèse</strong> : un CDN choisit le serveur selon la réponse du DNS ; c'est peut-être le serveur, pas la ligne.</li><li><strong>Test comparé</strong> : même fichier de 10,8 Go, même poste, même connexion. Serveur proposé par notre DNS : environ 22 h. Autre serveur, via un autre DNS : environ 4 minutes.</li><li><strong>Pare-feu</strong> : il ne déchiffre pas ce trafic (même certificat reçu dans les deux cas), il n'est donc pas en cause.</li><li><strong>Solution</strong> : un redirecteur conditionnel DNS pour les seuls domaines du fabricant, vers un DNS public. Transparent pour les utilisateurs, annulable en une commande.</li><li><strong>Précautions</strong> écrites dans le rapport : validation du responsable, sauvegarde de la configuration DNS, fenêtre d'intervention, test et retour arrière prêts.</li></ol>
-                            </article>
-                            <article class="row--key">
+                            </section>
+                            <section class="onglet">
                                 <h2>Résultat</h2>
-                                <p>Cause trouvée en une journée : ni la connexion ni le pare-feu, mais le serveur choisi par le DNS. Le rapport propose une correction ciblée ; elle n'est pas encore appliquée.</p>
-                            </article>
-                            <article class="row--pairs">
-                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li>Cause trouvée en une journée.</li><li>Ni la connexion ni le pare-feu ne sont en cause.</li><li>Même fichier de 10,8 Go : environ 22 h par le serveur proposé, 4 minutes par un autre.</li><li>Le rapport propose une correction ciblée, à valider par le responsable.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Problèmes</h2>
                                 <ul class="bullet-list"><li><strong>Soupçon sur la ligne Internet et le pare-feu</strong> → test comparé sur le même poste, qui les met hors de cause</li><li><strong>Changer de DNS pour tout le réseau serait risqué</strong> → redirection limitée aux domaines du fabricant</li></ul>
-                            </article>
-                        </div>
-                        <aside class="doc-repere" aria-label="Repères">
-                            <div>
-                                <h2>Environnement</h2>
-                                <ul class="bullet-list"><li>Serveur DNS Windows interne, qui transmet à celui de l'opérateur</li><li>Pare-feu en sortie d'Internet</li><li>Fichiers distribués par un CDN (des copies sur des serveurs dans le monde)</li></ul>
-                            </div>
-                            <div>
-                                <h2>Compétences mobilisées</h2>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
                                 <ul class="bullet-list"><li>Gérer le patrimoine informatique</li><li>Répondre aux incidents et aux demandes</li></ul>
-                            </div>
-                        </aside>
+                            </section>
+                        </div>
                     </div>
                 </div>
 

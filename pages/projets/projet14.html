@@ -19,12 +19,12 @@
     <link rel="stylesheet" href="../../css/base.css">
     <link rel="stylesheet" href="../../css/composants.css">
     <link rel="stylesheet" href="../../css/layout.css">
-    <link rel="stylesheet" href="../../css/visionneuse.css">
     <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
     <script src="../../js/lignes.js" defer></script>
     <script src="../../js/apparition.js" defer></script>
-    <script src="../../js/visionneuse.js" defer></script>
     <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
     <link rel="stylesheet" href="../../css/v6.css">
     <script src="../../js/v6.js" defer></script>
@@ -41,56 +41,46 @@
                 <!-- En-tête de la fiche : présentation, puis faits clés (ligne A7 du tableau E5) -->
                 <div class="fiche-tete">
                     <header class="page-hero">
-                        <p class="kicker">Projet personnel · en cours</p>
+                        <p class="kicker">Projet personnel · En cours</p>
                         <h1 id="project-title">Oghma : un outil de gestion de projets, construit en vibecoding</h1>
                         <p>Un espace de travail local qui remplace Notion : projets, cours et notes en fichiers Markdown, avec Claude Code intégré. Le code est écrit par une IA ; le besoin, les choix, les tests et la validation sont les miens.</p>
                     </header>
-                    <dl class="grid grid--3 grid--ruled project-facts">
-                        <div><dt class="label">Cadre</dt><dd>Projet personnel</dd></div>
-                        <div><dt class="label">Méthode</dt><dd>Vibecoding avec Claude Code</dd></div>
-                        <div><dt class="label">État</dt><dd>Prototype d'interface</dd></div>
-                    </dl>
+                    <p class="fiche-faits"><span><b>Cadre</b> Projet personnel</span><span><b>Méthode</b> Vibecoding avec Claude Code</span><span><b>État</b> Prototype d'interface</span></p>
                 </div>
 
-                <!-- Technologies utilisées -->
                 <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Markdown</li><li>Rust</li><li>Tauri</li><li>Gestion de projet</li><li>IA</li></ul>
 
-                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
-                <div class="doc">
-                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
-                    <section class="doc-captures" aria-label="Captures">
-                        <div class="shots shots--large">
-                                <figure class="shot">
-                                    <a href="../../assets/projets/perso/oghma.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/projets/perso/oghma.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Prototype de l&#x27;interface d&#x27;Oghma"></a>
-                                    <figcaption>Prototype de l&#x27;interface d&#x27;Oghma</figcaption>
-                                </figure>
-                        </div>
-                    </section>
-                    <div class="doc-corps">
-                        <div class="rows" data-reveal="cascade">
-                            <article>
-                                <h2>Contexte &amp; problématique</h2>
-                                <p>Mes projets étaient éparpillés entre des dossiers, Notion et des dépôts : impossible de savoir où était quoi, combien de temps j'y avais passé, ni pourquoi une décision avait été prise.</p><p>Oghma rassemble tout dans des fichiers Markdown sur le disque, qui font foi.</p>
-                            </article>
-                            <article>
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, la documentation et le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/projets/perso/oghma.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/projets/perso/oghma.webp" width="1200" height="750" decoding="async" alt="Prototype de l&#x27;interface d&#x27;Oghma"></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Prototype de l&#x27;interface d&#x27;Oghma</span></figcaption>
+                        </figure>
+                    </div>
+                    <div class="fiche-texte">
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Mes projets étaient éparpillés entre des dossiers, Notion et des dépôts. Impossible de savoir où était quoi, ni pourquoi une décision avait été prise.</dd></div>
+                                    <div><dt>Solution</dt><dd>Oghma : un espace de travail local. Projets, cours et notes sont des fichiers Markdown sur le disque. Le code est écrit par une IA ; le besoin, les choix, les tests et la validation sont les miens.</dd></div>
+                                    <div><dt>Environnement</dt><dd>Fichiers Markdown locaux. Claude Code dans un terminal intégré. Application prévue en Rust et Tauri, prototype en HTML.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
                                 <h2>Démarche</h2>
                                 <ol class="steps"><li><strong>Cahier des charges</strong> versionné, avec l'historique des versions (v2.20 au 31/10/2026).</li><li><strong>Registre des décisions</strong> : 62 décisions, chacune adoptée, à venir ou rejetée, avec sa raison.</li><li><strong>Journal</strong> de chaque séance : ce qui est fait, vérifié ou non vérifié.</li><li><strong>Ordre de construction</strong> : chaque étape utilisable seule, du noyau jusqu'à l'application.</li><li><strong>Charte graphique</strong> et logo, puis un prototype d'interface testé automatiquement.</li></ol>
-                            </article>
-                            <article class="row--key">
+                            </section>
+                            <section class="onglet">
                                 <h2>Résultat</h2>
-                                <p>Le prototype passe jusqu'à 185 contrôles automatiques, sans erreur JavaScript. L'application elle-même n'est pas encore construite.</p><p>Règles de sécurité posées dès le départ : aucune suppression réelle (corbeille de 90 jours), écritures atomiques, et tout contenu importé traité comme une donnée, jamais comme une instruction.</p>
-                            </article>
-                        </div>
-                        <aside class="doc-repere" aria-label="Repères">
-                            <div>
-                                <h2>Environnement</h2>
-                                <ul class="bullet-list"><li>Fichiers Markdown locaux (aucune donnée dans le nuage)</li><li>Claude Code dans un terminal intégré</li><li>Application prévue en Rust et Tauri</li><li>Prototype d'interface en HTML</li></ul>
-                            </div>
-                            <div>
-                                <h2>Compétences mobilisées</h2>
+                                <ul class="bullet-list"><li>Le prototype passe jusqu&#x27;à 185 contrôles automatiques.</li><li>L&#x27;application elle-même n&#x27;est pas encore construite.</li><li>Règles de sécurité posées dès le départ : corbeille de 90 jours, écritures atomiques.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
                                 <ul class="bullet-list"><li>Travailler en mode projet</li><li>Organiser son développement professionnel</li></ul>
-                            </div>
-                        </aside>
+                            </section>
+                        </div>
                     </div>
                 </div>
 

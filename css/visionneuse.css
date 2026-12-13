@@ -49,6 +49,8 @@
 
 .visionneuse .rond {
     position: fixed;
+    color: var(--texte-fort);
+    background: var(--verre);           /* posés sur l'image : un fond pour rester lisibles */
 }
 
 .visionneuse-fermer { top: var(--e5); right: var(--e5); }

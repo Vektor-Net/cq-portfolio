@@ -55,30 +55,13 @@
     scroll-snap-align: start;
 }
 
-/* Flèches et compteur, à droite du titre du groupe */
+/* Flèches et compteur, à droite du titre du groupe : discrets (.nav-fleches, composants.css) */
 .vitrine-nav {
-    display: flex;
-    align-items: center;
-    gap: var(--e2);
     margin-left: auto;
-}
-
-.vitrine-nav output {
-    margin-right: var(--e2);
-    font-family: var(--police-mono);
-    font-size: var(--fs-xs);
-    white-space: nowrap;
-    color: var(--texte-discret);
 }
 
 .vitrine-nav[hidden] {
     display: none;
-}
-
-/* Sur le fond uni de la page, le verre flouté des boutons ne se voit pas : on s'en passe */
-.vitrine-nav .rond {
-    background: none;
-    backdrop-filter: none;
 }
 
 /* ---------- 3. Carte ---------- */

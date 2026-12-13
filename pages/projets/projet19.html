@@ -19,12 +19,12 @@
     <link rel="stylesheet" href="../../css/base.css">
     <link rel="stylesheet" href="../../css/composants.css">
     <link rel="stylesheet" href="../../css/layout.css">
-    <link rel="stylesheet" href="../../css/visionneuse.css">
     <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
     <script src="../../js/lignes.js" defer></script>
     <script src="../../js/apparition.js" defer></script>
-    <script src="../../js/visionneuse.js" defer></script>
     <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
     <link rel="stylesheet" href="../../css/v6.css">
     <script src="../../js/v6.js" defer></script>
@@ -41,48 +41,51 @@
                 <!-- En-tête de la fiche : présentation, puis faits clés (ligne C4 du tableau E5) -->
                 <div class="fiche-tete">
                     <header class="page-hero">
-                        <p class="kicker">Entreprise · en continu</p>
+                        <p class="kicker">Entreprise · En continu</p>
                         <h1 id="project-title">Supervision, cartographie Zabbix et inventaire NetBox</h1>
                         <p>Tenir l'inventaire des adresses IP dans NetBox et suivre le réseau dans Zabbix. Pendant un changement réseau, la coupure du switch principal d'un bâtiment a été vue en direct et corrigée en moins de 5 minutes.</p>
                     </header>
-                    <dl class="grid grid--3 grid--ruled project-facts">
-                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, 2025 – 2027</dd></div>
-                        <div><dt class="label">Supervision</dt><dd>375 hôtes dans Zabbix</dd></div>
-                        <div><dt class="label">Incident</dt><dd>Corrigé en moins de 5 min</dd></div>
-                    </dl>
+                    <p class="fiche-faits"><span><b>Cadre</b> Alternance · Cordon Group, 2025 – 2027</span><span><b>Supervision</b> 375 hôtes dans Zabbix</span><span><b>Incident</b> Corrigé en moins de 5 min</span></p>
                 </div>
 
-                <!-- Technologies utilisées -->
                 <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Zabbix</li><li>NetBox</li><li>SNMP</li><li>VLAN</li><li>Cartographie</li></ul>
 
-                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
-                <div class="doc">
-                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
-                    <div class="doc-corps">
-                        <div class="rows" data-reveal="cascade">
-                            <article>
-                                <h2>Contexte &amp; problématique</h2>
-                                <p>Avant d'attribuer une adresse ou d'ajouter un équipement, il faut savoir ce qui est libre ; et il faut voir une panne avant que les utilisateurs appellent.</p>
-                            </article>
-                            <article>
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, la documentation et le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/preuves-v2/C4/zabbix-global.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/preuves-v2/C4/zabbix-global.webp" width="1600" height="831" decoding="async" alt="Zabbix : vue globale, 375 hôtes et problèmes en cours."></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Zabbix : vue globale, 375 hôtes et problèmes en cours.</span></figcaption>
+                        </figure>
+                        <ol class="galerie-vignettes" aria-label="Toutes les images">
+                            <li><a href="../../assets/preuves-v2/C4/zabbix-global.webp" data-largeur="1600" data-hauteur="831"><img src="../../assets/preuves-v2/C4/zabbix-global-mini.webp" width="720" height="374" loading="lazy" decoding="async" alt="Zabbix : vue globale, 375 hôtes et problèmes en cours."></a></li>
+                            <li><a href="../../assets/preuves-v2/C4/zabbix-carte.webp" data-largeur="1600" data-hauteur="882"><img src="../../assets/preuves-v2/C4/zabbix-carte-mini.webp" width="720" height="397" loading="lazy" decoding="async" alt="Carte Zabbix de l&#x27;interconnexion du site."></a></li>
+                            <li><a href="../../assets/preuves-v2/C4/netbox-vlan.webp" data-largeur="1600" data-hauteur="831"><img src="../../assets/preuves-v2/C4/netbox-vlan-mini.webp" width="720" height="374" loading="lazy" decoding="async" alt="NetBox : la liste des VLAN et leur rôle."></a></li>
+                        </ol>
+                    </div>
+                    <div class="fiche-texte">
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Avant d&#x27;attribuer une adresse ou d&#x27;ajouter un équipement, il faut savoir ce qui est libre. Et il faut voir une panne avant que les utilisateurs appellent.</dd></div>
+                                    <div><dt>Solution</dt><dd>NetBox tient l&#x27;inventaire des adresses et des VLAN. Zabbix surveille le réseau : alertes, et cartes où chaque équipement prend la couleur de son état.</dd></div>
+                                    <div><dt>Environnement</dt><dd>NetBox : sous-réseaux, VLAN, adresses IP, équipements. Zabbix : supervision par agent, SNMP ou ping.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
                                 <h2>Démarche</h2>
                                 <ol class="steps"><li><strong>NetBox</strong> : vérifier qu'une adresse est libre avant de l'attribuer, puis la déclarer.</li><li><strong>Cartes Zabbix</strong> : dessiner les équipements et leurs liens ; chacun prend la couleur de son état.</li><li><strong>Alertes</strong> : surveiller les problèmes en cours et ouvrir le ticket correspondant.</li><li><strong>Incident</strong> : une mauvaise commande pendant l'ajout d'un VLAN coupe le switch principal d'un bâtiment ; l'alerte Zabbix le montre aussitôt, la dernière modification est annulée.</li></ol>
-                            </article>
-                            <article class="row--key">
+                            </section>
+                            <section class="onglet">
                                 <h2>Résultat</h2>
-                                <p>Une coupure vue en direct et corrigée en moins de 5 minutes. Les nouveaux réseaux, comme le VLAN des imprimantes, sont déclarés dans NetBox avant d'être utilisés.</p>
-                            </article>
-                        </div>
-                        <aside class="doc-repere" aria-label="Repères">
-                            <div>
-                                <h2>Environnement</h2>
-                                <ul class="bullet-list"><li>NetBox : sous-réseaux, VLAN, adresses IP et équipements</li><li>Zabbix : supervision par agent, SNMP ou ping, alertes et cartes</li></ul>
-                            </div>
-                            <div>
-                                <h2>Compétences mobilisées</h2>
+                                <ul class="bullet-list"><li>La coupure du switch principal d&#x27;un bâtiment a été vue en direct et corrigée en moins de 5 minutes.</li><li>Les nouveaux réseaux sont déclarés dans NetBox avant d&#x27;être utilisés.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
                                 <ul class="bullet-list"><li>Gérer le patrimoine informatique</li><li>Répondre aux incidents et aux demandes</li></ul>
-                            </div>
-                        </aside>
+                            </section>
+                        </div>
                     </div>
                 </div>
 

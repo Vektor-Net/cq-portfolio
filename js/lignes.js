@@ -26,7 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
         + ':is(.company-block, .veille-block) + :is(.company-block, .veille-block), .e5-details, '
         + '.work-group, .briques';
     // Sous-barres : les filets à la couleur d'une catégorie (titre d'un groupe, catégorie du tableau).
-    // Elles se remplissent comme les dérivations, dans leur couleur, sans être reliées au câble
+    // Elles se remplissent comme les dérivations, dans leur couleur ; celles qui partent du bord de la
+    // colonne sont branchées sur le câble
     const SOUS_BARRES = '.group-head, .e5-cat th';
     const PORTEE = 180;               // distance de lecture sur laquelle un filet se remplit
     // Zones de couleur : le câble, ses coudes et ses nœuds prennent la couleur de la catégorie qu'ils
@@ -144,7 +145,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 for (const el of sousBarres) {
                     const b = el.getBoundingClientRect();
                     const y = Math.round(b.top - cadre.top) + 0.75;
-                    filet(el, y, `M${Math.round(b.left - cadre.left)} ${y} H${Math.round(b.right - cadre.left)}`);
+                    const gauche = Math.round(b.left - cadre.left), droite = Math.round(b.right - cadre.left);
+                    // Une barre qui part du bord de la colonne est branchée sur le câble par un coude,
+                    // comme une dérivation ; les autres restent à part
+                    const branchee = Math.abs(gauche - (x + ECART)) <= 2;
+                    filet(el, branchee ? y - RAYON : y, branchee
+                        ? `M${x} ${y - RAYON} q0 ${RAYON} ${RAYON} ${RAYON} H${droite}` : `M${gauche} ${y} H${droite}`);
                 }
                 // Cadres reliés ([data-cable], le portrait de l'accueil) : une descente part de la dérivation
                 // de leur partie, à l'aplomb du cadre ; arrivé en haut, le courant fait le tour du cadre par

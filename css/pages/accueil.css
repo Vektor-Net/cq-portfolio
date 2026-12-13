@@ -301,8 +301,7 @@
     }
 
     .carte {
-        order: -1;                      /* au téléphone : la carte d'abord */
-        max-width: 17rem;
+        display: none;                  /* pas de portrait sur petit écran : le texte suffit */
     }
 }
 
@@ -313,10 +312,17 @@
 }
 
 /* ---------- 4. Parcours ---------- */
-/* Une ligne horizontale par frise, un nœud au début de chaque étape. La ligne s'allume du départ
-   jusqu'à l'étape en cours (--etapes tronçons) en se traçant ; le reste est en pointillés. */
-.parcours + .parcours {
-    margin-top: var(--e7);
+/* Deux frises verticales côte à côte (expériences, formations) : une ligne à gauche, un nœud par étape.
+   Nœud plein : étape faite ou en cours ; nœud vide (.a-venir) : étape à venir. Une colonne au téléphone. */
+#parcours > .container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e6) var(--e8);
+    align-items: start;
+}
+
+#parcours > .container > h2 {
+    grid-column: 1 / -1;
 }
 
 .parcours h3 {
@@ -330,48 +336,31 @@
 }
 
 .parcours ol {
-    --ecart: var(--e6);
     --noeud: 11px;
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--ecart);
-}
-
-.parcours ol::before,
-.parcours ol::after {
-    content: '';
-    position: absolute;
-    top: calc(var(--noeud) / 2);
-    left: 0;
-    height: 1px;
+    gap: var(--e5);
 }
 
 .parcours ol::before {
-    width: calc((100% + var(--ecart)) / 3 * 2);
-    background: repeating-linear-gradient(to right, var(--filet-fort) 0 4px, transparent 4px 9px);
-}
-
-.parcours ol::after {
-    width: calc((100% + var(--ecart)) / 3 * var(--etapes));
-    background: var(--accent);
-    transform-origin: left;
-    transition: scale 1.6s var(--courbe) 0.2s;
-}
-
-.js-apparition .parcours:not(.est-visible) ol::after {
-    scale: 0 1;
+    content: '';
+    position: absolute;
+    top: var(--noeud);
+    bottom: 0;
+    left: calc(var(--noeud) / 2);
+    width: 1px;
+    background: var(--filet-fort);
 }
 
 .parcours li {
     position: relative;
-    padding-top: calc(var(--noeud) + var(--e4));
+    padding-left: calc(var(--noeud) + var(--e4));
 }
 
 .parcours li::before {
     content: '';
     position: absolute;
-    top: 0;
+    top: 0.35em;
     left: 0;
     z-index: 1;
     width: var(--noeud);
@@ -409,31 +398,8 @@
     color: var(--texte-discret);
 }
 
-/* Téléphone : la frise passe à la verticale, la ligne à gauche */
 @media (max-width: 760px) {
-    .parcours ol {
+    #parcours > .container {
         grid-template-columns: minmax(0, 1fr);
-        gap: var(--e5);
-    }
-
-    .parcours ol::before {
-        top: var(--noeud);
-        bottom: 0;
-        left: calc(var(--noeud) / 2);
-        width: 1px;
-        height: auto;
-        background: var(--filet-fort);
-    }
-
-    .parcours ol::after {
-        display: none;
-    }
-
-    .parcours li {
-        padding: 0 0 0 calc(var(--noeud) + var(--e4));
-    }
-
-    .parcours li::before {
-        top: 0.35em;
     }
 }

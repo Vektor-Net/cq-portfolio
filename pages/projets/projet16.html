@@ -19,12 +19,12 @@
     <link rel="stylesheet" href="../../css/base.css">
     <link rel="stylesheet" href="../../css/composants.css">
     <link rel="stylesheet" href="../../css/layout.css">
-    <link rel="stylesheet" href="../../css/visionneuse.css">
     <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
     <script src="../../js/lignes.js" defer></script>
     <script src="../../js/apparition.js" defer></script>
-    <script src="../../js/visionneuse.js" defer></script>
     <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
     <link rel="stylesheet" href="../../css/v6.css">
     <script src="../../js/v6.js" defer></script>
@@ -41,64 +41,58 @@
                 <!-- En-tête de la fiche : présentation, puis faits clés (ligne B6 du tableau E5) -->
                 <div class="fiche-tete">
                     <header class="page-hero">
-                        <p class="kicker">Entreprise · en continu</p>
+                        <p class="kicker">Entreprise · En continu</p>
                         <h1 id="project-title">Matériel réseau : switchs, imprimantes et Wi-Fi</h1>
                         <p>Configurer et dépanner le matériel du site : brassage et switchs, imprimantes partagées et imprimantes d'étiquettes, Wi-Fi et adresses IP.</p>
                     </header>
-                    <dl class="grid grid--3 grid--ruled project-facts">
-                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, 2025 – 2027</dd></div>
-                        <div><dt class="label">Switchs</dt><dd>Aruba, D-Link, Huawei</dd></div>
-                        <div><dt class="label">Impression</dt><dd>Serveur CUPS et imprimantes réseau</dd></div>
-                    </dl>
+                    <p class="fiche-faits"><span><b>Cadre</b> Alternance · Cordon Group, 2025 – 2027</span><span><b>Switchs</b> Aruba, D-Link, Huawei</span><span><b>Impression</b> Serveur CUPS et imprimantes réseau</span></p>
                 </div>
 
-                <!-- Technologies utilisées -->
                 <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Switchs</li><li>Brassage</li><li>CUPS</li><li>Zebra</li><li>Wi-Fi</li><li>DHCP</li></ul>
 
-                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
-                <div class="doc">
-                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
-                    <section class="doc-captures" aria-label="Captures">
-                        <div class="shots shots--large">
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/B6/brassage.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B6/brassage.webp" width="928" height="806" loading="lazy" decoding="async" alt="Brassage d&#x27;une vingtaine de prises sur un nouvel îlot, puis PC remis en route (barrette de RAM)."></a>
-                                    <figcaption>Brassage d&#x27;une vingtaine de prises sur un nouvel îlot, puis PC remis en route (barrette de RAM).</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/B6/zebra.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B6/zebra.webp" width="859" height="690" loading="lazy" decoding="async" alt="Imprimante d&#x27;étiquettes Zebra : services réseau coupés en configuration USB."></a>
-                                    <figcaption>Imprimante d&#x27;étiquettes Zebra : services réseau coupés en configuration USB.</figcaption>
-                                </figure>
-                        </div>
-                    </section>
-                    <div class="doc-corps">
-                        <div class="rows" data-reveal="cascade">
-                            <article>
-                                <h2>Contexte &amp; problématique</h2>
-                                <p>Le site compte plusieurs bâtiments, des postes de production et de nombreuses imprimantes, dont des imprimantes d'étiquettes. Une partie de mon quotidien est d'installer, de configurer et de dépanner ce matériel.</p>
-                            </article>
-                            <article>
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, la documentation et le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/preuves-v2/B6/brassage.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/preuves-v2/B6/brassage.webp" width="928" height="806" decoding="async" alt="Brassage d&#x27;une vingtaine de prises sur un nouvel îlot, puis PC remis en route (barrette de RAM)."></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Brassage d&#x27;une vingtaine de prises sur un nouvel îlot, puis PC remis en route (barrette de RAM).</span></figcaption>
+                        </figure>
+                        <ol class="galerie-vignettes" aria-label="Toutes les images">
+                            <li><a href="../../assets/preuves-v2/B6/brassage.webp" data-largeur="928" data-hauteur="806"><img src="../../assets/preuves-v2/B6/brassage-mini.webp" width="720" height="625" loading="lazy" decoding="async" alt="Brassage d&#x27;une vingtaine de prises sur un nouvel îlot, puis PC remis en route (barrette de RAM)."></a></li>
+                            <li><a href="../../assets/preuves-v2/B6/cups.webp" data-largeur="1600" data-hauteur="835"><img src="../../assets/preuves-v2/B6/cups-mini.webp" width="720" height="376" loading="lazy" decoding="async" alt="Serveur d&#x27;impression CUPS : files des imprimantes d&#x27;étiquettes."></a></li>
+                            <li><a href="../../assets/preuves-v2/B6/zebra.webp" data-largeur="859" data-hauteur="690"><img src="../../assets/preuves-v2/B6/zebra-mini.webp" width="720" height="578" loading="lazy" decoding="async" alt="Imprimante d&#x27;étiquettes Zebra : services réseau coupés en configuration USB."></a></li>
+                            <li><a href="../../assets/preuves-v2/B6/wifi.webp" data-largeur="1600" data-hauteur="877"><img src="../../assets/preuves-v2/B6/wifi-mini.webp" width="720" height="395" loading="lazy" decoding="async" alt="Contrôleur Wi-Fi : réseaux du site et leur sécurité (PSK ou 802.1X)."></a></li>
+                            <li><a href="../../assets/preuves-v2/B6/dhcp.webp" data-largeur="1566" data-hauteur="959"><img src="../../assets/preuves-v2/B6/dhcp-mini.webp" width="720" height="441" loading="lazy" decoding="async" alt="Console DHCP : baux d&#x27;une étendue (réservation, filtre)."></a></li>
+                        </ol>
+                    </div>
+                    <div class="fiche-texte">
+                        <p class="fiche-doc"><a class="btn btn--cadre" href="../../documents/imprimante-zebra.pdf" target="_blank" rel="noopener">Lire la documentation (PDF, 5 pages) <span class="fleche" aria-hidden="true"></span></a></p>
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Le site compte plusieurs bâtiments, des postes de production et de nombreuses imprimantes, dont des imprimantes d&#x27;étiquettes. Ce matériel doit être installé, configuré et dépanné au fil des demandes.</dd></div>
+                                    <div><dt>Solution</dt><dd>J&#x27;interviens sur le brassage, les switchs, les files d&#x27;impression et le Wi-Fi. Pour les imprimantes Zebra, livrées sécurisées depuis août 2025, j&#x27;applique une instruction de travail que j&#x27;ai mise au format qualité.</dd></div>
+                                    <div><dt>Environnement</dt><dd>Switchs Aruba, D-Link et Huawei. Serveur d&#x27;impression CUPS et imprimantes réseau. Imprimantes d&#x27;étiquettes Zebra. Contrôleur Wi-Fi, console DHCP.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
                                 <h2>Démarche</h2>
                                 <ol class="steps"><li><strong>Brassage</strong> d'une vingtaine de prises sur un nouvel îlot, puis remise en route des PC.</li><li><strong>Impression</strong> : files d'attente des imprimantes d'étiquettes sur le serveur CUPS.</li><li><strong>Imprimantes Zebra</strong> : depuis août 2025, elles sont livrées sécurisées par défaut (directive européenne RED). Instruction de travail mise au format qualité, puis appliquée en dépannage : mot de passe du mode protégé, services réseau coupés en configuration USB.</li><li><strong>Wi-Fi</strong> : contrôle des réseaux du site et de leur sécurité (clé partagée ou 802.1X).</li><li><strong>Adresses IP</strong> : baux DHCP, réservations et filtres.</li></ol>
-                            </article>
-                            <article class="row--key">
+                            </section>
+                            <section class="onglet">
                                 <h2>Résultat</h2>
-                                <p>Un îlot de production raccordé et en service, des imprimantes d'étiquettes configurées avec le minimum de services ouverts, et une instruction réutilisable par l'équipe.</p>
-                            </article>
-                            <article class="row--pairs">
-                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li>Un îlot de production raccordé et en service.</li><li>Des imprimantes d&#x27;étiquettes configurées avec le minimum de services ouverts.</li><li>Une instruction réutilisable par l&#x27;équipe.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Problèmes</h2>
                                 <ul class="bullet-list"><li><strong>Imprimante protégée avec un mauvais mot de passe</strong> → procédure de reprise en main décrite dans l'instruction</li><li><strong>Services anciens ou non chiffrés (FTP, SNMP v1/v2…)</strong> → laissés coupés : on n'active que le nécessaire</li></ul>
-                            </article>
-                        </div>
-                        <aside class="doc-repere" aria-label="Repères">
-                            <div>
-                                <h2>Environnement</h2>
-                                <ul class="bullet-list"><li>Switchs Aruba, D-Link et Huawei</li><li>Serveur d'impression CUPS (partages SMB) et imprimantes réseau</li><li>Imprimantes d'étiquettes Zebra</li><li>Contrôleur Wi-Fi, console DHCP</li></ul>
-                            </div>
-                            <div>
-                                <h2>Compétences mobilisées</h2>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
                                 <ul class="bullet-list"><li>Gérer le patrimoine informatique</li><li>Répondre aux incidents et aux demandes</li></ul>
-                            </div>
-                        </aside>
+                            </section>
+                        </div>
                     </div>
                 </div>
 

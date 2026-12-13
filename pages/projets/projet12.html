@@ -19,12 +19,12 @@
     <link rel="stylesheet" href="../../css/base.css">
     <link rel="stylesheet" href="../../css/composants.css">
     <link rel="stylesheet" href="../../css/layout.css">
-    <link rel="stylesheet" href="../../css/visionneuse.css">
     <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
     <script src="../../js/lignes.js" defer></script>
     <script src="../../js/apparition.js" defer></script>
-    <script src="../../js/visionneuse.js" defer></script>
     <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
     <link rel="stylesheet" href="../../css/v6.css">
     <script src="../../js/v6.js" defer></script>
@@ -43,93 +43,58 @@
                         <h1 id="project-title">Support au quotidien : tickets GLPI, diagnostic et administration</h1>
                         <p>343 tickets attribués dans GLPI. Une sélection de cas, du symptôme à la solution : réseau, postes, comptes, matériel.</p>
                     </header>
-                    <dl class="grid grid--3 grid--ruled project-facts">
-                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, 2025 – 2027</dd></div>
-                        <div><dt class="label">Volume</dt><dd>343 tickets attribués</dd></div>
-                        <div><dt class="label">Outils</dt><dd>GLPI, MeshCentral, Guacamole</dd></div>
-                    </dl>
+                    <p class="fiche-faits"><span><b>Cadre</b> Alternance · Cordon Group, 2025 – 2027</span><span><b>Volume</b> 343 tickets attribués</span><span><b>Outils</b> GLPI, MeshCentral, Guacamole</span></p>
                 </div>
 
                 <ul class="chips project-tags" aria-label="Technologies utilisées"><li>GLPI</li><li>MeshCentral</li><li>Active Directory</li><li>Microsoft 365</li><li>Réseau</li><li>Journaux Windows</li></ul>
 
-                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
-                <div class="doc">
-                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
-                    <section class="doc-captures" aria-label="Captures">
-                        <div class="shots shots--large">
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/B1/liste-tickets.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B1/liste-tickets.webp" width="1600" height="773" loading="lazy" decoding="async" alt="Ma file GLPI : 343 tickets qui me sont attribués."></a>
-                                    <figcaption>Ma file GLPI : 343 tickets qui me sont attribués.</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/B1/telephones-dns.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B1/telephones-dns.webp" width="896" height="702" loading="lazy" decoding="async" alt="Téléphones bloqués à la configuration : tests croisés, puis le DNS principal du Wi-Fi mis en cause."></a>
-                                    <figcaption>Téléphones bloqués à la configuration : tests croisés, puis le DNS principal du Wi-Fi mis en cause.</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/B1/veille-gpo.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B1/veille-gpo.webp" width="905" height="771" loading="lazy" decoding="async" alt="PC qui s&#x27;éteint seul : journaux Windows, puis GPO d&#x27;hibernation corrigée."></a>
-                                    <figcaption>PC qui s&#x27;éteint seul : journaux Windows, puis GPO d&#x27;hibernation corrigée.</figcaption>
-                                </figure>
-                        </div>
-                        <details class="more">
-                            <summary>Suivre un dépannage : la carte réseau 10 Gb/s, du ticket au remplacement</summary>
-                            <div class="shots shots--large">
-                                    <figure class="shot">
-                                        <a href="../../assets/preuves-v2/B1/carte-10g.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B1/carte-10g.webp" width="1600" height="770" loading="lazy" decoding="async" alt="1. Le ticket : journaux Windows du poste, défaut matériel et température de la carte réseau 10 Gb/s."></a>
-                                        <figcaption>1. Le ticket : journaux Windows du poste, défaut matériel et température de la carte réseau 10 Gb/s.</figcaption>
-                                    </figure>
-                                    <figure class="shot">
-                                        <a href="../../assets/preuves-v2/B1/photo-cartes-10g.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../../assets/preuves-v2/B1/photo-cartes-10g.webp" width="1070" height="1440" loading="lazy" decoding="async" alt="2. La carte en panne, retirée du poste, et sa remplaçante encore dans son emballage."></a>
-                                        <figcaption>2. La carte en panne, retirée du poste, et sa remplaçante encore dans son emballage.</figcaption>
-                                    </figure>
-                                    <figure class="shot">
-                                        <a href="../../assets/preuves-v2/B1/photo-carte-en-place.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../../assets/preuves-v2/B1/photo-carte-en-place.webp" width="1200" height="1340" loading="lazy" decoding="async" alt="3. La nouvelle carte en place dans le poste."></a>
-                                        <figcaption>3. La nouvelle carte en place dans le poste.</figcaption>
-                                    </figure>
-                                    <figure class="shot">
-                                        <a href="../../assets/preuves-v2/B1/photo-ports.webp" target="_blank" rel="noopener" title="Voir la photo en grand"><img src="../../assets/preuves-v2/B1/photo-ports.webp" width="1000" height="640" loading="lazy" decoding="async" alt="4. Les ports de la carte, à l&#x27;arrière du poste."></a>
-                                        <figcaption>4. Les ports de la carte, à l&#x27;arrière du poste.</figcaption>
-                                    </figure>
-                            </div>
-                        </details>
-                        <details class="more">
-                            <summary>Voir 1 autre image</summary>
-                            <div class="shots shots--large">
-                                    <figure class="shot">
-                                        <a href="../../assets/preuves-v2/B1/nouvel-arrivant.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/B1/nouvel-arrivant.webp" width="916" height="686" loading="lazy" decoding="async" alt="Nouvel arrivant : compte créé, besoins demandés, PC préparé et prêt au service."></a>
-                                        <figcaption>Nouvel arrivant : compte créé, besoins demandés, PC préparé et prêt au service.</figcaption>
-                                    </figure>
-                            </div>
-                        </details>
-                    </section>
-                    <div class="doc-corps">
-                        <div class="rows" data-reveal="cascade">
-                            <article>
-                                <h2>Contexte &amp; problématique</h2>
-                                <p>Au service informatique du site, je traite les incidents et les demandes des utilisateurs, sur place ou à distance. Chaque ticket est rédigé : symptôme, diagnostic, cause, solution.</p><p>Quelques cas représentatifs ci-dessous, du plus technique au plus courant.</p>
-                            </article>
-                            <article>
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, la documentation et le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/preuves-v2/B1/liste-tickets.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/preuves-v2/B1/liste-tickets.webp" width="1600" height="773" decoding="async" alt="Ma file GLPI : 343 tickets qui me sont attribués."></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Ma file GLPI : 343 tickets qui me sont attribués.</span></figcaption>
+                        </figure>
+                        <ol class="galerie-vignettes" aria-label="Toutes les images">
+                            <li><a href="../../assets/preuves-v2/B1/liste-tickets.webp" data-largeur="1600" data-hauteur="773"><img src="../../assets/preuves-v2/B1/liste-tickets-mini.webp" width="720" height="348" loading="lazy" decoding="async" alt="Ma file GLPI : 343 tickets qui me sont attribués."></a></li>
+                            <li><a href="../../assets/preuves-v2/B1/lenteur-diagnostic.webp" data-largeur="906" data-hauteur="766"><img src="../../assets/preuves-v2/B1/lenteur-diagnostic-mini.webp" width="720" height="609" loading="lazy" decoding="async" alt="Lenteurs de téléchargement : symptômes, contexte métier et diagnostic rédigés dans le ticket."></a></li>
+                            <li><a href="../../assets/preuves-v2/B1/telephones-dns.webp" data-largeur="896" data-hauteur="702"><img src="../../assets/preuves-v2/B1/telephones-dns-mini.webp" width="720" height="564" loading="lazy" decoding="async" alt="Téléphones bloqués à la configuration : tests croisés, puis le DNS principal du Wi-Fi mis en cause."></a></li>
+                            <li><a href="../../assets/preuves-v2/B1/veille-gpo.webp" data-largeur="905" data-hauteur="771"><img src="../../assets/preuves-v2/B1/veille-gpo-mini.webp" width="720" height="613" loading="lazy" decoding="async" alt="PC qui s&#x27;éteint seul : journaux Windows, puis GPO d&#x27;hibernation corrigée."></a></li>
+                            <li><a href="../../assets/preuves-v2/B1/carte-10g.webp" data-largeur="1600" data-hauteur="770"><img src="../../assets/preuves-v2/B1/carte-10g-mini.webp" width="720" height="347" loading="lazy" decoding="async" alt="1. Le ticket : journaux Windows du poste, défaut matériel et température de la carte réseau 10 Gb/s."></a></li>
+                            <li><a href="../../assets/preuves-v2/B1/photo-cartes-10g.webp" data-largeur="1070" data-hauteur="1440"><img src="../../assets/preuves-v2/B1/photo-cartes-10g-mini.webp" width="720" height="969" loading="lazy" decoding="async" alt="2. La carte en panne, retirée du poste, et sa remplaçante encore dans son emballage."></a></li>
+                            <li><a href="../../assets/preuves-v2/B1/photo-carte-en-place.webp" data-largeur="1200" data-hauteur="1340"><img src="../../assets/preuves-v2/B1/photo-carte-en-place-mini.webp" width="720" height="804" loading="lazy" decoding="async" alt="3. La nouvelle carte en place dans le poste."></a></li>
+                            <li><a href="../../assets/preuves-v2/B1/photo-ports.webp" data-largeur="1000" data-hauteur="640"><img src="../../assets/preuves-v2/B1/photo-ports-mini.webp" width="720" height="461" loading="lazy" decoding="async" alt="4. Les ports de la carte, à l&#x27;arrière du poste."></a></li>
+                            <li><a href="../../assets/preuves-v2/B1/nouvel-arrivant.webp" data-largeur="916" data-hauteur="686"><img src="../../assets/preuves-v2/B1/nouvel-arrivant-mini.webp" width="720" height="539" loading="lazy" decoding="async" alt="Nouvel arrivant : compte créé, besoins demandés, PC préparé et prêt au service."></a></li>
+                        </ol>
+                    </div>
+                    <div class="fiche-texte">
+                        <p class="fiche-doc"><a class="btn btn--cadre" href="../../documents/fiches-reflexes-support.pdf" target="_blank" rel="noopener">Lire la documentation (PDF, 4 pages) <span class="fleche" aria-hidden="true"></span></a></p>
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Les utilisateurs du site signalent leurs incidents et leurs demandes dans GLPI. Ils attendent une réponse rapide, sur place ou à distance.</dd></div>
+                                    <div><dt>Solution</dt><dd>Je traite chaque ticket jusqu&#x27;à sa clôture. Je l&#x27;écris pour qu&#x27;un collègue puisse le reprendre : symptôme, diagnostic, cause, solution.</dd></div>
+                                    <div><dt>Environnement</dt><dd>GLPI pour les tickets. MeshCentral et Guacamole pour la prise en main. Active Directory, Microsoft 365, pare-feu, switchs, DHCP et CUPS.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
                                 <h2>Démarche</h2>
                                 <ol class="steps"><li><strong>Lenteurs de téléchargement</strong> sur deux bâtiments : mesures par sortie Internet (100 ko/s contre 50 à 80 Mo/s), chemin d'un opérateur dégradé, règle de pare-feu pour passer par l'autre ligne.</li><li><strong>Téléphones bloqués à la configuration</strong> : tests croisés (Wi-Fi, partage de connexion, 4G, SIM) pour écarter le réseau, puis DNS principal du Wi-Fi qui ne répondait plus, remplacé.</li><li><strong>PC qui s'éteint seul</strong> : journaux Windows, veille prolongée à 20 min imposée par une GPO, GPO corrigée.</li><li><strong>Agent EDR absent de la console</strong> : réinstallation, mise à jour vérifiée, solution approuvée par l'utilisateur.</li><li><strong>Nouvel arrivant</strong> : PC récupéré et préparé, compte AD et boîte mail créés, besoins demandés (listes, VPN, matériel).</li><li><strong>Carte réseau 10 Gb/s</strong> sans ping : journaux Windows (défaut matériel, température), carte remplacée.</li></ol>
-                            </article>
-                            <article class="row--key">
+                            </section>
+                            <section class="onglet">
                                 <h2>Résultat</h2>
-                                <p>Des tickets rédigés pour qu'un collègue puisse reprendre le diagnostic. Des fiches réflexes écrites pour les demandes qui reviennent.</p>
-                            </article>
-                            <article class="row--pairs">
-                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li>343 tickets m&#x27;ont été attribués.</li><li>Chaque ticket peut être repris par un collègue.</li><li>J&#x27;ai écrit des fiches réflexes pour les demandes qui reviennent.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Problèmes</h2>
                                 <ul class="bullet-list"><li><strong>Panne qui ne vient pas du réseau de l'entreprise</strong> → tests croisés pour l'écarter avant de chercher ailleurs</li><li><strong>Lenteur liée à un opérateur extérieur</strong> → mesures chiffrées par sortie, puis contournement au pare-feu</li></ul>
-                            </article>
-                        </div>
-                        <aside class="doc-repere" aria-label="Repères">
-                            <div>
-                                <h2>Environnement</h2>
-                                <ul class="bullet-list"><li>GLPI (tickets)</li><li>MeshCentral, Guacamole (prise en main)</li><li>Active Directory, Microsoft 365, Azure</li><li>Pare-feu, switchs, DHCP, CUPS</li></ul>
-                            </div>
-                            <div>
-                                <h2>Compétences mobilisées</h2>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
                                 <ul class="bullet-list"><li>Répondre aux incidents et aux demandes</li><li>Diagnostic par élimination</li><li>Journaux Windows</li><li>Rédaction claire</li></ul>
-                            </div>
-                        </aside>
+                            </section>
+                        </div>
                     </div>
                 </div>
 

@@ -19,12 +19,12 @@
     <link rel="stylesheet" href="../../css/base.css">
     <link rel="stylesheet" href="../../css/composants.css">
     <link rel="stylesheet" href="../../css/layout.css">
-    <link rel="stylesheet" href="../../css/visionneuse.css">
     <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
     <script src="../../js/lignes.js" defer></script>
     <script src="../../js/apparition.js" defer></script>
-    <script src="../../js/visionneuse.js" defer></script>
     <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
     <link rel="stylesheet" href="../../css/v6.css">
     <script src="../../js/v6.js" defer></script>
@@ -41,56 +41,46 @@
                 <!-- En-tête de la fiche : présentation, puis faits clés (ligne C6 du tableau E5) -->
                 <div class="fiche-tete">
                     <header class="page-hero">
-                        <p class="kicker">Entreprise · prévu en janvier 2027</p>
+                        <p class="kicker">Entreprise · Prévu en janvier 2027</p>
                         <h1 id="project-title">Migration d'un serveur de fichiers vers SharePoint Online</h1>
                         <p>Déplacer les dossiers d'un serveur de fichiers vers SharePoint Online, avec la création des sites et des droits par groupes.</p>
                     </header>
-                    <dl class="grid grid--3 grid--ruled project-facts">
-                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group</dd></div>
-                        <div><dt class="label">Période</dt><dd>04/01/2027 au 10/02/2027</dd></div>
-                        <div><dt class="label">Droits</dt><dd>Par groupes, pas par personne</dd></div>
-                    </dl>
+                    <p class="fiche-faits"><span><b>Cadre</b> Alternance · Cordon Group</span><span><b>Période</b> 04/01/2027 au 10/02/2027</span><span><b>Droits</b> Par groupes, pas par personne</span></p>
                 </div>
 
-                <!-- Technologies utilisées -->
                 <ul class="chips project-tags" aria-label="Technologies utilisées"><li>SharePoint Online</li><li>Microsoft 365</li><li>OneDrive</li><li>Droits d'accès</li></ul>
 
-                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
-                <div class="doc">
-                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
-                    <section class="doc-captures" aria-label="Captures">
-                        <div class="shots shots--large">
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/C6/sharepoint-admin.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C6/sharepoint-admin.webp" width="1600" height="760" loading="lazy" decoding="async" alt="Centre d&#x27;administration SharePoint."></a>
-                                    <figcaption>Centre d&#x27;administration SharePoint.</figcaption>
-                                </figure>
-                        </div>
-                    </section>
-                    <div class="doc-corps">
-                        <div class="rows" data-reveal="cascade">
-                            <article>
-                                <h2>Contexte &amp; problématique</h2>
-                                <p>Les documents d'un service sont sur un serveur de fichiers de l'entreprise. Ils passent dans SharePoint Online, hébergé par Microsoft, pour être accessibles partout et travaillés à plusieurs.</p>
-                            </article>
-                            <article>
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, la documentation et le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/preuves-v2/C6/sharepoint-admin.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/preuves-v2/C6/sharepoint-admin.webp" width="1600" height="760" decoding="async" alt="Centre d&#x27;administration SharePoint."></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Centre d&#x27;administration SharePoint.</span></figcaption>
+                        </figure>
+                    </div>
+                    <div class="fiche-texte">
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Les documents d&#x27;un service sont sur un serveur de fichiers. Ils doivent passer dans SharePoint Online, pour être accessibles partout et travaillés à plusieurs.</dd></div>
+                                    <div><dt>Solution</dt><dd>Un site par équipe ou par service, avec ses bibliothèques. Des droits par groupes, repris des droits du serveur. Puis la migration des dossiers et la vérification des accès avec les utilisateurs.</dd></div>
+                                    <div><dt>Environnement</dt><dd>SharePoint Online (Microsoft 365). Serveur de fichiers d&#x27;origine et ses droits NTFS. Accès par le navigateur, Teams ou l&#x27;Explorateur Windows.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
                                 <h2>Démarche</h2>
                                 <ol class="steps"><li><strong>Sites</strong> : un site par équipe ou par service, avec ses bibliothèques de documents.</li><li><strong>Droits</strong> : par groupes (propriétaires, membres, visiteurs), à partir des droits du serveur.</li><li><strong>Migration</strong> des dossiers, puis vérification des accès avec les utilisateurs.</li></ol>
-                            </article>
-                            <article class="row--key">
+                            </section>
+                            <section class="onglet">
                                 <h2>Résultat</h2>
-                                <p>À venir : la migration est prévue de janvier à février 2027.</p>
-                            </article>
-                        </div>
-                        <aside class="doc-repere" aria-label="Repères">
-                            <div>
-                                <h2>Environnement</h2>
-                                <ul class="bullet-list"><li>SharePoint Online (Microsoft 365)</li><li>Serveur de fichiers d'origine et ses droits NTFS</li><li>Accès par le navigateur, Teams ou l'Explorateur Windows (synchronisation OneDrive)</li></ul>
-                            </div>
-                            <div>
-                                <h2>Compétences mobilisées</h2>
+                                <ul class="bullet-list"><li>À venir : la migration est prévue de janvier à février 2027.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
                                 <ul class="bullet-list"><li>Gérer le patrimoine informatique</li><li>Développer la présence en ligne</li><li>Mettre à disposition un service informatique</li></ul>
-                            </div>
-                        </aside>
+                            </section>
+                        </div>
                     </div>
                 </div>
 

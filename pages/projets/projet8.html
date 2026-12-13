@@ -19,12 +19,12 @@
     <link rel="stylesheet" href="../../css/base.css">
     <link rel="stylesheet" href="../../css/composants.css">
     <link rel="stylesheet" href="../../css/layout.css">
-    <link rel="stylesheet" href="../../css/visionneuse.css">
     <link rel="stylesheet" href="../../css/pages/fiche.css">
     <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
     <script src="../../js/lignes.js" defer></script>
     <script src="../../js/apparition.js" defer></script>
-    <script src="../../js/visionneuse.js" defer></script>
     <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
     <link rel="stylesheet" href="../../css/v6.css">
     <script src="../../js/v6.js" defer></script>
@@ -43,88 +43,57 @@
                         <h1 id="project-title">Point d&#x27;accès Wi-Fi sécurisé pour un poste de diagnostic</h1>
                         <p>Une clé Wi-Fi du commerce, pilotée par Debian dans WSL2, émet un réseau caché, en WPA3 et filtré, pour répondre aux 7 exigences du RSSI (3 déjà prouvées). Le technicien n&#x27;a plus qu&#x27;à brancher la clé.</p>
                     </header>
-                    <dl class="grid grid--3 grid--ruled project-facts">
-                        <div><dt class="label">Cadre</dt><dd>Alternance · Cordon Group, nov. – déc. 2026</dd></div>
-                        <div><dt class="label">Exigences</dt><dd>7 imposées par le RSSI</dd></div>
-                        <div><dt class="label">Usage</dt><dd>Brancher pour démarrer, débrancher pour arrêter</dd></div>
-                    </dl>
+                    <p class="fiche-faits"><span><b>Cadre</b> Alternance · Cordon Group, nov. – déc. 2026</span><span><b>Exigences</b> 7 imposées par le RSSI</span><span><b>Usage</b> Brancher pour démarrer, débrancher pour arrêter</span></p>
                 </div>
 
                 <ul class="chips project-tags" aria-label="Technologies utilisées"><li>WSL2</li><li>Debian</li><li>hostapd</li><li>dnsmasq</li><li>nftables</li><li>usbipd</li><li>PowerShell</li></ul>
 
-                <!-- Fiche de documentation : captures, puis le texte en une colonne et les repères dans le rail de droite -->
-                <div class="doc">
-                    <!-- Les captures d'abord, en grand : ce sont les preuves -->
-                    <section class="doc-captures" aria-label="Captures">
-                        <div class="shots shots--large">
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/C7/branchement.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C7/branchement.webp" width="1119" height="751" loading="lazy" decoding="async" alt="La clé branchée : la fenêtre s&#x27;ouvre seule."></a>
-                                    <figcaption>La clé branchée : la fenêtre s&#x27;ouvre seule.</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/C7/actif.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C7/actif.webp" width="1035" height="576" loading="lazy" decoding="async" alt="Une seule fenêtre UAC, puis « Point d&#x27;accès ACTIF »."></a>
-                                    <figcaption>Une seule fenêtre UAC, puis « Point d&#x27;accès ACTIF ».</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/C7/reseau-masque.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C7/reseau-masque.webp" width="1231" height="234" loading="lazy" decoding="async" alt="Vu d&#x27;un client : « Réseau masqué », le nom doit être saisi."></a>
-                                    <figcaption>Vu d&#x27;un client : « Réseau masqué », le nom doit être saisi.</figcaption>
-                                </figure>
-                                <figure class="shot">
-                                    <a href="../../assets/preuves-v2/C7/wpa3.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C7/wpa3.webp" width="1600" height="852" loading="lazy" decoding="async" alt="Côté client : WPA3-Personnel, réseau masqué, Internet injoignable."></a>
-                                    <figcaption>Côté client : WPA3-Personnel, réseau masqué, Internet injoignable.</figcaption>
-                                </figure>
-                        </div>
-                        <details class="more">
-                            <summary>Voir les 4 autres images</summary>
-                            <div class="shots shots--large">
-                                    <figure class="shot">
-                                        <a href="../../assets/preuves-v2/C7/filtre.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C7/filtre.webp" width="972" height="742" loading="lazy" decoding="async" alt="Une seule adresse distribuée, rejets du filtre tracés."></a>
-                                        <figcaption>Une seule adresse distribuée, rejets du filtre tracés.</figcaption>
-                                    </figure>
-                                    <figure class="shot">
-                                        <a href="../../assets/preuves-v2/C7/port-avant.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C7/port-avant.webp" width="709" height="461" loading="lazy" decoding="async" alt="Faille trouvée : le port usbipd joignable depuis le réseau (True)."></a>
-                                        <figcaption>Faille trouvée : le port usbipd joignable depuis le réseau (True).</figcaption>
-                                    </figure>
-                                    <figure class="shot">
-                                        <a href="../../assets/preuves-v2/C7/port-apres.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C7/port-apres.webp" width="960" height="478" loading="lazy" decoding="async" alt="Après correction : port fermé hors activité (False)."></a>
-                                        <figcaption>Après correction : port fermé hors activité (False).</figcaption>
-                                    </figure>
-                                    <figure class="shot">
-                                        <a href="../../assets/preuves-v2/C7/retrait.webp" target="_blank" rel="noopener" title="Voir la capture en grand"><img src="../../assets/preuves-v2/C7/retrait.webp" width="851" height="403" loading="lazy" decoding="async" alt="Clé retirée : service arrêté, route supprimée, Debian arrêtée."></a>
-                                        <figcaption>Clé retirée : service arrêté, route supprimée, Debian arrêtée.</figcaption>
-                                    </figure>
-                            </div>
-                        </details>
-                    </section>
-                    <div class="doc-corps">
-                        <div class="rows" data-reveal="cascade">
-                            <article>
-                                <h2>Contexte &amp; problématique</h2>
-                                <p>Un atelier répare des montres connectées. Le logiciel du fabricant parle à la montre par un Wi-Fi émis par le PC. Les clés Wi-Fi d'origine ont été perdues et ne sont plus fabriquées : l'activité était bloquée.</p><p>Le RSSI impose 7 conditions : l'USB d'abord, WPA3 de préférence, réseau caché, mot de passe long, WPS coupé, portée maîtrisée, clé rangée hors activité. Windows ne sait pas cacher un réseau.</p>
-                            </article>
-                            <article>
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, la documentation et le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/preuves-v2/C7/branchement.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/preuves-v2/C7/branchement.webp" width="1119" height="751" decoding="async" alt="La clé branchée : la fenêtre s&#x27;ouvre seule."></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">La clé branchée : la fenêtre s&#x27;ouvre seule.</span></figcaption>
+                        </figure>
+                        <ol class="galerie-vignettes" aria-label="Toutes les images">
+                            <li><a href="../../assets/preuves-v2/C7/branchement.webp" data-largeur="1119" data-hauteur="751"><img src="../../assets/preuves-v2/C7/branchement-mini.webp" width="720" height="483" loading="lazy" decoding="async" alt="La clé branchée : la fenêtre s&#x27;ouvre seule."></a></li>
+                            <li><a href="../../assets/preuves-v2/C7/actif.webp" data-largeur="1035" data-hauteur="576"><img src="../../assets/preuves-v2/C7/actif-mini.webp" width="720" height="401" loading="lazy" decoding="async" alt="Une seule fenêtre UAC, puis « Point d&#x27;accès ACTIF »."></a></li>
+                            <li><a href="../../assets/preuves-v2/C7/reseau-masque.webp" data-largeur="1231" data-hauteur="234"><img src="../../assets/preuves-v2/C7/reseau-masque-mini.webp" width="720" height="137" loading="lazy" decoding="async" alt="Vu d&#x27;un client : « Réseau masqué », le nom doit être saisi."></a></li>
+                            <li><a href="../../assets/preuves-v2/C7/wpa3.webp" data-largeur="1600" data-hauteur="852"><img src="../../assets/preuves-v2/C7/wpa3-mini.webp" width="720" height="383" loading="lazy" decoding="async" alt="Côté client : WPA3-Personnel, réseau masqué, Internet injoignable."></a></li>
+                            <li><a href="../../assets/preuves-v2/C7/filtre.webp" data-largeur="972" data-hauteur="742"><img src="../../assets/preuves-v2/C7/filtre-mini.webp" width="720" height="550" loading="lazy" decoding="async" alt="Une seule adresse distribuée, rejets du filtre tracés."></a></li>
+                            <li><a href="../../assets/preuves-v2/C7/port-avant.webp" data-largeur="709" data-hauteur="461"><img src="../../assets/preuves-v2/C7/port-avant-mini.webp" width="709" height="461" loading="lazy" decoding="async" alt="Faille trouvée : le port usbipd joignable depuis le réseau (True)."></a></li>
+                            <li><a href="../../assets/preuves-v2/C7/port-apres.webp" data-largeur="960" data-hauteur="478"><img src="../../assets/preuves-v2/C7/port-apres-mini.webp" width="720" height="359" loading="lazy" decoding="async" alt="Après correction : port fermé hors activité (False)."></a></li>
+                            <li><a href="../../assets/preuves-v2/C7/retrait.webp" data-largeur="851" data-hauteur="403"><img src="../../assets/preuves-v2/C7/retrait-mini.webp" width="720" height="341" loading="lazy" decoding="async" alt="Clé retirée : service arrêté, route supprimée, Debian arrêtée."></a></li>
+                        </ol>
+                    </div>
+                    <div class="fiche-texte">
+                        <p class="fiche-doc"><a class="btn btn--cadre" href="../../documents/point-acces-diagnostic.pdf" target="_blank" rel="noopener">Lire la documentation (PDF, 6 pages) <span class="fleche" aria-hidden="true"></span></a></p>
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Un atelier répare des montres connectées. Le logiciel du fabricant parle à la montre par un Wi-Fi émis par le PC. Les clés Wi-Fi d&#x27;origine sont perdues et ne sont plus fabriquées : la ligne était à l&#x27;arrêt. Le RSSI pose 7 conditions de sécurité.</dd></div>
+                                    <div><dt>Solution</dt><dd>Une clé Wi-Fi du commerce, pilotée par Debian dans WSL2. Elle émet un réseau caché, en WPA3, filtré. Le technicien branche la clé pour démarrer et la retire pour arrêter.</dd></div>
+                                    <div><dt>Environnement</dt><dd>PC Windows de diagnostic, clé USB Wi-Fi 6. WSL2 et Debian, usbipd-win. hostapd, dnsmasq et nftables.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
                                 <h2>Démarche</h2>
                                 <ol class="steps"><li>Tester le pilote Windows : la clé gère WPA3, mais le point d'accès de Windows ne cache pas le réseau et partagerait la connexion.</li><li>Confier la clé à Debian dans WSL2 : le pilote est déjà dans le noyau, il ne manquait que le firmware.</li><li>Configurer le Wi-Fi (5 GHz, WPA3, réseau caché, WPS coupé) et un DHCP limité à une seule adresse, sans DNS.</li><li>Auditer : ce qu'un appareil du Wi-Fi peut joindre, et ce que le réseau voit du PC. Deux failles trouvées et corrigées.</li><li>Écrire les scripts : installation, démarrage au branchement avec une seule fenêtre UAC, arrêt au retrait, désinstallation qui remet le poste à l'état d'origine.</li><li>Rapport de 2 pages au RSSI, puis test réel de la bêta sur un PC de test (09/12/2026).</li></ol>
-                            </article>
-                            <article class="row--key">
+                            </section>
+                            <section class="onglet">
                                 <h2>Résultat</h2>
-                                <p>Validé sur un PC de test : réseau caché, WPA3 prouvé côté client, une seule adresse distribuée, tout bloqué depuis le Wi-Fi sauf le DHCP, arrêt complet au retrait de la clé, port usbipd fermé hors activité.</p><p>Pas encore testé avec une vraie montre ; réponse du RSSI attendue avant tout poste de production.</p><p>Les scripts sont écrits avec l'aide d'un assistant IA ; le besoin, les tests, les corrections et les décisions sont les miens.</p>
-                            </article>
-                            <article class="row--pairs">
-                                <h2>Difficultés et solutions</h2>
+                                <ul class="bullet-list"><li>Validé sur un PC de test le 09/12/2026.</li><li>Réseau caché, WPA3 prouvé côté client, une seule adresse distribuée.</li><li>Tout est bloqué depuis le Wi-Fi, sauf le DHCP.</li><li>Avant la production : test avec une vraie montre et réponse du RSSI.</li><li>Les scripts sont écrits avec l&#x27;aide d&#x27;un assistant IA ; le besoin, les tests et les décisions sont les miens.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Problèmes</h2>
                                 <ul class="bullet-list"><li><strong>Windows ne sait pas cacher le réseau</strong> → clé confiée à Debian, réseau caché par hostapd</li><li><strong>Le service usbipd était joignable depuis tout le réseau</strong> → démarré et arrêté par le script : port fermé hors activité</li><li><strong>Le DNS interne de WSL joignable depuis le Wi-Fi</strong> → filtre nftables : seul le DHCP passe</li><li><strong>Aucune carte Wi-Fi vue par Linux</strong> → firmware fourni au noyau WSL, avant de rattacher la clé</li></ul>
-                            </article>
-                        </div>
-                        <aside class="doc-repere" aria-label="Repères">
-                            <div>
-                                <h2>Environnement</h2>
-                                <ul class="bullet-list"><li>PC Windows de diagnostic</li><li>Clé USB Wi-Fi 6 du commerce</li><li>WSL2 + Debian, usbipd-win pour passer la clé à Linux</li><li>hostapd (Wi-Fi), dnsmasq (une adresse), nftables (filtre)</li></ul>
-                            </div>
-                            <div>
-                                <h2>Compétences mobilisées</h2>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
                                 <ul class="bullet-list"><li>Sécurité réseau (WPA3, filtrage)</li><li>Linux sous Windows (WSL2)</li><li>Automatisation et moindre privilège</li><li>Mode projet (36 décisions tracées)</li><li>Rapport au RSSI</li></ul>
-                            </div>
-                        </aside>
+                            </section>
+                        </div>
                     </div>
                 </div>
 
