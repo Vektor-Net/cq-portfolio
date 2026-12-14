@@ -8,6 +8,9 @@
  *  5. Images : .figure, .shots, .shot, details.more
  *  6. Flèches discrètes : .rond (bouton seul), .nav-fleches (précédent, compteur, suivant)
  *  7. Apparition au défilement ([data-reveal], js/apparition.js)
+ *  8. Invite à défiler en bas d'un premier écran : .bandeau-suite (accueil, Entreprise)
+ *  9. Vitrine : piste de cartes qui défile (.vitrine-piste, js/vitrine.js : Réalisations, Attestations)
+ * 10. Dos des cartes qui se retournent : .dos-acrylique (portrait et attestations de l'accueil)
  *
  * Pas de carte générique : la hiérarchie vient de la typographie, de l'air et de filets de 1 px.
  */
@@ -511,3 +514,91 @@ a:is(:hover, :focus-visible) .fleche--gauche {
     opacity: 1;
     translate: 0;
 }
+
+
+/* ---------- 8. Invite à défiler ---------- */
+/* En bas d'un premier écran plein (accueil, Entreprise) : « Défiler » et un trait qui descend.
+   Le bloc qui la porte est en position: relative. Masquée quand l'écran est étroit ou bas. */
+.bandeau-suite {
+    position: absolute;
+    bottom: var(--e5);
+    left: 50%;
+    display: grid;
+    justify-items: center;
+    gap: var(--e2);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texte-discret);
+    translate: -50% 0;
+}
+
+.bandeau-suite::after {
+    content: '';
+    width: 1px;
+    height: var(--e6);
+    background: var(--accent);
+    transform-origin: top;
+    animation: suite 2.4s var(--courbe) infinite;
+}
+
+@keyframes suite {
+    from { scale: 1 0; }
+    60% { scale: 1 1; opacity: 1; }
+    to { scale: 1 1; opacity: 0; }
+}
+
+@media (max-width: 760px), (max-height: 620px) {
+    .bandeau-suite {
+        display: none;
+    }
+}
+
+
+/* ---------- 9. Vitrine ---------- */
+/* Trois cartes visibles (deux en tablette, une et le bord de la suivante au téléphone). La piste reste
+   dans la colonne de la page ; elle défile à la molette, au doigt ou avec les flèches (js/vitrine.js). */
+.vitrine-piste {
+    --visibles: 3;
+    --ecart: var(--e5);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--visibles) - 1) * var(--ecart)) / var(--visibles));
+    gap: var(--ecart);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.vitrine-piste::-webkit-scrollbar {
+    display: none;
+}
+
+.vitrine-piste > li {
+    display: grid;
+    scroll-snap-align: start;
+}
+
+/* Flèches et compteur, à droite du titre (.nav-fleches) */
+.vitrine-nav {
+    margin-left: auto;
+}
+
+.vitrine-nav[hidden] {
+    display: none;
+}
+
+
+/* ---------- 10. Dos des cartes qui se retournent ---------- */
+/* Un fond uni en verre acrylique : teinte de nuit translucide, flou de ce qui passe derrière, léger lustre
+   en haut à gauche, bordure fine, ombre noire serrée. Toutes les cartes retournables l'utilisent. La face
+   avant s'efface à mi-retournement (règle de la page) : sinon le flou la ferait transparaître. */
+.dos-acrylique {
+    border: 1px solid var(--lisere);
+    background: linear-gradient(135deg, rgba(var(--rgb-blanc), 0.06), transparent 45%), var(--verre);
+    backdrop-filter: var(--flou);
+    box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.8);
+}
+

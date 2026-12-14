@@ -5,6 +5,7 @@
  *  2. Bandeau : texte à gauche, pluie de caractères à droite
  *  3. Parties en plein écran (.ecran), À propos
  *  4. Parcours : une ligne par frise, un nœud par étape
+ *  5. Attestations : cartes qui se retournent (devant sous verre, derrière le résumé), sur une piste
  */
 
 /* ---------- 1. Écran d'arrivée ---------- */
@@ -109,6 +110,7 @@
 .bandeau h1 span {
     color: var(--accent);
 }
+}
 
 /* Le rôle, en chasse fixe, suivi d'un curseur de terminal */
 .bandeau-role {
@@ -146,36 +148,6 @@
 }
 
 /* Invitation à descendre : un mot en chasse fixe et un trait qui s'allonge */
-.bandeau-suite {
-    position: absolute;
-    bottom: var(--e5);
-    left: 50%;
-    display: grid;
-    justify-items: center;
-    gap: var(--e2);
-    font-family: var(--police-mono);
-    font-size: var(--fs-xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--texte-discret);
-    translate: -50% 0;
-}
-
-.bandeau-suite::after {
-    content: '';
-    width: 1px;
-    height: var(--e6);
-    background: var(--accent);
-    transform-origin: top;
-    animation: suite 2.4s var(--courbe) infinite;
-}
-
-@keyframes suite {
-    from { scale: 1 0; }
-    60% { scale: 1 1; opacity: 1; }
-    to { scale: 1 1; opacity: 0; }
-}
-
 /* Écran étroit : pas de pluie, elle passerait derrière le texte */
 @media (max-width: 760px) {
     .bandeau-pluie {
@@ -192,11 +164,6 @@
     }
 }
 
-@media (max-width: 760px), (max-height: 620px) {
-    .bandeau-suite {
-        display: none;
-    }
-}
 
 /* ---------- 3. Parties en plein écran ---------- */
 /* Comme le bandeau : chaque partie occupe l'écran, son contenu centré en hauteur */
@@ -243,7 +210,7 @@
     border-radius: inherit;
     background: rgb(var(--rgb-nuit-haut));
     backface-visibility: hidden;
-    transition: rotate 0.8s var(--courbe);
+    transition: rotate 0.8s var(--courbe), opacity 0s linear 0.1s;   /* au passage du profil : la courbe y arrive en 0,1 s */
 }
 
 .carte-face img {
@@ -253,9 +220,11 @@
 }
 
 /* Dos : libellé en chasse fixe, fait en gras, précision ; un filet entre deux */
+/* Le dos : verre acrylique (composants.css §10), sans bordure à lui : le câble trace déjà le cadre */
 .carte-dos {
     display: grid;
     align-content: center;
+    border: none;
     padding: var(--e2) var(--e5);
     font-size: var(--fs-xs);
     line-height: 1.45;
@@ -288,6 +257,7 @@
 
 .carte.est-retournee .carte-face:first-child {
     rotate: y 180deg;
+    opacity: 0;
 }
 
 .carte.est-retournee .carte-dos {
@@ -401,5 +371,271 @@
 @media (max-width: 760px) {
     #parcours > .container {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* ---------- 5. Attestations ---------- */
+/* Une piste qui défile (composants.css §9, js/vitrine.js) : trois cartes visibles, une au téléphone.
+   Chaque carte a deux faces superposées qui tournent ensemble sur l'axe vertical (js/retourne.js).
+   Devant : l'attestation dans un cadre sombre, sous une vitre teintée (lustre, liseré, reflet qui suit le
+   pointeur : js/sous-verre.js). Derrière : son résumé ; au retournement, le sceau se dessine. */
+.vitrine-tete {
+    display: flex;
+    align-items: center;
+    gap: var(--e4);
+}
+
+.attestations {
+    --visibles: 3;
+    --ecart: var(--e5);
+    margin-top: var(--e6);
+    padding-block: var(--e3);           /* l'ombre et l'inclinaison ne sont pas rognées par la piste */
+}
+
+/* Toutes les cartes d'une ligne ont la même hauteur : la carte prend la place, le lien reste dessous */
+.attestations > li {
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--e3);
+}
+
+.attestation {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    background: none;
+    cursor: pointer;
+    perspective: 80rem;
+}
+
+.attestation-face {
+    display: block;
+    backface-visibility: hidden;
+    transition: rotate 0.8s var(--courbe), opacity 0s linear 0.1s;   /* au passage du profil : la courbe y arrive en 0,1 s */
+}
+
+/* Les deux faces sont en verre acrylique : teinte de nuit translucide, flou de ce qui passe derrière, lustre
+   en haut à gauche, et une bordure fine gardée (--acrylique, posée une fois ici) */
+.attestations {
+    --acrylique: linear-gradient(135deg, rgba(var(--rgb-blanc), 0.07), transparent 45%), var(--verre);
+}
+
+/* Le dos : verre acrylique uni (composants.css §10) ; il prend exactement la place de la face avant */
+.attestation-dos {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--e4);
+    border-radius: var(--rayon);
+    rotate: y 180deg;
+}
+
+.attestation.est-retournee .attestation-face:first-child {
+    rotate: y 180deg;
+    opacity: 0;
+}
+
+.attestation.est-retournee .attestation-dos {
+    rotate: y 360deg;
+}
+
+.attestation:focus-visible {
+    outline: none;
+}
+
+.attestation:focus-visible :is(.sous-verre, .attestation-dos) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Devant : le cadre et sa vitre */
+.sous-verre {
+    position: relative;
+    display: block;
+    padding: var(--e3);
+    border: 1px solid var(--lisere);
+    border-radius: var(--rayon);
+    background: var(--acrylique);
+    backdrop-filter: var(--flou);
+    box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.8);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.6s var(--courbe), border-color var(--vite) var(--courbe);
+}
+
+.attestation:hover .sous-verre {
+    border-color: var(--lisere);
+    transition-duration: 0.15s, var(--vite);   /* suit le pointeur sans traîner */
+}
+
+.sous-verre img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--rayon-s);
+}
+
+.sous-verre::before,
+.sous-verre::after {
+    content: '';
+    position: absolute;
+    inset: var(--e3);
+    border-radius: var(--rayon-s);
+    pointer-events: none;
+}
+
+.sous-verre::before {
+    background: linear-gradient(135deg, rgba(var(--rgb-blanc), 0.16), transparent 38%), rgba(var(--rgb-nuit), 0.14);
+    box-shadow: inset 0 0 0 1px rgba(var(--rgb-blanc), 0.35);
+}
+
+.sous-verre::after {
+    background: linear-gradient(105deg,
+        transparent calc(var(--reflet, 120%) - 22%),
+        rgba(var(--rgb-blanc), 0.32) var(--reflet, 120%),
+        transparent calc(var(--reflet, 120%) + 14%));
+    transition: --reflet 0.6s var(--courbe);
+}
+
+@property --reflet {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 120%;
+}
+
+/* À l'arrivée de la piste (.est-visible, js/apparition.js), le reflet traverse chaque vitre une fois */
+.js-apparition .attestations.est-visible > li .sous-verre::after {
+    animation: reflet-passe 1.6s var(--courbe) 0.6s backwards;
+}
+
+.js-apparition .attestations.est-visible > li:nth-child(2) .sous-verre::after { animation-delay: 0.75s; }
+.js-apparition .attestations.est-visible > li:nth-child(3) .sous-verre::after { animation-delay: 0.9s; }
+
+@keyframes reflet-passe {
+    from { --reflet: -30%; }
+    to { --reflet: 120%; }
+}
+
+/* Derrière : sceau, repère, intitulé, pied calé en bas */
+.sceau {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: var(--e2);
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+}
+
+.sceau-dents {
+    stroke: var(--filet-fort);
+    stroke-width: 3;
+    stroke-dasharray: 1 4.2;
+    transform-origin: center;
+    animation: sceau-tour 40s linear infinite;
+}
+
+@keyframes sceau-tour {
+    to { rotate: 1turn; }
+}
+
+.sceau-anneau,
+.sceau-coche {
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.sceau-coche {
+    stroke-width: 3;
+}
+
+/* Le sceau se dessine quand la carte se retourne : l'anneau, puis la coche */
+.attestation.est-retournee .sceau-anneau {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.9s var(--courbe) 0.35s;
+}
+
+.attestation.est-retournee .sceau-coche {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s var(--courbe) 1s;
+}
+
+.attestation-num {
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.04em;
+    color: var(--accent);
+}
+
+.attestation-titre {
+    font-size: var(--fs-md);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--texte-fort);
+}
+
+.attestation-vo {
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    color: var(--texte-discret);
+}
+
+.attestation-pied {
+    display: flex;
+    gap: var(--e5);
+    margin-top: auto;
+    padding-top: var(--e2);
+    border-top: 1px solid var(--filet);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--texte-fort);
+}
+
+.attestation-pied > span {
+    display: grid;
+    gap: 2px;
+}
+
+.attestation-pied small {
+    font-family: var(--police-mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte-discret);
+}
+
+.attestation-lien {
+    justify-self: start;
+    font-size: var(--fs-sm);
+    color: var(--texte-discret);
+}
+
+@media (max-width: 1024px) {
+    .attestations {
+        --visibles: 2;
+    }
+}
+
+@media (max-width: 760px) {
+    .attestations {
+        --visibles: 1.1;
+        --ecart: var(--e4);
+    }
+}
+
+/* Sans mouvement : la carte se retourne d'un coup, le sceau est déjà dessiné */
+@media (prefers-reduced-motion: reduce) {
+    .sceau-anneau,
+    .sceau-coche {
+        stroke-dashoffset: 0;
     }
 }

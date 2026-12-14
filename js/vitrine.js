@@ -8,12 +8,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.vitrine-piste').forEach((piste) => {
         const cartes = [...piste.children];
-        const titre = piste.closest('.work-group').querySelector('.group-head');
+        // En-tête où poser les flèches : celui du groupe (Réalisations) ou .vitrine-tete (Attestations)
+        const titre = piste.closest('.work-group')?.querySelector('.group-head') ?? piste.parentElement.querySelector('.vitrine-tete');
         titre.insertAdjacentHTML('beforeend', `
             <div class="vitrine-nav nav-fleches">
-                <button type="button" aria-label="Réalisations précédentes"><span class="fleche fleche--gauche" aria-hidden="true"></span></button>
+                <button type="button" aria-label="Précédentes"><span class="fleche fleche--gauche" aria-hidden="true"></span></button>
                 <output aria-live="polite"></output>
-                <button type="button" aria-label="Réalisations suivantes"><span class="fleche" aria-hidden="true"></span></button>
+                <button type="button" aria-label="Suivantes"><span class="fleche" aria-hidden="true"></span></button>
             </div>`);
         const nav = titre.lastElementChild;
         const compteur = nav.querySelector('output');

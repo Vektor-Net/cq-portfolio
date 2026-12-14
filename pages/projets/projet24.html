@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logiciels métier sous Windows 11 · Corentin QUINIO</title>
+    <meta name="description" content="Faire fonctionner des logiciels métier anciens sur les postes Windows 11 de la production : droits Active Directory, composants réactivés, procédures pour l'équipe, par Corentin QUINIO, BTS SIO SISR.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
+    <meta property="og:title" content="Logiciels métier sous Windows 11 · Corentin QUINIO">
+    <meta property="og:description" content="Faire fonctionner des logiciels métier anciens sur les postes Windows 11 de la production : droits Active Directory, composants réactivés, procédures pour l'équipe, par Corentin QUINIO, BTS SIO SISR.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/projets/projet24.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/projets/projet24.html">
+    <link rel="icon" href="../../assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/composants.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/pages/fiche.css">
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
+    <script src="../../js/lignes.js" defer></script>
+    <script src="../../js/apparition.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../../css/v6.css">
+    <script src="../../js/v6.js" defer></script>
+</head>
+<body>
+    <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
+    <site-header></site-header>
+
+    <main id="contenu">
+        <section aria-labelledby="project-title">
+            <div class="container">
+                <a href="../projects.html" class="back-link underline-draw">Toutes les réalisations</a>
+
+                <!-- En-tête de la fiche : présentation, puis faits clés -->
+                <div class="fiche-tete">
+                    <header class="page-hero">
+                        <p class="kicker">Entreprise · Terminé</p>
+                        <h1 id="project-title">Faire fonctionner des logiciels métier anciens sous Windows 11</h1>
+                        <p>Installer sur les postes Windows 11 de la production trois applications métier écrites pour d'anciennes versions de Windows, et rédiger leurs procédures pour l'équipe.</p>
+                    </header>
+                    <p class="fiche-faits"><span><b>Cadre</b> Alternance · Cordon Group, mars – avr. 2026</span><span><b>Applications</b> 3 logiciels métier</span><span><b>Livrable</b> Procédures pour l'équipe</span></p>
+                </div>
+
+                <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Windows 11</li><li>Active Directory</li><li>DISM</li><li>PowerShell</li><li>TLS</li><li>SMB</li></ul>
+
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/projets/projet24/logiciels-metier.svg" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/projets/projet24/logiciels-metier.svg" width="1200" height="750" decoding="async" alt="Ce qu'il faut à un poste Windows 11 pour faire tourner un logiciel métier ancien"></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Ce qu'il faut à un poste Windows 11 pour faire tourner un logiciel métier ancien</span></figcaption>
+                        </figure>
+                    </div>
+                    <div class="fiche-texte">
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Sur les postes Windows 11 de la production, des applications métier anciennes ont besoin de composants que le système n'active plus par défaut. Sans eux, elles ne s'installent pas ou ne joignent pas leur base.</dd></div>
+                                    <div><dt>Solution</dt><dd>Une procédure par application : copie depuis le serveur de fichiers, droits par groupes Active Directory, déclaration du poste dans l'outil métier, puis réactivation des seuls composants nécessaires.</dd></div>
+                                    <div><dt>Environnement</dt><dd>Postes Windows 11 de la production, deux domaines Active Directory, serveur de fichiers du service, base SQL de production.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
+                                <h2>Démarche</h2>
+                                <ol class="steps"><li><strong>Installation</strong> : copie de l'application depuis le partage du service informatique vers le poste.</li><li><strong>Droits</strong> : l'utilisateur est ajouté aux groupes Active Directory de l'application, sur les deux domaines : accès au partage, accès à la base.</li><li><strong>Déclaration</strong> : le poste est créé dans l'outil de gestion des machines, en reprenant la configuration d'un poste qui a le même usage.</li><li><strong>Composants Windows</strong> : SMB 1.0 et .NET Framework 3.5 activés ; si .NET refuse de s'installer, DISM depuis l'image de Windows.</li><li><strong>Chiffrement</strong> : les suites TLS dont l'application a besoin sont réactivées en PowerShell.</li><li><strong>Dernière étape</strong> : un composant Visual Basic 6 est enregistré à la main, puis le réglage de connexion est importé et le poste redémarré.</li></ol>
+                            </section>
+                            <section class="onglet">
+                                <h2>Résultat</h2>
+                                <ul class="bullet-list"><li>Les applications fonctionnent sur les postes Windows 11 de la production.</li><li>Trois procédures écrites dans la documentation de l'équipe, à suivre dans l'ordre.</li><li>SMB 1.0 et les suites TLS anciennes sont des risques connus : réactivés seulement sur les postes qui en ont besoin.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Problèmes</h2>
+                                <ul class="bullet-list"><li><strong>.NET Framework 3.5 refuse de s'installer</strong> → installation par DISM avec les sources de l'image de Windows, puis une clé de registre si besoin.</li><li><strong>Application qui ne joint pas sa base</strong> → suites de chiffrement TLS anciennes réactivées en PowerShell.</li><li><strong>Contrôle d'interface manquant au lancement</strong> → composant Visual Basic 6 copié et enregistré avec regsvr32.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
+                                <ul class="bullet-list"><li>Mettre à disposition un service informatique</li><li>Gérer le patrimoine informatique</li><li>Droits par groupes Active Directory</li><li>Rédaction de procédure</li></ul>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="project-nav divided" aria-label="Autres réalisations">
+                <a href="projet15.html"><span class="label"><span class="fleche fleche--gauche" aria-hidden="true"></span> Précédente</span>Installation de postes</a>
+                <a class="next" href="projet2.html"><span class="label">Suivante <span class="fleche" aria-hidden="true"></span></span>SentinelOne</a>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <site-footer></site-footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accès à distance et jeu en streaming · Corentin QUINIO</title>
+    <meta name="description" content="Réseau privé Tailscale entre mes appareils, SSH par clé et jeu en streaming de mon PC vers la TV et le portable (Sunshine, Moonlight), par Corentin QUINIO, BTS SIO SISR.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
+    <meta property="og:title" content="Accès à distance et jeu en streaming · Corentin QUINIO">
+    <meta property="og:description" content="Réseau privé Tailscale entre mes appareils, SSH par clé et jeu en streaming de mon PC vers la TV et le portable (Sunshine, Moonlight), par Corentin QUINIO, BTS SIO SISR.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/projets/projet21.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/projets/projet21.html">
+    <link rel="icon" href="../../assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/composants.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/pages/fiche.css">
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
+    <script src="../../js/lignes.js" defer></script>
+    <script src="../../js/apparition.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../../css/v6.css">
+    <script src="../../js/v6.js" defer></script>
+</head>
+<body>
+    <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
+    <site-header></site-header>
+
+    <main id="contenu">
+        <section aria-labelledby="project-title">
+            <div class="container">
+                <a href="../projects.html" class="back-link underline-draw">Toutes les réalisations</a>
+
+                <!-- En-tête de la fiche : présentation, puis faits clés -->
+                <div class="fiche-tete">
+                    <header class="page-hero">
+                        <p class="kicker">Projet personnel · En cours</p>
+                        <h1 id="project-title">Accès à distance et jeu en streaming à la maison</h1>
+                        <p>Jouer aux jeux du PC fixe sur la TV du salon et depuis le portable, et administrer ce PC à distance, sans ouvrir aucun port sur la box.</p>
+                    </header>
+                    <p class="fiche-faits"><span><b>Cadre</b> Projet personnel</span><span><b>Depuis</b> Novembre 2026</span><span><b>État</b> En service, souris à affiner</span></p>
+                </div>
+
+                <ul class="chips project-tags" aria-label="Technologies utilisées"><li>Tailscale</li><li>OpenSSH</li><li>Sunshine</li><li>Moonlight</li><li>NVENC</li><li>USB/IP</li><li>Windows</li><li>Linux</li></ul>
+
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/projets/perso/acces-distant.svg" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/projets/perso/acces-distant.svg" width="1200" height="750" decoding="async" alt="Le PC fixe, la TV du salon en Wi-Fi local, le portable et le téléphone par le réseau privé Tailscale"></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Le PC fixe, la TV du salon en Wi-Fi local, le portable et le téléphone par le réseau privé Tailscale</span></figcaption>
+                        </figure>
+                        <ol class="galerie-vignettes" aria-label="Toutes les images">
+                            <li><a href="../../assets/projets/perso/acces-distant.svg" data-largeur="1200" data-hauteur="750"><img src="../../assets/projets/perso/acces-distant.svg" width="1200" height="750" loading="lazy" decoding="async" alt="Le PC fixe, la TV du salon en Wi-Fi local, le portable et le téléphone par le réseau privé Tailscale"></a></li>
+                            <li><a href="../../assets/projets/perso/acces-tailscale.webp" data-largeur="1400" data-hauteur="549"><img src="../../assets/projets/perso/acces-tailscale-mini.webp" width="720" height="282" loading="lazy" decoding="async" alt="Le réseau privé Tailscale : les trois appareils et un ping vers le PC fixe (adresses masquées)"></a></li>
+                            <li><a href="../../assets/projets/perso/acces-ssh-sunshine.webp" data-largeur="1400" data-hauteur="711"><img src="../../assets/projets/perso/acces-ssh-sunshine-mini.webp" width="720" height="366" loading="lazy" decoding="async" alt="Le PC fixe administré par SSH : services actifs, connexion par mot de passe désactivée, encodeur NVENC de Sunshine"></a></li>
+                        </ol>
+                    </div>
+                    <div class="fiche-texte">
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Jouer aux jeux de mon PC fixe sur la TV du salon et depuis mon portable, et pouvoir l'administrer à distance, sans exposer ma box ni le PC sur Internet.</dd></div>
+                                    <div><dt>Solution</dt><dd>Un réseau privé chiffré, Tailscale, entre le PC, le portable et le téléphone. SSH par clé seulement. Sunshine diffuse les jeux du PC ; Moonlight les reçoit sur la TV et sur le portable.</dd></div>
+                                    <div><dt>Environnement</dt><dd>PC fixe sous Windows 11 avec une RTX 4070 Ti. Portable sous Arch Linux. Fire TV branchée sur une TV 4K. Box en Wi-Fi.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
+                                <h2>Démarche</h2>
+                                <ol class="steps"><li><strong>Réseau privé</strong> : Tailscale sur les trois appareils. Deux machines portaient le même nom : renommées, une par rôle.</li><li><strong>Administration</strong> : OpenSSH sur le PC Windows, clé du portable seulement, mot de passe interdit, joignable uniquement par le réseau privé.</li><li><strong>Streaming vers la TV</strong> : Sunshine avec l'encodeur de la carte graphique (NVENC), en 4K à 60 images par seconde.</li><li><strong>Diagnostic du lag</strong> : débit mesuré sur la Fire TV, puis réglage de l'encodage et du débit (de 80 à 100 Mb/s).</li><li><strong>Streaming vers le portable</strong> : Moonlight passe par le réseau privé, à la résolution de l'écran du portable.</li><li><strong>Souris</strong> : transmise du portable au PC par USB/IP dans le tunnel, avec une seule commande pour brancher et débrancher.</li></ol>
+                            </section>
+                            <section class="onglet">
+                                <h2>Résultat</h2>
+                                <ul class="bullet-list"><li>Sur la TV, le lag a presque disparu à 100 Mb/s.</li><li>Le PC s'administre à distance sans aucun port ouvert sur la box.</li><li>La souris par USB/IP fonctionne, mais n'est pas encore parfaitement fluide.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Problèmes</h2>
+                                <ul class="bullet-list"><li><strong>Image saccadée sur la TV</strong> → 360 Mb/s mesurés sur la Fire TV : le débit n'était pas en cause. Le décalage du son suivait les images perdues. Encodage et débit réglés.</li><li><strong>Clics ignorés dans un jeu en ligne</strong> → son anti-triche refuse la souris simulée par le streaming : la vraie souris est transmise par USB/IP.</li><li><strong>Souris pas assez fluide</strong> → fréquence de la souris abaissée à 500 Hz ; autres pistes en test (liaison Wi-Fi, mode de réception).</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
+                                <ul class="bullet-list"><li>Mettre à disposition un service informatique</li><li>Répondre aux incidents et aux demandes</li><li>Sécurisation des accès distants</li><li>Diagnostic par élimination</li></ul>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="project-nav divided" aria-label="Autres réalisations">
+                <a href="projet14.html"><span class="label"><span class="fleche fleche--gauche" aria-hidden="true"></span> Précédente</span>Oghma</a>
+                <a class="next" href="projet12.html"><span class="label">Suivante <span class="fleche" aria-hidden="true"></span></span>Support au quotidien</a>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <site-footer></site-footer>
+</body>
+</html>

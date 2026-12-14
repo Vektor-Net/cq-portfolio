@@ -35,7 +35,8 @@
     <main id="contenu">
         <section aria-labelledby="page-title">
             <div class="container">
-                <!-- Bandeau d'ouverture : le logo en grand, la présentation, puis les chiffres clés du groupe -->
+                <!-- Ouverture : seule à l'écran en arrivant. Le logo et la présentation au milieu, les chiffres clés
+                     en bas, puis l'invite à défiler -->
                 <div class="company-opening">
                 <div class="company-hero">
                     <h1 id="page-title" class="visually-hidden">Mon entreprise : Cordon Group</h1>
@@ -48,6 +49,7 @@
                     <li><strong data-compte>42 sites</strong><span>Dans 13 pays</span></li>
                     <li><strong data-compte>420 M€</strong><span>Chiffre d'affaires</span></li>
                 </ul>
+                <a class="bandeau-suite" href="#group-title">Défiler</a>
                 </div>
 
                 <!-- Le groupe : activités, puis la carte des implantations sur toute la largeur -->
@@ -74,6 +76,18 @@
                             </ol>
                             <span class="cycle-comete" aria-hidden="true"></span>
                             <p class="cycle-centre" aria-hidden="true"><small>Cycle de vie</small><span style="--i: 0"><i>01</i>Fabrication</span><span style="--i: 1"><i>02</i>Logistique</span><span style="--i: 2"><i>03</i>Réparation</span><span style="--i: 3"><i>04</i>Seconde vie</span><span style="--i: 4"><i>05</i>Recyclage</span></p>
+                        </div>
+                        <!-- Sociétés du groupe : leurs logos, teintés à la couleur du site, défilent en boucle -->
+                        <div class="societes">
+                            <h3>Sociétés du groupe</h3>
+                            <div class="defile defile--logos">
+                                <div class="defile-piste">
+                                    <ul><li><span class="logo" role="img" aria-label="Cordon Electronics" style="mask-image: url(../assets/cordon/societes/cordon-electronics.webp); --ratio: 194 / 160; --taille: 1.25"></span></li><li><span class="logo" role="img" aria-label="Mobiltron" style="mask-image: url(../assets/cordon/societes/mobiltron.webp); --ratio: 320 / 160; --taille: 1"></span></li><li><span class="logo" role="img" aria-label="RSB" style="mask-image: url(../assets/cordon/societes/rsb.webp); --ratio: 160 / 160; --taille: 1.15"></span></li><li><span class="logo" role="img" aria-label="HexaDC" style="mask-image: url(../assets/cordon/societes/hexadc.webp); --ratio: 544 / 160; --taille: 0.8"></span></li><li><span class="logo" role="img" aria-label="SBE" style="mask-image: url(../assets/cordon/societes/sbe.webp); --ratio: 255 / 160; --taille: 1.1"></span></li><li><span class="logo" role="img" aria-label="TAMET" style="mask-image: url(../assets/cordon/societes/tamet.webp); --ratio: 426 / 160; --taille: 0.85"></span></li><li><span class="logo" role="img" aria-label="Cadaoz" style="mask-image: url(../assets/cordon/societes/cadaoz.webp); --ratio: 356 / 160; --taille: 0.85"></span></li></ul>
+                                    <ul aria-hidden="true"><li><span class="logo" role="img" aria-label="Cordon Electronics" style="mask-image: url(../assets/cordon/societes/cordon-electronics.webp); --ratio: 194 / 160; --taille: 1.25"></span></li><li><span class="logo" role="img" aria-label="Mobiltron" style="mask-image: url(../assets/cordon/societes/mobiltron.webp); --ratio: 320 / 160; --taille: 1"></span></li><li><span class="logo" role="img" aria-label="RSB" style="mask-image: url(../assets/cordon/societes/rsb.webp); --ratio: 160 / 160; --taille: 1.15"></span></li><li><span class="logo" role="img" aria-label="HexaDC" style="mask-image: url(../assets/cordon/societes/hexadc.webp); --ratio: 544 / 160; --taille: 0.8"></span></li><li><span class="logo" role="img" aria-label="SBE" style="mask-image: url(../assets/cordon/societes/sbe.webp); --ratio: 255 / 160; --taille: 1.1"></span></li><li><span class="logo" role="img" aria-label="TAMET" style="mask-image: url(../assets/cordon/societes/tamet.webp); --ratio: 426 / 160; --taille: 0.85"></span></li><li><span class="logo" role="img" aria-label="Cadaoz" style="mask-image: url(../assets/cordon/societes/cadaoz.webp); --ratio: 356 / 160; --taille: 0.85"></span></li></ul>
+                                    <ul aria-hidden="true"><li><span class="logo" role="img" aria-label="Cordon Electronics" style="mask-image: url(../assets/cordon/societes/cordon-electronics.webp); --ratio: 194 / 160; --taille: 1.25"></span></li><li><span class="logo" role="img" aria-label="Mobiltron" style="mask-image: url(../assets/cordon/societes/mobiltron.webp); --ratio: 320 / 160; --taille: 1"></span></li><li><span class="logo" role="img" aria-label="RSB" style="mask-image: url(../assets/cordon/societes/rsb.webp); --ratio: 160 / 160; --taille: 1.15"></span></li><li><span class="logo" role="img" aria-label="HexaDC" style="mask-image: url(../assets/cordon/societes/hexadc.webp); --ratio: 544 / 160; --taille: 0.8"></span></li><li><span class="logo" role="img" aria-label="SBE" style="mask-image: url(../assets/cordon/societes/sbe.webp); --ratio: 255 / 160; --taille: 1.1"></span></li><li><span class="logo" role="img" aria-label="TAMET" style="mask-image: url(../assets/cordon/societes/tamet.webp); --ratio: 426 / 160; --taille: 0.85"></span></li><li><span class="logo" role="img" aria-label="Cadaoz" style="mask-image: url(../assets/cordon/societes/cadaoz.webp); --ratio: 356 / 160; --taille: 0.85"></span></li></ul>
+                                    <ul aria-hidden="true"><li><span class="logo" role="img" aria-label="Cordon Electronics" style="mask-image: url(../assets/cordon/societes/cordon-electronics.webp); --ratio: 194 / 160; --taille: 1.25"></span></li><li><span class="logo" role="img" aria-label="Mobiltron" style="mask-image: url(../assets/cordon/societes/mobiltron.webp); --ratio: 320 / 160; --taille: 1"></span></li><li><span class="logo" role="img" aria-label="RSB" style="mask-image: url(../assets/cordon/societes/rsb.webp); --ratio: 160 / 160; --taille: 1.15"></span></li><li><span class="logo" role="img" aria-label="HexaDC" style="mask-image: url(../assets/cordon/societes/hexadc.webp); --ratio: 544 / 160; --taille: 0.8"></span></li><li><span class="logo" role="img" aria-label="SBE" style="mask-image: url(../assets/cordon/societes/sbe.webp); --ratio: 255 / 160; --taille: 1.1"></span></li><li><span class="logo" role="img" aria-label="TAMET" style="mask-image: url(../assets/cordon/societes/tamet.webp); --ratio: 426 / 160; --taille: 0.85"></span></li><li><span class="logo" role="img" aria-label="Cadaoz" style="mask-image: url(../assets/cordon/societes/cadaoz.webp); --ratio: 356 / 160; --taille: 0.85"></span></li></ul>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>

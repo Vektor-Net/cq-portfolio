@@ -8,11 +8,15 @@
  */
 
 /* ---------- 1. Ouverture ---------- */
+/* Seule à l'écran en arrivant : elle prend toute la hauteur sous la barre. Le logo et la présentation,
+   en grand, occupent le milieu ; la bande des chiffres est calée en bas, au-dessus de l'invite à défiler. */
 .company-opening {
+    position: relative;                 /* porte l'invite à défiler (.bandeau-suite) */
     display: grid;
-    align-content: center;
-    gap: var(--e7);
-    min-height: calc(100svh - var(--entete) - 2 * var(--e8));
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--e6);
+    min-height: calc(100svh - var(--entete) - var(--e8));   /* l'écran, moins la barre et la marge haute de la section */
+    padding-bottom: calc(var(--e6) + var(--e8));   /* la place de l'invite à défiler */
 }
 
 .company-hero {
@@ -20,19 +24,20 @@
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--e8);
     align-items: center;
+    align-self: center;
 }
 
 .company-logo {
-    width: clamp(9rem, 20vw, 15rem);
+    width: clamp(10rem, 22vw, 18rem);
     animation: monte var(--lent) var(--courbe) backwards;
 }
 
 .company-hero p {
-    max-width: 34rem;
-    padding-left: var(--e6);
+    max-width: 44rem;
+    padding-left: var(--e7);
     border-left: 1px solid var(--filet-fort);
-    font-size: var(--fs-xl);
-    line-height: 1.45;
+    font-size: clamp(var(--fs-xl), 2.3vw, 1.9rem);
+    line-height: 1.35;
     color: var(--texte-fort);
     animation: monte var(--lent) var(--courbe) 0.1s backwards;
 }
@@ -72,18 +77,29 @@
 
 /* ---------- 2. Le groupe ---------- */
 .company-opening + .company-block {
-    margin-top: var(--e8);
+    margin-top: var(--e6);
+}
+
+/* « Le groupe » occupe l'écran : arrivé dessus, on ne voit pas encore le début de « Mon site ». Sa hauteur
+   est celle de l'écran sous la barre, un peu moins : le filet de la partie suivante reste sous le bord. */
+@media (min-width: 861px) and (min-height: 640px) {
+    .company-opening + .company-block {
+        display: grid;
+        align-content: center;
+        min-height: calc(100svh - var(--entete) - var(--e5));
+    }
 }
 
 /* Le groupe : à gauche le texte, puis la carte des implantations ; à droite le cycle de vie, centré sur
    la hauteur des deux. Au téléphone : texte, cycle, carte, l'un sous l'autre. */
 .group-intro {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
         "texte cycle"
-        "carte cycle";
-    gap: var(--e6) var(--e7);
+        "carte cycle"
+        "societes societes";
+    gap: var(--e6);
     align-items: center;
 }
 
@@ -94,7 +110,8 @@
 
 .group-intro .prose p {
     max-width: 36rem;
-    font-size: var(--fs-lg);
+    font-size: var(--fs-xl);
+    line-height: 1.5;
 }
 
 .group-intro .world-map {
@@ -118,13 +135,13 @@
 }
 
 .cycle-vie {
-    --d: 17rem;
+    --d: 19rem;
     --cycle-t: 12.5s;
     --cycle-avance: 0.3s;               /* l'étape s'allume quand la tête arrive, pas après */
     position: relative;
     width: var(--d);
     height: var(--d);
-    margin: var(--e6) 6.5rem;
+    margin: var(--e6) 6rem;
 }
 
 .cycle {
@@ -132,7 +149,7 @@
     inset: 0;
     border: 1px solid var(--filet-fort);
     border-radius: 50%;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-md);
     font-weight: 500;
 }
 
@@ -254,7 +271,7 @@
     grid-area: 2 / 1;
     display: grid;
     align-content: center;
-    font-size: var(--fs-lg);
+    font-size: var(--fs-xl);
     font-weight: 600;
     line-height: 1.15;
     color: var(--texte-fort);
@@ -458,7 +475,8 @@
     margin-bottom: var(--e7);
 }
 
-.outils-defile h3 {
+.outils-defile h3,
+.societes h3 {
     margin-bottom: var(--e3);
     font-family: var(--police-mono);
     font-size: var(--fs-xs);
@@ -493,24 +511,61 @@
     align-items: center;
 }
 
-/* Un nom d'outil, puis un nœud du câble avant le suivant */
+/* Un nom d'outil en chasse fixe, discret, puis un petit nœud du câble avant le suivant */
 .defile li {
     display: flex;
     align-items: center;
-    gap: var(--e5);
-    padding: var(--e4) var(--e5) var(--e4) 0;
-    font-size: var(--fs-xl);
-    font-weight: 500;
+    gap: var(--e4);
+    padding: var(--e3) var(--e4) var(--e3) 0;
+    font-family: var(--police-mono);
+    font-size: var(--fs-sm);
     white-space: nowrap;
-    color: var(--texte-fort);
+    color: var(--texte-discret);
 }
 
 .defile li::after {
     content: '';
-    width: 6px;
-    height: 6px;
-    border: 1.5px solid var(--accent);
+    width: 4px;
+    height: 4px;
+    border: 1px solid var(--accent);
     border-radius: var(--rayon-rond);
+}
+
+/* Sociétés du groupe : le même bandeau, avec des logos. Chaque logo est un masque (fichier blanc sur
+   transparent) rempli de la couleur d'accent : une seule teinte, celle du site, quelle que soit la marque.
+   La liste est écrite quatre fois (trop courte sinon pour couvrir la largeur pendant la boucle). */
+.societes {
+    grid-area: societes;
+    margin-top: var(--e4);
+}
+
+.defile--logos .defile-piste {
+    animation-duration: 36s;
+}
+
+.defile--logos li {
+    padding-block: var(--e4);
+    padding-right: var(--e7);
+}
+
+.defile--logos li::after {
+    display: none;
+}
+
+.defile--logos .logo {
+    display: block;
+    height: calc(2.5rem * var(--taille, 1));   /* réglée par logo, pour un même poids visuel */
+    aspect-ratio: var(--ratio);
+    background: var(--accent);
+    opacity: 0.8;
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;   /* l'image du masque est dans la page : une url() relative y reste juste */
+    transition: opacity 0.3s var(--courbe);
+}
+
+.defile--logos li:hover .logo {
+    opacity: 1;
 }
 
 /* Sans mouvement : une liste fixe qui passe à la ligne, sans la copie */
@@ -530,7 +585,7 @@
     }
 
     .defile li {
-        font-size: var(--fs-lg);
+        font-size: var(--fs-sm);
     }
 }
 
@@ -565,6 +620,7 @@
 @media (max-width: 860px) {
     .company-opening {
         min-height: 0;
+        padding-bottom: 0;
     }
 
     .company-hero,
@@ -574,7 +630,7 @@
     }
 
     .group-intro {
-        grid-template-areas: "texte" "cycle" "carte";
+        grid-template-areas: "texte" "cycle" "carte" "societes";
     }
 
     .company-hero p {

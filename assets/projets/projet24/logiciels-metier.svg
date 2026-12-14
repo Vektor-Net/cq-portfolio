@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <!-- Ce qu'il faut à un poste Windows 11 pour faire tourner un logiciel métier ancien : la copie de l'application,
+       des droits par groupes AD sur deux domaines, la déclaration du poste, puis quelques composants réactivés. -->
+  <rect width="1200" height="750" fill="#090E1E"/>
+  <g fill="none" stroke="#A3B1C6" stroke-opacity=".12"><path d="M0 125H1200M0 250H1200M0 375H1200M0 500H1200M0 625H1200M200 0V750M400 0V750M600 0V750M800 0V750M1000 0V750"/></g>
+  <text x="60" y="70" fill="#9EC5FF" font-family="'IBM Plex Mono', monospace" font-size="17" letter-spacing="3">UN LOGICIEL MÉTIER ANCIEN SUR UN POSTE WINDOWS 11</text>
+
+  <!-- Étapes -->
+  <g font-size="16" fill="#CBD5E1">
+    <rect x="60" y="120" width="500" height="100" rx="14" fill="#0F162C" stroke="#A3B1C6" stroke-opacity=".4"/>
+    <text x="90" y="157" fill="#9EC5FF" font-family="'IBM Plex Mono', monospace" font-size="14">01 · INSTALLATION</text>
+    <text x="90" y="186">Copie de l'application depuis le partage</text>
+    <text x="90" y="208">du service informatique</text>
+
+    <rect x="60" y="240" width="500" height="100" rx="14" fill="#0F162C" stroke="#A3B1C6" stroke-opacity=".4"/>
+    <text x="90" y="277" fill="#9EC5FF" font-family="'IBM Plex Mono', monospace" font-size="14">02 · DROITS</text>
+    <text x="90" y="306">Groupes Active Directory de l'application,</text>
+    <text x="90" y="328">sur deux domaines (partage et base SQL)</text>
+
+    <rect x="60" y="360" width="500" height="100" rx="14" fill="#0F162C" stroke="#A3B1C6" stroke-opacity=".4"/>
+    <text x="90" y="397" fill="#9EC5FF" font-family="'IBM Plex Mono', monospace" font-size="14">03 · DÉCLARATION</text>
+    <text x="90" y="426">Poste créé dans l'outil métier, en copiant</text>
+    <text x="90" y="448">la configuration d'un poste au même usage</text>
+
+    <rect x="60" y="480" width="500" height="150" rx="14" fill="#0F162C" stroke="#9EC5FF" stroke-width="1.5"/>
+    <text x="90" y="517" fill="#9EC5FF" font-family="'IBM Plex Mono', monospace" font-size="14">04 · COMPATIBILITÉ WINDOWS 11</text>
+    <text x="90" y="546">• SMB 1.0 et .NET Framework 3.5 (DISM au besoin)</text>
+    <text x="90" y="574">• Suites de chiffrement TLS réactivées</text>
+    <text x="90" y="602">• Composant Visual Basic 6 enregistré</text>
+  </g>
+  <g fill="none" stroke="#9EC5FF" stroke-width="2"><path d="M560 170 H640 V555 M560 290 H640 M560 410 H640 M560 555 H640"/><path d="M640 375 H720" stroke-width="2.5"/></g>
+
+  <!-- Poste et base -->
+  <rect x="720" y="290" width="420" height="170" rx="14" fill="#0F162C" stroke="#9EC5FF" stroke-width="1.5"/>
+  <text x="930" y="345" fill="#FFFFFF" font-size="24" font-weight="600" text-anchor="middle">Poste Windows 11</text>
+  <text x="930" y="375" fill="#94A3BA" font-family="'IBM Plex Mono', monospace" font-size="14" text-anchor="middle">poste de la production</text>
+  <text x="930" y="420" fill="#CBD5E1" font-size="17" text-anchor="middle">L'application métier se lance</text>
+  <text x="930" y="443" fill="#CBD5E1" font-size="17" text-anchor="middle">et joint sa base</text>
+  <path d="M930 460 V540" fill="none" stroke="#9EC5FF" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <rect x="800" y="540" width="260" height="70" rx="14" fill="#0F162C" stroke="#A3B1C6" stroke-opacity=".4"/>
+  <text x="930" y="582" fill="#FFFFFF" font-size="18" font-weight="600" text-anchor="middle">Base SQL de production</text>
+  <g fill="#090E1E" stroke="#9EC5FF" stroke-width="2.5"><circle cx="720" cy="375" r="6"/><circle cx="930" cy="460" r="6"/><circle cx="930" cy="540" r="6"/></g>
+  <text x="60" y="690" fill="#94A3BA" font-size="16">SMB 1.0 et les suites TLS anciennes sont des risques connus : réactivés seulement sur les postes qui en ont besoin</text>
+</svg>

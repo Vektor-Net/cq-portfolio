@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interconnexion de réseaux avec pfSense · Corentin QUINIO</title>
+    <meta name="description" content="Relier un réseau Debian et un réseau Windows par un pfSense (filtrage, NAT, DHCP et DNS), puis relier mon réseau à celui d'un camarade par du routage statique et un relais DHCP, par Corentin QUINIO, BTS SIO SISR.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Portfolio de Corentin QUINIO">
+    <meta property="og:title" content="Interconnexion de réseaux avec pfSense · Corentin QUINIO">
+    <meta property="og:description" content="Relier un réseau Debian et un réseau Windows par un pfSense (filtrage, NAT, DHCP et DNS), puis relier mon réseau à celui d'un camarade par du routage statique et un relais DHCP, par Corentin QUINIO, BTS SIO SISR.">
+    <meta property="og:url" content="https://vektor-net.github.io/cq-portfolio/pages/projets/projet23.html">
+    <link rel="canonical" href="https://vektor-net.github.io/cq-portfolio/pages/projets/projet23.html">
+    <link rel="icon" href="../../assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/composants.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/pages/fiche.css">
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/galerie.js" defer></script>
+    <script src="../../js/onglets.js" defer></script>
+    <script src="../../js/lignes.js" defer></script>
+    <script src="../../js/apparition.js" defer></script>
+    <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
+    <link rel="stylesheet" href="../../css/v6.css">
+    <script src="../../js/v6.js" defer></script>
+</head>
+<body>
+    <!-- En-tête et pied de page : écrits une seule fois dans js/layout.js -->
+    <site-header></site-header>
+
+    <main id="contenu">
+        <section aria-labelledby="project-title">
+            <div class="container">
+                <a href="../projects.html" class="back-link underline-draw">Toutes les réalisations</a>
+
+                <!-- En-tête de la fiche : présentation, puis faits clés -->
+                <div class="fiche-tete">
+                    <header class="page-hero">
+                        <p class="kicker">Formation · Terminé</p>
+                        <h1 id="project-title">Interconnexion de réseaux avec pfSense : routage, NAT, DHCP et DNS</h1>
+                        <p>Relier un réseau Debian et un réseau Windows par un pfSense et leur donner Internet, puis relier mon réseau à celui d'un camarade et faire distribuer ses adresses par mon serveur DHCP.</p>
+                    </header>
+                    <p class="fiche-faits"><span><b>Cadre</b> BTS SIO · 1ʳᵉ et 2ᵉ année, lab</span><span><b>Temps 1</b> Un pfSense entre deux réseaux</span><span><b>Temps 2</b> Deux pfSense en binôme</span></p>
+                </div>
+
+                <ul class="chips project-tags" aria-label="Technologies utilisées"><li>pfSense</li><li>Routage statique</li><li>NAT</li><li>DHCP</li><li>Bind9</li><li>Windows Server</li><li>Debian</li></ul>
+
+                <!-- À gauche, les images qu'on parcourt (js/galerie.js) ; à droite, le texte par onglets (js/onglets.js) -->
+                <div class="fiche-corps">
+                    <div class="galerie" data-galerie>
+                        <figure class="galerie-cadre">
+                            <a class="galerie-image" href="../../assets/projets/projet23/ping-windows-debian.webp" target="_blank" rel="noopener" title="Voir l'image en grand"><img src="../../assets/projets/projet23/ping-windows-debian.webp" width="1046" height="524" decoding="async" alt="Depuis Windows, par la passerelle pfSense : le serveur Debian de l&#x27;autre réseau répond"></a>
+                            <figcaption class="galerie-verre"><span class="galerie-legende">Depuis Windows, par la passerelle pfSense : le serveur Debian de l&#x27;autre réseau répond</span></figcaption>
+                        </figure>
+                        <ol class="galerie-vignettes" aria-label="Toutes les images">
+                            <li><a href="../../assets/projets/projet23/ping-windows-debian.webp" data-largeur="1046" data-hauteur="524"><img src="../../assets/projets/projet23/ping-windows-debian-mini.webp" width="720" height="361" loading="lazy" decoding="async" alt="Depuis Windows, par la passerelle pfSense : le serveur Debian de l&#x27;autre réseau répond"></a></li>
+                            <li><a href="../../assets/projets/projet23/ping-debian-windows.webp" data-largeur="1600" data-hauteur="978"><img src="../../assets/projets/projet23/ping-debian-windows-mini.webp" width="720" height="440" loading="lazy" decoding="async" alt="Depuis le serveur Debian : les machines du réseau Windows répondent"></a></li>
+                            <li><a href="../../assets/projets/projet23/interfaces.webp" data-largeur="1600" data-hauteur="880"><img src="../../assets/projets/projet23/interfaces-mini.webp" width="720" height="396" loading="lazy" decoding="async" alt="Affectation des cartes en console : WAN et LAN"></a></li>
+                            <li><a href="../../assets/projets/projet23/lan-fixe.webp" data-largeur="1600" data-hauteur="885"><img src="../../assets/projets/projet23/lan-fixe-mini.webp" width="720" height="398" loading="lazy" decoding="async" alt="Le LAN en adresse fixe, passerelle du réseau Windows"></a></li>
+                            <li><a href="../../assets/projets/projet23/reseaux-prives.webp" data-largeur="1230" data-hauteur="628"><img src="../../assets/projets/projet23/reseaux-prives-mini.webp" width="720" height="368" loading="lazy" decoding="async" alt="Réseaux privés autorisés sur l&#x27;interface WAN"></a></li>
+                            <li><a href="../../assets/projets/projet23/regle-pass.webp" data-largeur="1148" data-hauteur="766"><img src="../../assets/projets/projet23/regle-pass-mini.webp" width="720" height="480" loading="lazy" decoding="async" alt="Une règle Pass pour laisser passer le trafic"></a></li>
+                            <li><a href="../../assets/projets/projet23/trois-cartes.webp" data-largeur="1600" data-hauteur="859"><img src="../../assets/projets/projet23/trois-cartes-mini.webp" width="720" height="387" loading="lazy" decoding="async" alt="Troisième carte : WAN vers Internet, LAN et OPT1 pour les deux réseaux"></a></li>
+                            <li><a href="../../assets/projets/projet23/nat-sortant.webp" data-largeur="826" data-hauteur="1208"><img src="../../assets/projets/projet23/nat-sortant-mini.webp" width="720" height="1053" loading="lazy" decoding="async" alt="NAT sortant automatique : les deux réseaux sortent par le WAN"></a></li>
+                            <li><a href="../../assets/projets/projet23/dhcp-debian.webp" data-largeur="1546" data-hauteur="598"><img src="../../assets/projets/projet23/dhcp-debian-mini.webp" width="720" height="278" loading="lazy" decoding="async" alt="L&#x27;étendue DHCP du réseau Debian (isc-dhcp-server)"></a></li>
+                            <li><a href="../../assets/projets/projet23/interconnexion.svg" data-largeur="1200" data-hauteur="750"><img src="../../assets/projets/projet23/interconnexion.svg" width="1200" height="750" loading="lazy" decoding="async" alt="En binôme : deux réseaux reliés par des routes statiques en miroir et un relais DHCP"></a></li>
+                        </ol>
+                    </div>
+                    <div class="fiche-texte">
+                        <p class="fiche-doc"><a class="btn btn--cadre" href="../../documents/interconnexion-pfsense.pdf" target="_blank" rel="noopener">Lire la documentation (PDF, 8 pages) <span class="fleche" aria-hidden="true"></span></a></p>
+                        <div class="onglets" data-onglets>
+                            <section class="onglet">
+                                <h2>Contexte</h2>
+                                <dl class="contexte">
+                                    <div><dt>Besoin</dt><dd>Deux réseaux isolés, l'un sous Debian, l'autre sous Windows, doivent communiquer, sortir sur Internet et disposer de leurs services. Plus tard, mon réseau doit rejoindre celui d'un camarade, chacun derrière son pfSense.</dd></div>
+                                    <div><dt>Solution</dt><dd>Un pfSense à trois cartes qui route et filtre entre les deux réseaux, avec un NAT vers Internet ; DHCP et DNS sous Debian. Puis, en binôme, des routes statiques en miroir et un relais DHCP.</dd></div>
+                                    <div><dt>Environnement</dt><dd>pfSense sous VMware, Windows Server (Active Directory, DNS, DHCP), Debian (isc-dhcp-server, Bind9), clients Windows et Debian.</dd></div>
+                                </dl>
+                            </section>
+                            <section class="onglet">
+                                <h2>Démarche</h2>
+                                <ol class="steps"><li><strong>Deux réseaux, un pfSense</strong> : une carte par segment, WAN et LAN affectés en console, le LAN en adresse fixe comme passerelle.</li><li><strong>Filtrage</strong> : réseaux privés autorisés sur le WAN et une règle Pass par réseau : le ping passe dans les deux sens.</li><li><strong>Internet</strong> : une troisième carte en WAN, repérée par son adresse MAC, et le NAT sortant automatique pour les deux réseaux.</li><li><strong>Services</strong> : DHCP isc sous Debian, avec pfSense comme passerelle ; Bind9 pour la zone locale, pfSense en relais DNS.</li><li><strong>En binôme</strong> : routes statiques en miroir vers le LAN du voisin, exception au NAT sortant, puis relais DHCP vers mon Windows Server.</li><li><strong>Diagnostic</strong> : du plus proche au plus loin : ping depuis pfSense, configuration du poste, tracert, capture de paquets, journal du pare-feu.</li></ol>
+                            </section>
+                            <section class="onglet">
+                                <h2>Résultat</h2>
+                                <ul class="bullet-list"><li>Le réseau Debian et le réseau Windows se joignent, sortent sur Internet et ont leurs services DHCP et DNS.</li><li>En binôme, les deux réseaux se joignent dans les deux sens, et le DHCP de l'un sert les clients de l'autre.</li><li>Une documentation de 8 pages, captures à l'appui.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Problèmes</h2>
+                                <ul class="bullet-list"><li><strong>Ping bloqué entre les réseaux</strong> → adresses privées bloquées sur le WAN et aucune règle par défaut : les deux corrigés.</li><li><strong>Plus rien ne passe après la troisième carte</strong> → les cartes avaient changé de nom : repérées par leur adresse MAC, règles refaites.</li><li><strong>Noms d'Internet non résolus</strong> → le DNS était bloqué par le pare-feu : règle ouverte pour le test, à limiter au port 53.</li><li><strong>Routage dans un seul sens</strong> → la route statique manquait chez le voisin : posée en miroir.</li><li><strong>Bureau à distance refusé à un compte du domaine</strong> → le droit venait d'une GPO du domaine, vérifiée avec rsop.msc.</li></ul>
+                            </section>
+                            <section class="onglet">
+                                <h2>Compétences</h2>
+                                <ul class="bullet-list"><li>Mettre à disposition un service informatique</li><li>Répondre aux incidents et aux demandes</li><li>Routage statique et NAT</li><li>Diagnostic par élimination</li></ul>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="project-nav divided" aria-label="Autres réalisations">
+                <a href="projet7.html"><span class="label"><span class="fleche fleche--gauche" aria-hidden="true"></span> Précédente</span>VPN OpenVPN + AD</a>
+                <a class="next" href="projet25.html"><span class="label">Suivante <span class="fleche" aria-hidden="true"></span></span>Murmur</a>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <site-footer></site-footer>
+</body>
+</html>

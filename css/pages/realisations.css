@@ -31,38 +31,8 @@
 }
 
 /* ---------- 2. Vitrine ---------- */
-/* Trois cartes visibles (deux en tablette, une et le bord de la suivante au téléphone). La piste reste
-   dans la colonne de la page ; elle défile à la molette, au doigt ou avec les flèches (js/vitrine.js). */
-.vitrine-piste {
-    --visibles: 3;
-    --ecart: var(--e5);
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: calc((100% - (var(--visibles) - 1) * var(--ecart)) / var(--visibles));
-    gap: var(--ecart);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-}
+/* La piste et ses flèches sont une brique commune (composants.css §9) ; ici, le nombre de cartes visibles. */
 
-.vitrine-piste::-webkit-scrollbar {
-    display: none;
-}
-
-.vitrine-piste > li {
-    display: grid;
-    scroll-snap-align: start;
-}
-
-/* Flèches et compteur, à droite du titre du groupe : discrets (.nav-fleches, composants.css) */
-.vitrine-nav {
-    margin-left: auto;
-}
-
-.vitrine-nav[hidden] {
-    display: none;
-}
 
 /* ---------- 3. Carte ---------- */
 /* L'aperçu, puis l'état en chasse fixe (un point à la couleur du groupe), le titre et deux lignes.

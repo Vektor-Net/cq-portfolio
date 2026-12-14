@@ -26,6 +26,9 @@
     <script src="js/pluie.js" defer></script>
     <script src="js/frappe.js" defer></script>
     <script src="js/carte.js" defer></script>
+    <script src="js/sous-verre.js" defer></script>
+    <script src="js/retourne.js" defer></script>
+    <script src="js/vitrine.js" defer></script>
     <!-- Mouvement : css/v6.css + js/v6.js (la classe d'attente est posée par js/layout.js) -->
     <link rel="stylesheet" href="css/v6.css">
     <script src="js/v6.js" defer></script>
@@ -92,7 +95,7 @@
                     <span class="carte-face">
                         <img src="assets/portrait.webp" width="720" height="900" loading="lazy" decoding="async" alt="Portrait illustré de Corentin QUINIO.">
                     </span>
-                    <span class="carte-face carte-dos">
+                    <span class="carte-face carte-dos dos-acrylique">
                         <span><small>Formation</small><b>BTS SIO option SISR</b>AFTEC Rennes · 2025 – 2027</span>
                         <span><small>Alternance</small><b>Technicien systèmes &amp; réseaux</b>Cordon Group · Quévert (22)</span>
                         <span><small>Objectif</small><b>Bachelor systèmes &amp; cybersécurité</b>En alternance, rentrée 2027</span>
@@ -156,6 +159,86 @@
                         </li>
                     </ol>
                 </div>
+            </div>
+        </section>
+
+        <!-- ========== Attestations : cartes qui se retournent, sur une piste qui défile ==========
+             Devant : l'attestation encadrée, sous verre (js/sous-verre.js). Derrière : son résumé, avec un
+             sceau qui se dessine au retournement (js/retourne.js). Flèches et compteur : js/vitrine.js.
+             Style : css/pages/accueil.css §5. Ajouter une attestation = un <li> de plus. -->
+        <section id="attestations" class="ecran" aria-labelledby="attestations-titre">
+            <div class="container">
+                <div class="vitrine-tete">
+                    <h2 id="attestations-titre" class="section-title">Attestations</h2>
+                </div>
+                <ol class="attestations vitrine-piste" data-reveal="cascade">
+                    <li>
+                        <button class="attestation" type="button" aria-pressed="false" aria-label="Retourner l'attestation « Notions de base sur les réseaux »" data-retourne>
+                            <span class="attestation-face">
+                                <span class="sous-verre" data-sous-verre><img src="assets/attestations/cisco-notions-de-base-mini.webp" width="760" height="515" loading="lazy" decoding="async" alt="Attestation Cisco Networking Academy : Notions de base sur les réseaux"></span>
+                            </span>
+                            <span class="attestation-face attestation-dos dos-acrylique">
+                                <svg class="sceau" viewBox="0 0 64 64" aria-hidden="true">
+                                    <circle class="sceau-dents" cx="32" cy="32" r="23"/>
+                                    <circle class="sceau-anneau" cx="32" cy="32" r="29" pathLength="1"/>
+                                    <path class="sceau-coche" d="M22 33 l7 7 l14 -16" pathLength="1"/>
+                                </svg>
+                                <span class="attestation-num">01 · Cisco Networking Academy</span>
+                                <span class="attestation-titre">Notions de base sur les réseaux</span>
+                                <span class="attestation-vo" lang="en">Networking Basics</span>
+                                <span class="attestation-pied">
+                                    <span><small>Validée le</small><time datetime="2025-12-30">30 déc. 2025</time></span>
+                                    <span><small>Délivrée par</small>AFTEC Rennes</span>
+                                </span>
+                            </span>
+                        </button>
+                        <a class="attestation-lien underline-draw" href="assets/attestations/cisco-notions-de-base.webp" target="_blank" rel="noopener">Voir en grand</a>
+                    </li>
+                    <li>
+                        <button class="attestation" type="button" aria-pressed="false" aria-label="Retourner l'attestation « Équipements réseau et configuration de base »" data-retourne>
+                            <span class="attestation-face">
+                                <span class="sous-verre" data-sous-verre><img src="assets/attestations/cisco-equipements-configuration-mini.webp" width="760" height="515" loading="lazy" decoding="async" alt="Attestation Cisco Networking Academy : Équipements réseau et configuration de base"></span>
+                            </span>
+                            <span class="attestation-face attestation-dos dos-acrylique">
+                                <svg class="sceau" viewBox="0 0 64 64" aria-hidden="true">
+                                    <circle class="sceau-dents" cx="32" cy="32" r="23"/>
+                                    <circle class="sceau-anneau" cx="32" cy="32" r="29" pathLength="1"/>
+                                    <path class="sceau-coche" d="M22 33 l7 7 l14 -16" pathLength="1"/>
+                                </svg>
+                                <span class="attestation-num">02 · Cisco Networking Academy</span>
+                                <span class="attestation-titre">Équipements réseau et configuration de base</span>
+                                <span class="attestation-vo" lang="en">Networking Devices and Initial Configuration</span>
+                                <span class="attestation-pied">
+                                    <span><small>Validée le</small><time datetime="2026-05-22">22 mai 2026</time></span>
+                                    <span><small>Délivrée par</small>AFTEC Rennes</span>
+                                </span>
+                            </span>
+                        </button>
+                        <a class="attestation-lien underline-draw" href="assets/attestations/cisco-equipements-configuration.webp" target="_blank" rel="noopener">Voir en grand</a>
+                    </li>
+                    <li>
+                        <button class="attestation" type="button" aria-pressed="false" aria-label="Retourner l'attestation « Adressage réseau et dépannage de base »" data-retourne>
+                            <span class="attestation-face">
+                                <span class="sous-verre" data-sous-verre><img src="assets/attestations/cisco-adressage-depannage-mini.webp" width="760" height="515" loading="lazy" decoding="async" alt="Attestation Cisco Networking Academy : Adressage réseau et dépannage de base"></span>
+                            </span>
+                            <span class="attestation-face attestation-dos dos-acrylique">
+                                <svg class="sceau" viewBox="0 0 64 64" aria-hidden="true">
+                                    <circle class="sceau-dents" cx="32" cy="32" r="23"/>
+                                    <circle class="sceau-anneau" cx="32" cy="32" r="29" pathLength="1"/>
+                                    <path class="sceau-coche" d="M22 33 l7 7 l14 -16" pathLength="1"/>
+                                </svg>
+                                <span class="attestation-num">03 · Cisco Networking Academy</span>
+                                <span class="attestation-titre">Adressage réseau et dépannage de base</span>
+                                <span class="attestation-vo" lang="en">Network Addressing and Basic Troubleshooting</span>
+                                <span class="attestation-pied">
+                                    <span><small>Validée le</small><time datetime="2026-12-13">13 déc. 2026</time></span>
+                                    <span><small>Délivrée par</small>Cisco Networking Academy</span>
+                                </span>
+                            </span>
+                        </button>
+                        <a class="attestation-lien underline-draw" href="assets/attestations/cisco-adressage-depannage.webp" target="_blank" rel="noopener">Voir en grand</a>
+                    </li>
+                </ol>
             </div>
         </section>
     </main>
