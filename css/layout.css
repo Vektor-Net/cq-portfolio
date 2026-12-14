@@ -277,6 +277,16 @@ main > section + section > .container {
     stroke-dashoffset: 1;
 }
 
+/* Cadre relié (le portrait) : il se remplit d'un trait dès que la descente le touche, et s'efface si
+   l'on remonte au-dessus (classe est-trace posée par js/lignes.js) */
+.rail .rail-branche.trace-seul {
+    transition: stroke-dashoffset var(--lent) var(--courbe);
+}
+
+.rail .rail-branche.trace-seul.est-trace {
+    stroke-dashoffset: 0;
+}
+
 /* Blocs reliés au câble (classe posée par js/lignes.js) : leurs filets et liserés sont gris tant que
    le câble ne les a pas atteints, puis prennent la couleur de leur catégorie (le bleu par défaut). Chaque bloc redéfinit les trois variables :
    un bloc allumé n'allume pas ceux qu'il contient avant leur tour. */

@@ -75,100 +75,222 @@
     margin-top: var(--e8);
 }
 
+/* Le groupe : à gauche le texte, puis la carte des implantations ; à droite le cycle de vie, centré sur
+   la hauteur des deux. Au téléphone : texte, cycle, carte, l'un sous l'autre. */
 .group-intro {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--e8);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "texte cycle"
+        "carte cycle";
+    gap: var(--e6) var(--e7);
     align-items: center;
 }
 
+.group-intro .prose {
+    grid-area: texte;
+    align-self: end;
+}
+
 .group-intro .prose p {
+    max-width: 36rem;
     font-size: var(--fs-lg);
 }
 
-/* Cycle de vie : cinq nœuds sur un anneau (le cycle se referme), un paquet qui en fait le tour.
-   Chaque nœud est placé par sin/cos de son angle ; son nom est à l'extérieur. */
-.cycle {
-    --d: 12rem;
+.group-intro .world-map {
+    grid-area: carte;
+    align-self: start;
+}
+
+.cycle-vie {
+    grid-area: cycle;
+    justify-self: center;               /* au milieu de sa moitié de page */
+}
+
+/* Cycle de vie : cinq étapes sur un anneau. Une comète (tête blanche, traînée bleue qui s'efface) en
+   fait le tour en --cycle-t ; chaque étape s'allume quand elle passe, et le centre affiche celle en cours.
+   Tout part du même instant et dure --cycle-t : la comète, les étapes et le centre restent calés.
+   Le décalage négatif de chaque étape (--i) la fait s'allumer quand la comète est à son angle. */
+@property --cycle-a {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.cycle-vie {
+    --d: 17rem;
+    --cycle-t: 12.5s;
+    --cycle-avance: 0.3s;               /* l'étape s'allume quand la tête arrive, pas après */
     position: relative;
     width: var(--d);
     height: var(--d);
-    margin: var(--e6) 6rem;
-    border: 1px solid rgba(var(--rgb-accent), 0.45);
+    margin: var(--e6) 6.5rem;
+}
+
+.cycle {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--filet-fort);
     border-radius: 50%;
     font-size: var(--fs-sm);
     font-weight: 500;
-    color: var(--texte-fort);
 }
 
-/* Le paquet : un point entier, posé sur le trait de l'anneau, qui tourne autour du centre et passe
-   par-dessus les nœuds. (Avant : un point peint sur un calque, coupé en deux et décalé du trait.) */
+/* Tête de la comète : un point entier posé sur l'anneau, qui tourne autour du centre */
 .cycle::before {
     content: '';
     position: absolute;
-    top: -4px;
+    top: -3.5px;
     left: calc(50% - 3.5px);
-    z-index: 1;
+    z-index: 4;                         /* passe par-dessus les nœuds */
     width: 7px;
     height: 7px;
     border-radius: var(--rayon-rond);
     background: rgb(var(--rgb-blanc));
-    transform-origin: 50% calc(var(--d) / 2 + 3px);
-    animation: cycle-tour 9s linear infinite;
+    transform-origin: 50% calc(var(--d) / 2 + 3.5px);
+    animation: cycle-tour var(--cycle-t) linear infinite;
 }
 
 @keyframes cycle-tour {
     to { rotate: 1turn; }
 }
 
-.cycle::after {
-    content: 'Cycle de vie';
+/* Traînée : un dégradé conique qui finit sur la tête, découpé en anneau de 2 px */
+.cycle-comete {
     position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    font-family: var(--police-mono);
-    font-size: var(--fs-xs);
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--texte-discret);
+    inset: -0.5px;
+    z-index: 1;
+    border-radius: 50%;
+    background: conic-gradient(from calc(var(--cycle-a) - 130deg),
+        transparent, rgba(var(--rgb-accent), 0.25) 70deg, var(--accent) 130deg, transparent 130deg);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+    animation: cycle-angle var(--cycle-t) linear infinite;
+    pointer-events: none;
+}
+
+@keyframes cycle-angle {
+    to { --cycle-a: 360deg; }
+}
+
+/* Cadran intérieur : de fines graduations qui tournent très lentement dans l'autre sens */
+.cycle-vie::before {
+    content: '';
+    position: absolute;
+    inset: 13%;
+    z-index: 1;                         /* au-dessus du fond de l'anneau (css/v6.css) */
+    border-radius: 50%;
+    background: repeating-conic-gradient(var(--filet-fort) 0 0.7deg, transparent 0.7deg 6deg);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 6px));
+    animation: cycle-tour 120s linear infinite reverse;
 }
 
 .cycle li {
+    --angle: calc(var(--i) * 72deg);
     position: absolute;
-    top: calc(50% - var(--d) / 2 * cos(var(--angle, 0deg)));
-    left: calc(50% + var(--d) / 2 * sin(var(--angle, 0deg)));
+    top: calc(50% - var(--d) / 2 * cos(var(--angle)));
+    left: calc(50% + var(--d) / 2 * sin(var(--angle)));
+    z-index: 3;
 }
 
-.cycle li:nth-child(2) { --angle: 72deg; }
-.cycle li:nth-child(3) { --angle: 144deg; }
-.cycle li:nth-child(4) { --angle: 216deg; }
-.cycle li:nth-child(5) { --angle: 288deg; }
-
+/* Nœud : un anneau qui se remplit et grandit au passage de la comète */
 .cycle li::before {
     content: '';
     position: absolute;
     width: 9px;
     height: 9px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--accent);
     border-radius: var(--rayon-rond);
     background: var(--accent);
     outline: 4px solid var(--fond);
     translate: -50% -50%;
+    animation: cycle-noeud var(--cycle-t) var(--courbe) infinite;
+    animation-delay: calc(var(--i) * var(--cycle-t) / 5 - var(--cycle-t) - var(--cycle-avance));
+}
+
+@keyframes cycle-noeud {
+    0%, 6% { scale: 1.45; background: var(--accent); border-color: var(--accent); }
+    16%, 100% { scale: 1; background: var(--fond); border-color: var(--filet-fort); }
 }
 
 .cycle span {
     position: absolute;
     top: 0;
     white-space: nowrap;
+    color: var(--texte-fort);
     translate: var(--e4) -50%;
+    animation: cycle-nom var(--cycle-t) var(--courbe) infinite;
+    animation-delay: calc(var(--i) * var(--cycle-t) / 5 - var(--cycle-t) - var(--cycle-avance));
+}
+
+@keyframes cycle-nom {
+    0%, 6% { color: var(--texte-fort); }
+    16%, 100% { color: var(--texte-discret); }
 }
 
 .cycle li:nth-child(1) span { translate: -50% calc(-100% - var(--e3)); }
 .cycle li:nth-child(n+4) span { translate: calc(-100% - var(--e4)) -50%; }
 
+/* Centre : « Cycle de vie », puis le numéro et le nom de l'étape en cours, qui se relaient */
+.cycle-centre {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    grid-template-rows: auto 3.2rem;
+    text-align: center;
+}
+
+.cycle-centre small {
+    font-family: var(--police-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--texte-discret);
+}
+
+.cycle-centre span {
+    grid-area: 2 / 1;
+    display: grid;
+    align-content: center;
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--texte-fort);
+    opacity: 0;
+    animation: cycle-centre var(--cycle-t) var(--courbe) infinite;
+    animation-delay: calc(var(--i) * var(--cycle-t) / 5 - var(--cycle-t) - var(--cycle-avance));
+}
+
+.cycle-centre i {
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    font-style: normal;
+    font-weight: 400;
+    color: var(--accent);
+}
+
+@keyframes cycle-centre {
+    0% { opacity: 0; translate: 0 8px; }
+    3%, 19% { opacity: 1; translate: 0; }
+    23%, 100% { opacity: 0; translate: 0 -8px; }
+}
+
+/* Sans mouvement : pas de comète, toutes les étapes allumées, le centre dit seulement « Cycle de vie » */
+@media (prefers-reduced-motion: reduce) {
+    .cycle-comete,
+    .cycle-centre span {
+        display: none;
+    }
+
+    .cycle-centre {
+        grid-template-rows: auto;
+    }
+}
+
 .world-map {
-    margin-top: var(--e8);
+    margin: 0;
 }
 
 .world-map img {
@@ -183,31 +305,93 @@
 }
 
 /* ---------- 3. Le site ---------- */
-/* Trois équipes, trois couleurs de catégorie */
-/* Mon site : le titre sur toute la largeur, puis la photo (un peu plus large) et le texte, alignés en haut */
+/* Photo à gauche, à la hauteur du texte ; à droite une accroche, les chiffres du site sur deux colonnes,
+   puis l'infrastructure. Dessous, sur toute la largeur, les trois équipes en trois colonnes. */
 .site-corps {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     gap: var(--e7);
-    align-items: start;
+    align-items: stretch;
 }
 
-.site-corps .prose > :first-child {
-    margin-top: 0;
+.site-photo {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--e3);
+    margin: 0;
 }
 
-@media (max-width: 860px) {
-    .site-corps {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--e6);
-    }
+.site-photo img {
+    width: 100%;
+    height: 100%;
+    min-height: 18rem;
+    object-fit: cover;
+    border: 1px solid var(--filet-fort);
+    border-radius: var(--rayon-l);
 }
 
-/* Équipes informatiques : un petit titre, puis une ligne par équipe */
-.prose > .label {
-    margin-top: var(--e6);
+.site-photo figcaption {
     font-family: var(--police-mono);
     font-size: var(--fs-xs);
+    color: var(--texte-discret);
+}
+
+.site-texte {
+    display: grid;
+    align-content: center;
+    gap: var(--e5);
+}
+
+.site-accroche {
+    font-size: var(--fs-xl);
+    line-height: 1.4;
+    color: var(--texte-fort);
+}
+
+/* Les chiffres du site : comme la bande du haut de page, en plus petit, sur deux colonnes */
+.site-chiffres {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--filet);
+}
+
+.site-chiffres li {
+    display: grid;
+    gap: 2px;
+    padding: var(--e4) var(--e4) var(--e4) 0;
+    border-bottom: 1px solid var(--filet);
+}
+
+.site-chiffres li:nth-child(even) {
+    padding-left: var(--e5);
+    border-left: 1px solid var(--filet);
+}
+
+.site-chiffres strong {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+}
+
+.site-chiffres span {
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    line-height: 1.4;
+    color: var(--texte-discret);
+}
+
+.site-texte > p:last-child {
+    color: var(--texte);
+}
+
+/* Équipes informatiques : trois colonnes, chacune ouverte par un filet à la couleur de l'équipe */
+.site-equipes-titre {
+    margin-top: var(--e7);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--accent);
@@ -215,25 +399,36 @@
 
 .teams {
     display: grid;
-    margin-top: var(--e3);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--e6);
+    margin-top: var(--e4);
 }
 
-/* Une équipe par ligne : l'effectif à sa couleur, puis le nom et une précision */
+.teams .sig-1 { --cat: var(--rgb-cat1); }
+.teams .sig-2 { --cat: var(--rgb-cat2); }
+.teams .sig-3 { --cat: var(--rgb-cat3); }
+
 .teams li {
     display: grid;
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-    align-items: baseline;
-    gap: var(--e3);
-    padding-block: var(--e2);
-    border-top: 1px solid var(--filet);
+    align-content: start;
+    gap: var(--e1);
+    padding-top: var(--e4);
+    border-top: 1.5px solid rgb(var(--cat));
 }
 
 .teams strong {
-    font-size: var(--fs-lg);
+    font-size: clamp(2.2rem, 4vw, 3rem);
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
     line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
     color: rgb(var(--cat));
+}
+
+.teams b {
+    margin-top: var(--e2);
+    font-weight: 600;
+    color: var(--texte-fort);
 }
 
 .teams span {
@@ -242,14 +437,104 @@
     color: var(--texte-discret);
 }
 
-.teams b {
-    margin-right: var(--e2);
-    font-weight: 600;
-    color: var(--texte-fort);
+@media (max-width: 860px) {
+    .site-corps,
+    .teams {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--e5);
+    }
+
+    .site-photo img {
+        min-height: 0;
+        aspect-ratio: 3 / 2;
+    }
 }
 
 /* ---------- 4. Missions et outils ---------- */
-/* Deux colonnes ; chaque mission porte, à gauche, le filet de son domaine (trois couleurs) */
+/* Outils du quotidien : un bandeau entre deux filets, qui défile en continu de droite à gauche et
+   s'arrête au survol. Ses bords s'effacent. La piste porte deux fois la liste : à mi-parcours, la
+   seconde copie est exactement à la place de la première, d'où une boucle sans saut. */
+.outils-defile {
+    margin-bottom: var(--e7);
+}
+
+.outils-defile h3 {
+    margin-bottom: var(--e3);
+    font-family: var(--police-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.defile {
+    overflow: hidden;
+    border-block: 1px solid var(--filet);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.defile-piste {
+    display: flex;
+    width: max-content;
+    animation: defile 48s linear infinite;
+}
+
+.defile:hover .defile-piste {
+    animation-play-state: paused;
+}
+
+@keyframes defile {
+    to { translate: -50% 0; }
+}
+
+.defile ul {
+    display: flex;
+    align-items: center;
+}
+
+/* Un nom d'outil, puis un nœud du câble avant le suivant */
+.defile li {
+    display: flex;
+    align-items: center;
+    gap: var(--e5);
+    padding: var(--e4) var(--e5) var(--e4) 0;
+    font-size: var(--fs-xl);
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--texte-fort);
+}
+
+.defile li::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border: 1.5px solid var(--accent);
+    border-radius: var(--rayon-rond);
+}
+
+/* Sans mouvement : une liste fixe qui passe à la ligne, sans la copie */
+@media (prefers-reduced-motion: reduce) {
+    .defile {
+        mask-image: none;
+    }
+
+    .defile-piste,
+    .defile ul {
+        width: auto;
+        flex-wrap: wrap;
+    }
+
+    .defile ul[aria-hidden] {
+        display: none;
+    }
+
+    .defile li {
+        font-size: var(--fs-lg);
+    }
+}
+
+/* Missions : deux colonnes ; chaque mission porte, à gauche, le filet de son domaine (trois couleurs) */
 .missions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -259,10 +544,14 @@
 .missions > li {
     display: grid;
     align-content: start;
-    gap: var(--e2);
+    gap: var(--e1);
     padding-left: var(--e5);
     border-left: 1.5px solid rgb(var(--cat));
 }
+
+.missions .sig-1 { --cat: var(--rgb-cat1); }
+.missions .sig-2 { --cat: var(--rgb-cat2); }
+.missions .sig-3 { --cat: var(--rgb-cat3); }
 
 .missions h3 {
     font-size: var(--fs-lg);
@@ -270,27 +559,7 @@
 
 .missions p {
     font-size: var(--fs-md);
-}
-
-.toolbox {
-    margin-top: var(--e7);
-    padding-top: var(--e5);
-    border-top: 1px solid var(--filet);
-}
-
-.toolbox h3 {
-    margin-bottom: var(--e2);
-    font-family: var(--police-mono);
-    font-size: var(--fs-xs);
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--texte-discret);
-}
-
-.toolbox .chips {
-    font-size: var(--fs-md);
-    color: var(--texte);
 }
 
 @media (max-width: 860px) {
@@ -302,6 +571,10 @@
     .group-intro {
         grid-template-columns: minmax(0, 1fr);
         gap: var(--e6);
+    }
+
+    .group-intro {
+        grid-template-areas: "texte" "cycle" "carte";
     }
 
     .company-hero p {
@@ -322,7 +595,7 @@
         border-top: 1px solid var(--filet);
     }
 
-    .cycle {
+    .cycle-vie {
         justify-self: center;
     }
 
@@ -333,21 +606,27 @@
 
 /* Petit téléphone : plus la place pour les noms autour de l'anneau, le cycle devient une liste */
 @media (max-width: 460px) {
-    .cycle {
-        display: grid;
-        gap: var(--e3);
+    .cycle-vie {
         width: auto;
         height: auto;
         margin: 0;
-        padding-left: var(--e5);
-        border: none;
-        border-left: 1px solid rgba(var(--rgb-accent), 0.45);
-        border-radius: 0;
         justify-self: stretch;
     }
 
+    .cycle {
+        position: relative;
+        display: grid;
+        gap: var(--e3);
+        padding-left: var(--e5);
+        border: none;
+        border-left: 1px solid var(--filet-fort);
+        border-radius: 0;
+    }
+
     .cycle::before,
-    .cycle::after {
+    .cycle-vie::before,
+    .cycle-comete,
+    .cycle-centre {
         display: none;
     }
 

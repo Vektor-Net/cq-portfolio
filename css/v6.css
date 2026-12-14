@@ -175,6 +175,15 @@ html[data-version="6"].v6-pret .cycle:not(.v6-vu) li {
     opacity: 0;
 }
 
+/* La comète et le centre arrivent quand l'anneau a fini de se dessiner */
+html[data-version="6"] .cycle ~ :is(.cycle-comete, .cycle-centre) {
+    transition: opacity 0.6s var(--courbe) 1.3s;
+}
+
+html[data-version="6"].v6-pret .cycle:not(.v6-vu) ~ :is(.cycle-comete, .cycle-centre) {
+    opacity: 0;
+}
+
 /* Tableau E5 : une coche reste en retrait tant que le câble n'a pas allumé sa ligne (.est-allume,
    js/lignes.js), puis elle se dessine. Jamais masquée : le tableau se lit en entier à tout moment. */
 html[data-version="6"] .e5-check::before {

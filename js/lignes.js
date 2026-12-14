@@ -40,6 +40,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const BLOCS = 'main .container > *, main .container > * > *, main .container > * > * > :is(li, article, figure, div), '
         + 'main tbody tr, main details';
     const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Un bloc qui apparaît au défilement (js/apparition.js) glisse de 20 px vers sa place : on mesure
+    // sa place d'arrivée, sinon un tracé calculé avant son arrivée resterait décalé d'autant
+    const GLISSE = '[data-reveal]:not([data-reveal="cascade"]), [data-reveal="cascade"] > *';
+    const place = (el) => {
+        const b = el.getBoundingClientRect();
+        let dy = 0;
+        for (let a = el; a && a !== main; a = a.parentElement) {
+            if (a.matches(GLISSE)) dy += parseFloat(getComputedStyle(a).translate.split(' ')[1]) || 0;
+        }
+        return dy ? { top: b.top - dy, bottom: b.bottom - dy, left: b.left, right: b.right, width: b.width, height: b.height } : b;
+    };
     const creer = (nom, attributs) => {
         const element = document.createElementNS(SVG, nom);
         for (const [cle, valeur] of Object.entries(attributs)) element.setAttribute(cle, valeur);
@@ -76,8 +87,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const zones = [...main.querySelectorAll(ZONES)].filter((el) => el.getClientRects().length).map((el) => {
             const fin = el.matches('li') ? el.parentElement : el;     // une année court jusqu'à la suivante
             return {
-                y: el.getBoundingClientRect().top - cadre.top - RAYON,
-                fin: fin.getBoundingClientRect().bottom - cadre.top,
+                y: place(el).top - cadre.top - RAYON,
+                fin: place(fin).bottom - cadre.top,
                 couleur: `rgb(${getComputedStyle(el).getPropertyValue('--cat').trim()})`,
             };
         }).sort((a, b) => a.y - b.y);
@@ -106,16 +117,17 @@ document.addEventListener('DOMContentLoaded', () => {
         [...separations, ...sousBarres].forEach((el) => { el.style.borderTopColor = ''; });
         // Un filet du rail : le tracé éteint, puis le même à la couleur de la catégorie de l'élément
         // (pathLength = 1), rempli selon l'avancée de la lecture (peindre)
-        const filet = (el, y, d, remplaceFilet = true) => {
-            const trace = creer('path', { class: 'rail-branche', d, pathLength: 1 });
+        // seul : le tracé se fait d'un trait dès que la lecture atteint y, au lieu de suivre la lecture
+        const filet = (el, y, d, remplaceFilet = true, seul = false) => {
+            const trace = creer('path', { class: seul ? 'rail-branche trace-seul' : 'rail-branche', d, pathLength: 1 });
             trace.style.stroke = `rgb(${getComputedStyle(el).getPropertyValue('--cat')})`;
             rail.append(creer('path', { class: 'rail-branche-fond', d }), trace);
             if (remplaceFilet) el.style.borderTopColor = 'transparent';   // le tracé remplace le filet
-            filets.push({ y, trace });
+            filets.push({ y, trace, seul });
         };
         blocs = [...main.querySelectorAll(BLOCS)].filter((el) => el !== rail && el.getClientRects().length).map((el) => {
             el.classList.add('cable-bloc');
-            return { el, y: el.getBoundingClientRect().top - cadre.top };
+            return { el, y: place(el).top - cadre.top };
         });
 
         const boite = colonne?.getBoundingClientRect();
@@ -124,12 +136,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (x >= 16) {
             haut = parseFloat(getComputedStyle(main).paddingTop);
             const noeuds = titres().map((titre) => {
-                const b = titre.getBoundingClientRect();
+                const b = place(titre);
                 const ligne = parseFloat(getComputedStyle(titre).lineHeight) || b.height;
                 return Math.round(b.top - cadre.top + Math.min(b.height, ligne) / 2);
             }).filter((y) => y > haut + 20);
             const branches = separations.map((el) => {
-                const b = el.getBoundingClientRect();
+                const b = place(el);
                 // La dérivation s'arrête au bord du texte, pas à celui de la boîte
                 const marge = parseFloat(getComputedStyle(el).paddingRight);
                 return { el, y: Math.round(b.top - cadre.top) + 0.5, droite: Math.round(b.right - marge - cadre.left) };
@@ -143,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Dérivations : elles partent du câble par un coude
                 for (const { el, y, droite } of branches) filet(el, y - RAYON, `M${x} ${y - RAYON} q0 ${RAYON} ${RAYON} ${RAYON} H${droite}`);
                 for (const el of sousBarres) {
-                    const b = el.getBoundingClientRect();
+                    const b = place(el);
                     const y = Math.round(b.top - cadre.top) + 0.75;
                     const gauche = Math.round(b.left - cadre.left), droite = Math.round(b.right - cadre.left);
                     // Une barre qui part du bord de la colonne est branchée sur le câble par un coude,
@@ -156,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // de leur partie, à l'aplomb du cadre ; arrivé en haut, le courant fait le tour du cadre par
                 // les deux côtés et se rejoint en bas. Le cadre est donc tracé ici, pas par une bordure CSS.
                 for (const el of main.querySelectorAll('[data-cable]')) {
-                    const b = el.getBoundingClientRect();
+                    const b = place(el);
                     const branche = branches.find((autre) => autre.el.contains(el) && autre.y < b.top - cadre.top);
                     el.classList.toggle('cable-cadre', Boolean(b.width && branche));
                     if (!b.width || !branche) continue;
@@ -164,11 +176,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     const g = Math.round(b.left - cadre.left) + 0.5, d = Math.round(b.right - cadre.left) - 0.5;
                     const h = Math.round(b.top - cadre.top) + 0.5, bs = Math.round(b.bottom - cadre.top) - 0.5;
                     const cx = Math.round((g + d) / 2) + 0.5;
-                    // La descente se trace quand la dérivation est arrivée à sa hauteur, puis le cadre
+                    // La descente se trace quand la dérivation est arrivée à sa hauteur ; dès qu'elle touche
+                    // le cadre, celui-ci se remplit d'un trait, tout seul (pas au rythme de la lecture)
                     const depart = branche.y - RAYON + PORTEE * (cx - x) / (branche.droite - x);
                     filet(el, depart, `M${cx} ${branche.y} V${h}`, false);
-                    filet(el, depart + PORTEE, `M${cx} ${h} H${d - r} a${r} ${r} 0 0 1 ${r} ${r} V${bs - r} a${r} ${r} 0 0 1 ${-r} ${r} H${cx}`, false);
-                    filet(el, depart + PORTEE, `M${cx} ${h} H${g + r} a${r} ${r} 0 0 0 ${-r} ${r} V${bs - r} a${r} ${r} 0 0 0 ${r} ${r} H${cx}`, false);
+                    filet(el, depart + PORTEE, `M${cx} ${h} H${d - r} a${r} ${r} 0 0 1 ${r} ${r} V${bs - r} a${r} ${r} 0 0 1 ${-r} ${r} H${cx}`, false, true);
+                    filet(el, depart + PORTEE, `M${cx} ${h} H${g + r} a${r} ${r} 0 0 0 ${-r} ${r} V${bs - r} a${r} ${r} 0 0 0 ${r} ${r} H${cx}`, false, true);
                     // Un nœud à la jonction, comme devant les titres
                     const noeud = creer('circle', { class: 'rail-noeud', cx, cy: h, r: 3.5 });
                     rail.append(noeud);
@@ -205,8 +218,9 @@ document.addEventListener('DOMContentLoaded', () => {
         allume.style.height = `${Math.max(0, y + decalage)}px`;
         couleurs.style.translate = `0 ${decalage}px`;
         // Filets : remplis au rythme de la lecture, dans les deux sens (pas de durée propre)
-        for (const { y: depart, trace } of filets) {
-            trace.style.strokeDashoffset = 1 - Math.max(0, Math.min(1, (lu - depart) / PORTEE));
+        for (const { y: depart, trace, seul } of filets) {
+            if (seul) trace.classList.toggle('est-trace', lu >= depart);
+            else trace.style.strokeDashoffset = 1 - Math.max(0, Math.min(1, (lu - depart) / PORTEE));
         }
         for (const { y: yRepere, elements } of reperes) {
             const atteint = yRepere - RAYON <= lu;
